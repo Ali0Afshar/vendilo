@@ -27,6 +27,10 @@ public class Printer {
         System.out.println(message);
     }
 
+    public static void printTitle(String title) {
+        System.out.println(BOLD + CYAN + "==== " + title + " ====" + RESET);
+    }
+
     public static void printError(String message) {
         typeLine(RED + "Error: " + message + RESET);
     }
