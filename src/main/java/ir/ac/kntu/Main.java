@@ -3,9 +3,13 @@ package ir.ac.kntu;
 public class Main {
 
     public static void main(String[] args) {
+        // clear terminal
+        
+        Page mainMenuPage = new RoleMenuPage();
+        mainMenuPage.handle();
 
-        System.out.println("Hello World!");
-
+        // clear terminal
+        InputScanner.closeScanner();
     }
 
 }
