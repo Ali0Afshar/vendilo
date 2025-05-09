@@ -35,7 +35,7 @@ public class Printer {
         typeLine(RED + "Error: " + message + RESET);
     }
 
-    private static void typeLine(String text) {
+    public static void typeText(String text) {
         for (char c : text.toCharArray()) {
             System.out.print(c);
             try {
@@ -44,7 +44,10 @@ public class Printer {
                 Thread.currentThread().interrupt();
             }
         }
+    }
 
+    public static void typeLine(String text) {
+        typeText(text);
         System.out.println();
     }
 }
