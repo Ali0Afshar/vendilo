@@ -19,6 +19,14 @@ public class Printer {
         System.out.print(GREEN + message + ": " + RESET);
     }
 
+    public static void print(String message) {
+        System.out.print(message);
+    }
+
+    public static void printLine(String message) {
+        System.out.println(message);
+    }
+
     public static void printError(String message) {
         typeLine(RED + "Error: " + message + RESET);
     }
