@@ -20,7 +20,7 @@ public class Printer {
     }
 
     public static void printError(String message) {
-        typeLine(RED + message + RESET);
+        typeLine(RED + "Error: " + message + RESET);
     }
 
     private static void typeLine(String text) {

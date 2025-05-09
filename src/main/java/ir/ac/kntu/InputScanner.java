@@ -14,16 +14,16 @@ public class InputScanner {
             E[] values = enumClass.getEnumConstants();
 
             if (intChoice < 1 || intChoice > values.length) {
-                throw new IllegalArgumentException("Error: Entered number out of range.");
+                throw new IllegalArgumentException("Entered number out of range.");
             }
 
             return values[intChoice - 1];
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Error: Just number allowed.");
+            throw new IllegalArgumentException("Just number allowed.");
         } catch (IllegalArgumentException e) {
             throw e;
         } catch (Exception e) {
-            throw new IllegalArgumentException("Error: Unknown error.");
+            throw new IllegalArgumentException("Unknown error.");
         }
     }
 
