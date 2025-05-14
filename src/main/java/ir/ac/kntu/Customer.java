@@ -9,13 +9,13 @@ public class Customer extends User{
     private String email;
 	private String phoneNumber;
     
-    private ShoppingCart shoppingCart;
-    private Wallet wallet;
+    private ShoppingCart shoppingCart = new ShoppingCart();
+    private Wallet wallet = new Wallet();
 
-    private List<Address> addresses;
-    private List<Order> orders;
-    private List<Ticket> tickets;
-    private List<Transaction> transactions;
+    private List<Address> addresses = new ArrayList<>();
+    private List<Order> orders = new ArrayList<>();
+    private List<Ticket> tickets = new ArrayList<>();
+    private List<Transaction> transactions = new ArrayList<>();
 
     public Customer(String firstName,String lastName, String email, String phoneNumber, String password) {
         super(password);
@@ -23,13 +23,5 @@ public class Customer extends User{
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
-
-        shoppingCart = new ShoppingCart();
-        wallet = new Wallet();
-
-        addresses = new ArrayList<>();
-        orders = new ArrayList<>();
-        tickets = new ArrayList<>();
-        transactions = new ArrayList<>();
     }
 }
