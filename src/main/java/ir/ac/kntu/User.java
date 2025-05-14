@@ -1,14 +1,14 @@
 package ir.ac.kntu;
 
 public class User {
-    private String id;
+    private int id;
     private String password;
 
     public User(String password) {
         this.password = password;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
     }
 
