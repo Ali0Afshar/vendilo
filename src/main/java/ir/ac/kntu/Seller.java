@@ -13,8 +13,8 @@ public class Seller extends User{
 	private String storeId;
     private boolean isAuthenticated;
 
-    private List<Product> products;
-    private List<Order> orders;
+    private List<Product> products = new ArrayList<>();
+    private List<Order> orders = new ArrayList<>();
 
     public Seller(String password, String firstName, String lastName, String storeTitle, String nationalCode,
             String phoneNumber, String state) {
@@ -26,8 +26,5 @@ public class Seller extends User{
         this.nationalCode = nationalCode;
         this.phoneNumber = phoneNumber;
         this.state = state;
-
-        products = new ArrayList<>();
-        orders = new ArrayList<>();
     }
 }
