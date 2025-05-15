@@ -11,24 +11,12 @@ public class RolePage extends MenuPage {
     }
 
     @Override
-    public boolean handleOption() {
-        return switch (getOption(RoleMenuOption.class)) {
-            case USER -> {
-                new CustomerLoginOrSignUpPage().handle();
-                yield true;
-            }
-            case SELLER -> {
-                new SellerLoginOrSignUpPage().handle();
-                yield true;
-            }
-            case ADMIN -> {
-                new SupporterLoginPage().handle();
-                yield true;
-            }
-            case EXIT -> {
-                System.exit(0);
-                yield false;
-            }
+    public void handleOption() {
+        switch (getOption(RoleMenuOption.class)) {
+            case USER -> new CustomerLoginOrSignUpPage().handle();
+            case SELLER -> new SellerLoginOrSignUpPage().handle();
+            case ADMIN -> new SupporterLoginPage().handle();
+            case EXIT -> System.exit(0);
         };
     }
 }

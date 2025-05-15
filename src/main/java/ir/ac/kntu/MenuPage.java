@@ -1,18 +1,22 @@
 package ir.ac.kntu;
 
 public abstract class MenuPage implements Page{
+    private boolean running = true;
+
     @Override
     public final void handle() {
-        do {
-            if (!handleOption()) {
-                return;
-            }
-        } while (true);
+        while (running) {
+            handleOption();
+        }
     }
 
     public abstract void printMenu();
 
-    public abstract boolean handleOption();
+    public abstract void handleOption();
+
+    public void stopRunning() {
+        running = false;
+    }
 
     public <E extends Enum<E>> E getOption(Class<E> enumClass) {
         E option;

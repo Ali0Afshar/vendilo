@@ -11,21 +11,12 @@ public class SellerLoginOrSignUpPage extends MenuPage{
     }
 
     @Override
-    public boolean handleOption() {
-        return switch (getOption(SellerMainMenuOption.class)) {
-            case LOGIN -> {
-                new SellerLoginPage().handle();
-                yield true;
-            }
-            case SIGN_UP -> {
-                new SellerSignUpPage().handle();
-                yield true;
-            }
-            case BACK -> false;
-            case EXIT -> {
-                System.exit(0);
-                yield false;
-            }
+    public void handleOption() {
+        switch (getOption(SellerMainMenuOption.class)) {
+            case LOGIN -> new SellerLoginPage().handle();
+            case SIGN_UP -> new SellerSignUpPage().handle();
+            case BACK -> stopRunning();
+            case EXIT -> System.exit(0);
         };
     }
 }
