@@ -9,12 +9,12 @@ public class Customer extends User{
     private String email;
 	private String phoneNumber;
     
-    private ShoppingCart shoppingCart = new ShoppingCart();
-    private Wallet wallet = new Wallet();
+    private ShoppingCart shoppingCart = new ShoppingCart(getId());
+    private Wallet wallet = new CustomerWallet(getId());
 
     private List<Address> addresses = new ArrayList<>();
     private List<Order> orders = new ArrayList<>();
-    private List<Ticket> tickets = new ArrayList<>();
+    private List<SupportTicket> tickets = new ArrayList<>();
     private List<Transaction> transactions = new ArrayList<>();
 
     public Customer(String firstName,String lastName, String email, String phoneNumber, String password) {
