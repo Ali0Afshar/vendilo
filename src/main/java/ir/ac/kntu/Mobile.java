@@ -1,0 +1,17 @@
+package ir.ac.kntu;
+
+public class Mobile extends DigitalProduct{
+    private String rearCameraResolution;
+    private String frontCameraResolution;
+    private String network;
+    
+    public Mobile(ProductType type, String name, float price, DigitalProductType digitalProductType, String brand,
+            String internalMemorySize, String ramSize, String rearCameraResolution, String frontCameraResolution,
+            String network, int count, int sellerId) {
+
+        super(type, name, price, digitalProductType, brand, internalMemorySize, ramSize, count, sellerId);
+        this.rearCameraResolution = rearCameraResolution;
+        this.frontCameraResolution = frontCameraResolution;
+        this.network = network;
+    }
+}
