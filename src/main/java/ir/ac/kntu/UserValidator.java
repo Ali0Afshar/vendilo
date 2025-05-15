@@ -1,0 +1,36 @@
+package ir.ac.kntu;
+
+public class UserValidator {
+    public static boolean isValidName(String name) {
+        if (name == null) {
+            return false;
+        }
+
+        return name.matches("^[A-Za-z ]{2,}$");
+    }
+
+    public static boolean isValidEmail(String email) {
+        if (email == null) {
+            return false;
+        }
+
+        return email.matches("^[\\w.-]+@[\\w.-]+\\.\\w{2,}$");
+    }
+
+    public static boolean isValidPhoneNumber(String phoneNumber) {
+        if (phoneNumber == null) {
+            return false;
+        }
+
+        return phoneNumber.matches("^0\\d{10}$") || phoneNumber.matches("^\\+98\\d{10}$");
+    }
+
+    public static boolean isValidPassword(String password) {
+        if (password == null) {
+            return false;
+        }
+
+        String pattern = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+=<>?{}\\[\\]~`|\\\\/:;\"',.-]).{8,}$";
+        return password.matches(pattern);
+    }
+}
