@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package ir.ac.kntu.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
