@@ -26,6 +26,52 @@ public class CustomerSignUpPage extends ActionPage{
     }
 
     @Override
+    public void handleInput(String input) {
+        switch (getStep()) {
+            case 0 -> {
+                if (UserValidator.isValidName(input)) {
+                    firstName = input;
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid first name type.");
+                }
+            }
+            case 1 -> {
+                if (UserValidator.isValidName(input)) {
+                    lastName = input;
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid last name type.");
+                }
+            }
+            case 2 -> {
+                if (UserValidator.isValidEmail(input)) {
+                    email = input;
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid email type.");
+                }
+            }
+            case 3 -> {
+                if (UserValidator.isValidPhoneNumber(input)) {
+                    phoneNumber = input;
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid phone number type.");
+                }
+            }
+            case 4 -> {
+                if (UserValidator.isValidPassword(input)) {
+                    password = input;
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid password type.");
+                }
+            }
+        }
+    }
+
+    @Override
     public boolean isComplete() {
         return getStep() >= STEP_COUNT;
     }
