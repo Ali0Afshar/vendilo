@@ -1,6 +1,6 @@
 package ir.ac.kntu;
 
-public class RoleMenuPage extends MenuPage {
+public class RolePage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Roles Menu";
@@ -14,15 +14,15 @@ public class RoleMenuPage extends MenuPage {
     public boolean handleOption() {
         return switch (getOption(RoleMenuOption.class)) {
             case USER -> {
-                new UserMainMenuPage().handle();
+                new CustomerLoginOrSignUpPage().handle();
                 yield true;
             }
             case SELLER -> {
-                new SellerMainMenuPage().handle();
+                new SellerLoginOrSignUpPage().handle();
                 yield true;
             }
             case ADMIN -> {
-                new AdminLoginAction().handle();
+                new SupporterLoginPage().handle();
                 yield true;
             }
             case EXIT -> {

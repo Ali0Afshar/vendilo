@@ -1,6 +1,6 @@
 package ir.ac.kntu;
 
-public class SellerMainMenuPage extends MenuPage{
+public class CustomerLoginOrSignUpPage extends MenuPage{
     @Override
     public void printMenu() {
         String title = "Main Menu";
@@ -12,13 +12,13 @@ public class SellerMainMenuPage extends MenuPage{
 
     @Override
     public boolean handleOption() {
-        return switch (getOption(SellerMainMenuOption.class)) {
+        return switch (getOption(UserMainMenuOption.class)) {
             case LOGIN -> {
-                new SellerLoginActionPage().handle();
+                new CustomerLoginPage().handle();
                 yield true;
             }
             case SIGN_UP -> {
-                new SellerSignUpActionPage().handle();
+                new CustomerSignUpPage().handle();
                 yield true;
             }
             case BACK -> false;
@@ -30,6 +30,6 @@ public class SellerMainMenuPage extends MenuPage{
     }
 }
 
-enum SellerMainMenuOption {
+enum UserMainMenuOption {
     LOGIN, SIGN_UP, BACK, EXIT
 }
