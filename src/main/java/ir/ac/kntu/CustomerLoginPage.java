@@ -1,8 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.database.CustomerDAO;
+
 public class CustomerLoginPage extends ActionPage{
     private String username;
-    private String password;
     private final int STEP_COUNT = 2;
 
     @Override
@@ -29,16 +30,36 @@ public class CustomerLoginPage extends ActionPage{
     }
 
     private void handleUsername(String input) {
+        CustomerDAO dao = new CustomerDAO();
 
+        if (!dao.isExistEmail(input) && !dao.isExistPhoneNumber(input)) {
+            Printer.printError("This email/phone number does not exist.");
+            return;
+        }
+
+        username = input;
+        nextStep();
     }
 
     private void handlePassword(String input) {
+        CustomerDAO dao = new CustomerDAO();
 
+        if (!dao.isValidCustomerLogin(username, input)) {
+            Printer.printError("Invalid email/phone or password.");
+            return;
+        }
+
+        nextStep();
     }
 
     @Override
     public boolean isComplete() {
         return getStep() >= STEP_COUNT;
+    }
+
+    @Override
+    public boolean onComplete() {
+        return true;
     }
 
     @Override
