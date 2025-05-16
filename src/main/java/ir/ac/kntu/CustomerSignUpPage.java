@@ -1,5 +1,7 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.database.CustomerDAO;
+
 public class CustomerSignUpPage extends ActionPage{
     private String firstName;
     private String lastName;
@@ -27,6 +29,8 @@ public class CustomerSignUpPage extends ActionPage{
 
     @Override
     public void handleInput(String input) {
+        CustomerDAO dao = new CustomerDAO();
+
         switch (getStep()) {
             case 0 -> {
                 if (UserValidator.isValidName(input)) {
@@ -47,18 +51,32 @@ public class CustomerSignUpPage extends ActionPage{
             case 2 -> {
                 if (UserValidator.isValidEmail(input)) {
                     email = input;
-                    nextStep();
                 } else {
                     Printer.printError("Invalid email type.");
+                    return;
                 }
+
+                if (dao.isExistEmail(email)) {
+                    Printer.printError("This email is exist. Use login.");
+                    return;
+                }
+
+                nextStep();
             }
             case 3 -> {
                 if (UserValidator.isValidPhoneNumber(input)) {
                     phoneNumber = input;
-                    nextStep();
                 } else {
                     Printer.printError("Invalid phone number type.");
+                    return;
                 }
+
+                if (dao.isExistPhoneNumber(phoneNumber)) {
+                    Printer.printError("This phone number is exist. Use login.");
+                    return;
+                }
+
+                nextStep();
             }
             case 4 -> {
                 if (UserValidator.isValidPassword(input)) {
@@ -78,7 +96,13 @@ public class CustomerSignUpPage extends ActionPage{
 
     @Override
     public void nextPage() {
-        new CustomerMainMenuPage();
+        new CustomerMainMenuPage().handle();
+        // new CustomerLoginOrSignUpPage().handle();
+    }
+
+    @Override
+    public boolean onComplete() {
+        return CustomerDAO.addCustomer(new Customer(firstName, lastName, email, phoneNumber, password));
     }
 
 }
