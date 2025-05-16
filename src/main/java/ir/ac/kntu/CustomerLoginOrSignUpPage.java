@@ -17,6 +17,7 @@ public class CustomerLoginOrSignUpPage extends MenuPage{
             case SIGN_UP -> new CustomerSignUpPage().handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
+            default -> {}
         };
     }
 }

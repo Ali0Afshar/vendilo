@@ -17,6 +17,7 @@ public class SellerLoginOrSignUpPage extends MenuPage{
             case SIGN_UP -> new SellerSignUpPage().handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
+            default -> {}
         };
     }
 }

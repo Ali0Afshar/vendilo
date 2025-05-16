@@ -17,6 +17,7 @@ public class RolePage extends MenuPage {
             case SELLER -> new SellerLoginOrSignUpPage().handle();
             case ADMIN -> new SupporterLoginPage().handle();
             case EXIT -> System.exit(0);
+            default -> {}
         };
     }
 }

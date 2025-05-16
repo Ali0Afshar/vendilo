@@ -24,68 +24,82 @@ public class CustomerSignUpPage extends ActionPage{
             case 2 -> Printer.typeText("Enter your email: ");
             case 3 -> Printer.typeText("Enter your phone number: ");
             case 4 -> Printer.typeText("Enter your password: ");
+            default -> {}
         }
     }
 
     @Override
     public void handleInput(String input) {
+        switch (getStep()) {
+            case 0 -> handleFirstName(input);
+            case 1 -> handleLastName(input);
+            case 2 -> handleEmail(input);
+            case 3 -> handlePhoneNumber(input);
+            case 4 -> handlePassword(input);
+            default -> {}
+        }
+    }
+
+    private void handleFirstName(String input) {
+        if (UserValidator.isValidName(input)) {
+            firstName = input;
+            nextStep();
+        } else {
+            Printer.printError("Invalid first name type.");
+        }
+    }
+
+    private void handleLastName(String input) {
+        if (UserValidator.isValidName(input)) {
+            lastName = input;
+            nextStep();
+        } else {
+            Printer.printError("Invalid last name type.");
+        }
+    }
+
+    private void handleEmail(String input) {
         CustomerDAO dao = new CustomerDAO();
 
-        switch (getStep()) {
-            case 0 -> {
-                if (UserValidator.isValidName(input)) {
-                    firstName = input;
-                    nextStep();
-                } else {
-                    Printer.printError("Invalid first name type.");
-                }
-            }
-            case 1 -> {
-                if (UserValidator.isValidName(input)) {
-                    lastName = input;
-                    nextStep();
-                } else {
-                    Printer.printError("Invalid last name type.");
-                }
-            }
-            case 2 -> {
-                if (UserValidator.isValidEmail(input)) {
-                    email = input;
-                } else {
-                    Printer.printError("Invalid email type.");
-                    return;
-                }
+        if (UserValidator.isValidEmail(input)) {
+            email = input;
+        } else {
+            Printer.printError("Invalid email type.");
+            return;
+        }
 
-                if (dao.isExistEmail(email)) {
-                    Printer.printError("This email is exist. Use login.");
-                    return;
-                }
+        if (dao.isExistEmail(email)) {
+            Printer.printError("This email is exist. Use login.");
+            return;
+        }
 
-                nextStep();
-            }
-            case 3 -> {
-                if (UserValidator.isValidPhoneNumber(input)) {
-                    phoneNumber = input;
-                } else {
-                    Printer.printError("Invalid phone number type.");
-                    return;
-                }
+        nextStep();
+    }
 
-                if (dao.isExistPhoneNumber(phoneNumber)) {
-                    Printer.printError("This phone number is exist. Use login.");
-                    return;
-                }
+    private void handlePhoneNumber(String input) {
+        CustomerDAO dao = new CustomerDAO();
 
-                nextStep();
-            }
-            case 4 -> {
-                if (UserValidator.isValidPassword(input)) {
-                    password = input;
-                    nextStep();
-                } else {
-                    Printer.printError("Invalid password type.");
-                }
-            }
+        if (UserValidator.isValidPhoneNumber(input)) {
+            phoneNumber = input;
+        } else {
+            Printer.printError("Invalid phone number type.");
+            return;
+        }
+
+        if (dao.isExistPhoneNumber(phoneNumber)) {
+            Printer.printError("This phone number is exist. Use login.");
+            return;
+        }
+
+        nextStep();
+    }
+
+    private void handlePassword(String input) {
+        if (UserValidator.isValidPassword(input)) {
+            password = input;
+            nextStep();
+        } else {
+            Printer.printError("Invalid password type.");
         }
     }
 
@@ -96,8 +110,8 @@ public class CustomerSignUpPage extends ActionPage{
 
     @Override
     public void nextPage() {
-        new CustomerMainMenuPage().handle();
-        // new CustomerLoginOrSignUpPage().handle();
+        // new CustomerMainMenuPage().handle();
+        new CustomerLoginOrSignUpPage().handle();
     }
 
     @Override
