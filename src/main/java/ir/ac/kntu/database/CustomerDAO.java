@@ -70,4 +70,29 @@ public class CustomerDAO {
             return false;
         }
     }
+
+    public boolean isValidCustomerLogin(String username, String password) {
+        String sql = "SELECT u.id " +
+                     "FROM users u " +
+                     "JOIN customers c ON u.id = c.user_id " +
+                     "WHERE (c.email = ? OR c.phone_number = ?) AND u.password = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, username);
+            statement.setString(2, username);
+            statement.setString(3, password);
+    
+            ResultSet resultSet = statement.executeQuery();
+    
+            return resultSet.next();
+    
+        } catch (SQLException e) {
+            Printer.printError("Login -> " + e.getMessage());
+        }
+    
+        return false;
+    }
+    
 }
