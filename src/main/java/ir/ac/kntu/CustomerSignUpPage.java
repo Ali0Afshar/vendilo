@@ -110,8 +110,7 @@ public class CustomerSignUpPage extends ActionPage{
 
     @Override
     public void nextPage() {
-        // new CustomerMainMenuPage().handle();
-        new CustomerLoginOrSignUpPage().handle();
+        new CustomerMainMenuPage().handle();
     }
 
     @Override
