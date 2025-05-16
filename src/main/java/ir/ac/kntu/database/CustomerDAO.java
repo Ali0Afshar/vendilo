@@ -6,6 +6,42 @@ import ir.ac.kntu.Customer;
 import ir.ac.kntu.Printer;
 
 public class CustomerDAO {
+    public boolean isExistEmail(String email) {
+        String sql = "SELECT * FROM customers WHERE email = ?";
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                return true;
+            }
+        } catch (SQLException e) {
+            Printer.printError("customer -> " + e.getMessage());
+        }
+
+        return false;
+    }
+
+    public boolean isExistPhoneNumber(String phoneNumber) {
+        String sql = "SELECT * FROM customers WHERE phone = ?";
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, phoneNumber);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                return true;
+            }
+        } catch (SQLException e) {
+            Printer.printError("customer -> " + e.getMessage());
+        }
+
+        return false;
+    }
+
     public static boolean addCustomer(Customer customer) {
         int userId = UserDAO.addUser(customer);
         if (userId == -1) {
