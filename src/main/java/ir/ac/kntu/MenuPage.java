@@ -31,4 +31,22 @@ public abstract class MenuPage implements Page{
             }            
         } while (true);
     }
+
+    public int getIntOption(int max) {
+        int option;
+
+        do {
+            try {
+                printMenu();
+                option = InputScanner.nextInt();
+                if (option >=1 && option <= max) {
+                    return option;
+                } else {
+                    Printer.printError("Entered number out of range.");
+                }
+            } catch (Exception e) {
+                Printer.printError(e.getMessage());
+            }
+        } while (true);
+    }
 }
