@@ -75,7 +75,7 @@ public class CustomerDAO {
         String sql = "SELECT u.id " +
                      "FROM users u " +
                      "JOIN customers c ON u.id = c.user_id " +
-                     "WHERE (c.email = ? OR c.phone_number = ?) AND u.password = ?";
+                     "WHERE (c.email = ? OR c.phone = ?) AND u.password = ?";
     
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
