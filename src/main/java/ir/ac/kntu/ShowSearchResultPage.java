@@ -35,6 +35,36 @@ public class ShowSearchResultPage extends MenuPage {
         }
     }
 
+    @Override
+    public void handleOption() {
+        int option = getIntOption(findOptionCount());
+
+        int productCountToDisplay = Math.min(MAX_PRODUCT_COUNT_DISPLAY, products.size() - index);
+
+        if (option >= 1 && option <= productCountToDisplay) {
+            Product selectedProduct = products.get(index + option - 1);
+            new ProductDetailPage(selectedProduct).handle();
+        } else if (option == productCountToDisplay + 1) {
+            stopRunning();
+        } else if (option == productCountToDisplay + 2) {
+            System.exit(0);
+        }
+    }
+
+    private int findOptionCount() {
+        if (index == 0) {
+            if (products.size() >= MAX_PRODUCT_COUNT_DISPLAY) {
+                return MAX_PRODUCT_COUNT_DISPLAY + 3;
+            } else {
+                return products.size() + 2;
+            }
+        } else if (products.size() - index <= MAX_PRODUCT_COUNT_DISPLAY) {
+            return products.size() - index + 3;
+        } else {
+            return MAX_PRODUCT_COUNT_DISPLAY + 4;
+        }
+    }
+
     private List<String> getOptions() {
         List<String> options = new ArrayList<>();
 
