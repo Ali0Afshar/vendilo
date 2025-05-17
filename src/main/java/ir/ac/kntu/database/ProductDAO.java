@@ -1,0 +1,138 @@
+package ir.ac.kntu.database;
+
+import java.sql.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import ir.ac.kntu.Book;
+import ir.ac.kntu.DigitalProduct;
+import ir.ac.kntu.Laptop;
+import ir.ac.kntu.Mobile;
+import ir.ac.kntu.Printer;
+import ir.ac.kntu.Product;
+import ir.ac.kntu.ProductType;
+import ir.ac.kntu.DigitalProductType;
+
+public class ProductDAO {
+    public List<Product> searchProducts(String type, String name, float minPrice, float maxPrice) {
+        List<Product> results = new ArrayList<>();
+
+        String sql = """
+            SELECT * FROM product
+            WHERE (? IS NULL OR type = ?)
+            AND (? IS NULL OR name LIKE ?)
+            AND price >= ?
+            AND (? = -1 OR price <= ?)
+        """;
+
+        try (Connection connection = Database.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, type);
+            statement.setString(2, type);
+            statement.setString(3, name);
+            statement.setString(4, name != null ? "%" + name + "%" : null);
+            statement.setFloat(5, minPrice);
+            statement.setFloat(6, maxPrice);
+            statement.setFloat(7, maxPrice);
+
+            ResultSet resultSet = statement.executeQuery();
+            while (resultSet.next()) {
+                String productType = resultSet.getString("type");
+                int productId = resultSet.getInt("id");
+
+                Product product = null;
+
+                if ("book".equalsIgnoreCase(productType)) {
+                    product = fetchBook(connection, productId, resultSet);
+                } else if ("digital".equalsIgnoreCase(productType)) {
+                    product = fetchDigital(connection, productId, resultSet);
+                }
+
+                if (product != null) {
+                    results.add(product);
+                }
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("Search -> " + e.getMessage());
+        }
+
+        return results;
+    }
+
+    private Book fetchBook(Connection connection, int productId, ResultSet base) throws SQLException {
+        String sql = "SELECT * FROM book WHERE product_id = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, productId);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                Book book = new Book(ProductType.BOOK, base.getString("name"), base.getFloat("price"), resultSet.getString("author_name"),
+                resultSet.getInt("page_count"), resultSet.getString("genre"), resultSet.getString("age_category"), resultSet.getString("isbn"), 
+                resultSet.getInt("count"), base.getInt("seller_id"));
+
+                return book;
+            }
+        }
+
+        return null;
+    }
+
+    private DigitalProduct fetchDigital(Connection connection, int productId, ResultSet base) throws SQLException {
+        String sql = "SELECT * FROM digital_product WHERE product_id = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, productId);
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                String digitalType = resultSet.getString("type");
+                int digitalId = resultSet.getInt("id");
+
+                if ("laptop".equalsIgnoreCase(digitalType)) {
+                    return fetchLaptop(connection, digitalId, resultSet, base);
+                } else if ("mobile".equalsIgnoreCase(digitalType)) {
+                    return fetchMobile(connection, digitalId, resultSet, base);
+                }
+            }
+        }
+        return null;
+    }
+
+    private Laptop fetchLaptop(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base) throws SQLException {
+        String sql = "SELECT * FROM laptop WHERE digital_product_id = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, digitalId);
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                Laptop laptop = new Laptop(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getFloat("price"), DigitalProductType.LAPTOP,
+                digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"), digitalRow.getString("ram_size"),
+                resultSet.getString("gpu_model"), resultSet.getBoolean("has_bluetooth"), resultSet.getBoolean("has_webcam"),
+                base.getInt("count"), base.getInt("seller_id"));
+
+                return laptop;
+            }
+        }
+        return null;
+    }
+
+    private Mobile fetchMobile(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base) throws SQLException {
+        String sql = "SELECT * FROM mobile WHERE digital_product_id = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, digitalId);
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                Mobile mobile = new Mobile(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getFloat("price"), DigitalProductType.LAPTOP,
+                digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"), digitalRow.getString("ram_size"),
+                resultSet.getString("rear_camera_resolution"), resultSet.getString("front_camera_resolution"), resultSet.getString("network"),
+                base.getInt("count"), base.getInt("seller_id"));
+
+                return mobile;
+            }
+        }
+        return null;
+    }
+
+
+}
