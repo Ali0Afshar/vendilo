@@ -2,11 +2,15 @@ package ir.ac.kntu;
 
 public abstract class ActionPage implements Page{
     private int step = 0;
+    private String message = getMessage();
     
     @Override
     public final void handle() {
         try {
             Printer.printTitle(getPageTitle());
+            if (!message.isEmpty()) {
+                Printer.printLine(message);
+            }
             
             while (true) {
                 printPrompt();
@@ -32,6 +36,10 @@ public abstract class ActionPage implements Page{
             Printer.printError(e.getMessage());
             return;
         }
+    }
+
+    public String getMessage() {
+        return "";
     }
 
     public void nextStep() {
