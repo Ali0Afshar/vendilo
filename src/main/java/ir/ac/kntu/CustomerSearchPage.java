@@ -1,10 +1,16 @@
 package ir.ac.kntu;
 
+import java.util.List;
+
+import ir.ac.kntu.database.ProductDAO;
+
 public class CustomerSearchPage extends ActionPage {
     private String productType;
     private String productName;
-    private double startingPrice;
-    private double endingPrice;
+    private double minPrice;
+    private double maxPrice;
+
+    private List<Product> products;
 
     private final int STEP_COUNT = 5;
 
@@ -25,8 +31,8 @@ public class CustomerSearchPage extends ActionPage {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter product type (Book, Laptop, Mobile): ");
             case 1 -> Printer.typeText("Enter product name: ");
-            case 2 -> Printer.typeText("Enter starting price: ");
-            case 3 -> Printer.typeText("Enter ending price: ");
+            case 2 -> Printer.typeText("Enter min price: ");
+            case 3 -> Printer.typeText("Enter max price: ");
             default -> {}
         }
     }
@@ -73,15 +79,15 @@ public class CustomerSearchPage extends ActionPage {
 
     private void handleStartingPrice(String input) {
         if (input.isEmpty()) {
-            startingPrice = 0;
+            minPrice = 0;
             nextStep();
             return;
         }
 
         try {
-            startingPrice = Double.parseDouble(input);
+            minPrice = Double.parseDouble(input);
 
-            if (startingPrice < 0) {
+            if (minPrice < 0) {
                 Printer.printError("The price can't be less than zero.");
                 return;
             }
@@ -94,16 +100,16 @@ public class CustomerSearchPage extends ActionPage {
 
     private void handleEndingPrice(String input) {
         if (input.isEmpty()) {
-            endingPrice = -1;
+            maxPrice = -1;
             nextStep();
             return;
         }
 
         try {
-            endingPrice = Double.parseDouble(input);
+            maxPrice = Double.parseDouble(input);
 
-            if (endingPrice < startingPrice) {
-                Printer.printError("The ending price can't be less than starting price.");
+            if (maxPrice < minPrice) {
+                Printer.printError("The max price can't be less than min price.");
                 return;
             }
 
