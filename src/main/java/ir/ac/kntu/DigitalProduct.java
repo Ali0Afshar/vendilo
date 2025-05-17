@@ -18,7 +18,3 @@ public abstract class DigitalProduct extends Product{
 
 
 }
-
-enum DigitalProductType {
-    MOBILE, LAPTOP
-}

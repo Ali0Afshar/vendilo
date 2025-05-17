@@ -15,7 +15,3 @@ public abstract class Product {
         this.sellerId = sellerId;
     }
 }
-
-enum ProductType {
-    DIGITAL_PRODUCT, BOOK
-}

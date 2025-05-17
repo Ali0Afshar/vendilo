@@ -2,12 +2,12 @@ package ir.ac.kntu;
 
 public class Book extends Product {
     private String authorName;
-	private String pageCount;
+	private int pageCount;
     private String genre;
 	private String ageCategory;
 	private String isbn;
 
-    public Book(ProductType type, String name, float price, String authorName, String pageCount, String genre,
+    public Book(ProductType type, String name, float price, String authorName, int pageCount, String genre,
             String ageCategory, String isbn, int count, int sellerId) {
 
         super(type, name, price, count, sellerId);
