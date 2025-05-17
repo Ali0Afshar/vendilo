@@ -14,4 +14,10 @@ public abstract class Product {
         this.count = count;
         this.sellerId = sellerId;
     }
+
+    public String displayProduct() {
+        return "Name: " + name + 
+        "\nProduct type: " + type.name() + 
+        "\nPrice: " + price;
+    }
 }
