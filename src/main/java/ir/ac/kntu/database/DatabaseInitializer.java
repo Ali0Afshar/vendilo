@@ -13,6 +13,11 @@ public class DatabaseInitializer {
         createCustomerTable();
         createSellerTable();
         createSupporterTable();
+        createProductTable();
+        createDigitalProductTable();
+        createLaptopTable();
+        createMobileTable();
+        createBookTable();
     }
 
     public static void createUserTable() {
@@ -20,7 +25,7 @@ public class DatabaseInitializer {
             if (conn != null) {
                 try (Statement stmt = conn.createStatement()) {
                     stmt.execute("""
-                            CREATE TABLE IF NOT EXISTS users (
+                            CREATE TABLE IF NOT EXISTS user (
                             id INTEGER PRIMARY KEY AUTOINCREMENT,
                             type TEXT NOT NULL CHECK (type IN ('customer', 'seller', 'supporter')),
                             password TEXT NOT NULL);""");
@@ -36,13 +41,13 @@ public class DatabaseInitializer {
             if (conn != null) {
                 try (Statement stmt = conn.createStatement()) {
                     stmt.execute("""
-                            CREATE TABLE IF NOT EXISTS customers (
+                            CREATE TABLE IF NOT EXISTS customer (
                             user_id INTEGER PRIMARY KEY,
                             email TEXT NOT NULL UNIQUE,
                             first_name TEXT NOT NULL,
                             last_name TEXT NOT NULL,
-                            phone TEXT NOT NULL UNIQUE,
-                            FOREIGN KEY (user_id) REFERENCES users(id));""");
+                            phone_number TEXT NOT NULL UNIQUE,
+                            FOREIGN KEY (user_id) REFERENCES user(id));""");
                 }
             }
         } catch (SQLException e) {
@@ -55,7 +60,7 @@ public class DatabaseInitializer {
             if (conn != null) {
                 try (Statement stmt = conn.createStatement()) {
                     stmt.execute("""
-                            CREATE TABLE IF NOT EXISTS sellers (
+                            CREATE TABLE IF NOT EXISTS seller (
                             user_id INTEGER PRIMARY KEY,
                             first_name TEXT NOT NULL,
                             last_name TEXT NOT NULL,
@@ -64,7 +69,7 @@ public class DatabaseInitializer {
                             phone_number TEXT NOT NULL UNIQUE,
                             state TEXT NOT NULL,
                             store_code TEXT NOT NULL UNIQUE,
-                            FOREIGN KEY (user_id) REFERENCES users(id));""");
+                            FOREIGN KEY (user_id) REFERENCES user(id));""");
                 }
             }
         } catch (SQLException e) {
@@ -77,11 +82,11 @@ public class DatabaseInitializer {
             if (conn != null) {
                 try (Statement stmt = conn.createStatement()) {
                     stmt.execute("""
-                            CREATE TABLE IF NOT EXISTS supporters (
+                            CREATE TABLE IF NOT EXISTS supporter (
                             user_id INTEGER PRIMARY KEY,
                             name TEXT NOT NULL,
                             username TEXT NOT NULL UNIQUE,
-                            FOREIGN KEY (user_id) REFERENCES users(id));""");
+                            FOREIGN KEY (user_id) REFERENCES user(id));""");
                 }
             }
         } catch (SQLException e) {
@@ -101,7 +106,7 @@ public class DatabaseInitializer {
                             count INTEGER NOT NULL,
                             price REAL NOT NULL,
                             name TEXT NOT NULL,
-                            FOREIGN KEY (seller_id) REFERENCES seller(id));""");
+                            FOREIGN KEY (seller_id) REFERENCES seller(user_id));""");
                 }
             }
         } catch (SQLException e) {
