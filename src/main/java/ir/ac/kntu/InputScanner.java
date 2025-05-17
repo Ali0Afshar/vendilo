@@ -6,7 +6,7 @@ public class InputScanner {
 
     private static final Scanner scanner = new Scanner(System.in);
 
-    public static <E extends Enum<E>> E nextOption(Class<E> enumClass) {
+    public static <E extends Enum<E>> E nextOption(Class<E> enumClass) throws IllegalArgumentException {
         String choice = scanner.nextLine();
 
         try {
@@ -24,6 +24,15 @@ public class InputScanner {
             throw e;
         } catch (Exception e) {
             throw new IllegalArgumentException("Unknown error.");
+        }
+    }
+
+    public static int nextInt() throws IllegalArgumentException {
+        String input = scanner.nextLine();
+        try {
+            return Integer.parseInt(input);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Just number allowed");
         }
     }
 
