@@ -19,6 +19,19 @@ public class Printer {
         System.out.print(GREEN + message + ": " + RESET);
     }
 
+    public static void printMenuWithDescription(String title, String description, String[] options, String message) {
+        System.out.println();
+        System.out.println(BOLD + CYAN + "==== " + title + " ====" + RESET);
+
+        printLine(description);
+        
+        for (int i = 0; i < options.length; i++) {
+            typeLine(YELLOW + (i + 1) + ". " + RESET + options[i]);
+        }
+
+        System.out.print(GREEN + message + ": " + RESET);
+    }
+
     public static void print(String message) {
         System.out.print(message);
     }
