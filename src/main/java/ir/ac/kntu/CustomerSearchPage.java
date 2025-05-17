@@ -12,7 +12,7 @@ public class CustomerSearchPage extends ActionPage {
 
     private List<Product> products;
 
-    private final int STEP_COUNT = 5;
+    private final int STEP_COUNT = 4;
 
     @Override
     public String getPageTitle() {
