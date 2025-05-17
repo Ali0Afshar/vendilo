@@ -5,7 +5,7 @@ public class Mobile extends DigitalProduct{
     private String frontCameraResolution;
     private String network;
     
-    public Mobile(ProductType type, String name, float price, DigitalProductType digitalProductType, String brand,
+    public Mobile(ProductType type, String name, double price, DigitalProductType digitalProductType, String brand,
             String internalMemorySize, String ramSize, String rearCameraResolution, String frontCameraResolution,
             String network, int count, int sellerId) {
 

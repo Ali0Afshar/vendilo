@@ -3,11 +3,11 @@ package ir.ac.kntu;
 public abstract class Product {
     private ProductType type; 
     private String name;
-    private float price;
+    private double price;
     private int count;
     private int sellerId;
     
-    public Product(ProductType type, String name, float price, int count, int sellerId) {
+    public Product(ProductType type, String name, double price, int count, int sellerId) {
         this.type = type;
         this.name = name;
         this.price = price;

@@ -15,7 +15,7 @@ import ir.ac.kntu.ProductType;
 import ir.ac.kntu.DigitalProductType;
 
 public class ProductDAO {
-    public List<Product> searchProducts(String type, String name, float minPrice, float maxPrice) {
+    public List<Product> searchProducts(String type, String name, double minPrice, double maxPrice) {
         List<Product> results = new ArrayList<>();
 
         String sql = """
@@ -33,9 +33,9 @@ public class ProductDAO {
             statement.setString(2, type);
             statement.setString(3, name);
             statement.setString(4, name != null ? "%" + name + "%" : null);
-            statement.setFloat(5, minPrice);
-            statement.setFloat(6, maxPrice);
-            statement.setFloat(7, maxPrice);
+            statement.setDouble(5, minPrice);
+            statement.setDouble(6, maxPrice);
+            statement.setDouble(7, maxPrice);
 
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
@@ -70,7 +70,7 @@ public class ProductDAO {
             ResultSet resultSet = statement.executeQuery();
 
             if (resultSet.next()) {
-                Book book = new Book(ProductType.BOOK, base.getString("name"), base.getFloat("price"), resultSet.getString("author_name"),
+                Book book = new Book(ProductType.BOOK, base.getString("name"), base.getDouble("price"), resultSet.getString("author_name"),
                 resultSet.getInt("page_count"), resultSet.getString("genre"), resultSet.getString("age_category"), resultSet.getString("isbn"), 
                 resultSet.getInt("count"), base.getInt("seller_id"));
 
@@ -106,7 +106,7 @@ public class ProductDAO {
             statement.setInt(1, digitalId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                Laptop laptop = new Laptop(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getFloat("price"), DigitalProductType.LAPTOP,
+                Laptop laptop = new Laptop(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"), DigitalProductType.LAPTOP,
                 digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"), digitalRow.getString("ram_size"),
                 resultSet.getString("gpu_model"), resultSet.getBoolean("has_bluetooth"), resultSet.getBoolean("has_webcam"),
                 base.getInt("count"), base.getInt("seller_id"));
@@ -123,7 +123,7 @@ public class ProductDAO {
             statement.setInt(1, digitalId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                Mobile mobile = new Mobile(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getFloat("price"), DigitalProductType.LAPTOP,
+                Mobile mobile = new Mobile(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"), DigitalProductType.LAPTOP,
                 digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"), digitalRow.getString("ram_size"),
                 resultSet.getString("rear_camera_resolution"), resultSet.getString("front_camera_resolution"), resultSet.getString("network"),
                 base.getInt("count"), base.getInt("seller_id"));

@@ -7,7 +7,7 @@ public class Book extends Product {
 	private String ageCategory;
 	private String isbn;
 
-    public Book(ProductType type, String name, float price, String authorName, int pageCount, String genre,
+    public Book(ProductType type, String name, double price, String authorName, int pageCount, String genre,
             String ageCategory, String isbn, int count, int sellerId) {
 
         super(type, name, price, count, sellerId);

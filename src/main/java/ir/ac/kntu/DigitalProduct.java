@@ -6,7 +6,7 @@ public abstract class DigitalProduct extends Product{
 	private String internalMemorySize;
 	private String ramSize;
 
-    public DigitalProduct(ProductType type, String name, float price, DigitalProductType digitalProductType, String brand,
+    public DigitalProduct(ProductType type, String name, double price, DigitalProductType digitalProductType, String brand,
             String internalMemorySize, String ramSize, int count, int sellerId) {
 
         super(type, name, price, count, sellerId);
