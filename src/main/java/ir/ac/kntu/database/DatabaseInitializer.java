@@ -88,4 +88,100 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createProductTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS product (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            seller_id INTEGER NOT NULL,
+                            type TEXT CHECK(type IN ('digital', 'book')) NOT NULL,
+                            count INTEGER NOT NULL,
+                            price REAL NOT NULL,
+                            name TEXT NOT NULL,
+                            FOREIGN KEY (seller_id) REFERENCES seller(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createDigitalProductTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS digital_product (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            product_id INTEGER UNIQUE NOT NULL,
+                            type TEXT CHECK(type IN ('laptop', 'mobile')) NOT NULL,
+                            brand TEXT NOT NULL,
+                            internal_memory_size TEXT NOT NULL,
+                            ram_size TEXT NOT NULL,
+                            FOREIGN KEY (product_id) REFERENCES product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createLaptopTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS laptop (
+                            digital_product_id INTEGER PRIMARY KEY,
+                            gpu_model TEXT NOT NULL,
+                            has_bluetooth BOOLEAN NOT NULL,
+                            has_webcam BOOLEAN NOT NULL,
+                            FOREIGN KEY (digital_product_id) REFERENCES digital_product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createMobileTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS mobile (
+                            digital_product_id INTEGER PRIMARY KEY,
+                            rear_camera_resolution TEXT NOT NULL,
+                            front_camera_resolution TEXT NOT NULL,
+                            network TEXT NOT NULL,
+                            FOREIGN KEY (digital_product_id) REFERENCES digital_product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createBookTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS book (
+                            product_id INTEGER PRIMARY KEY,
+                            author_name TEXT NOT NULL,
+                            page_count INTEGER NOT NULL,
+                            genre TEXT NOT NULL,
+                            age_category TEXT NOT NULL,
+                            isbn TEXT UNIQUE NOT NULL,
+                            FOREIGN KEY (product_id) REFERENCES product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
