@@ -7,11 +7,8 @@ public abstract class ActionPage implements Page{
     @Override
     public final void handle() {
         try {
-            Printer.printTitle(getPageTitle());
-            if (!message.isEmpty()) {
-                Printer.printLine(message);
-            }
-            
+            startPage();
+
             while (true) {
                 printPrompt();
                 String input = InputScanner.nextString();
@@ -26,6 +23,7 @@ public abstract class ActionPage implements Page{
                     if (onComplete()) {
                         step = 0;
                         nextPage();
+                        startPage();
                     } else {
                         Printer.printError("Operation failed.");
                         return;
@@ -48,6 +46,13 @@ public abstract class ActionPage implements Page{
 
     public int getStep() {
         return step;
+    }
+
+    public void startPage() {
+        Printer.printTitle(getPageTitle());
+        if (!message.isEmpty()) {
+            Printer.printLine(message);
+        }
     }
 
     public abstract String getPageTitle();
