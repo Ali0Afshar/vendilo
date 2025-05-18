@@ -18,4 +18,13 @@ public class Book extends Product {
         this.isbn = isbn;
     }
     
+    @Override
+    public String getProductDetail() {
+        return super.getProductDetail() +
+        "\nAuthor name: " + authorName + 
+        "\nNumber of page: " + pageCount +
+        "\nGenre: " + genre +
+        "\nAge group: " + ageCategory +
+        "\nISBN: " + isbn;
+    }
 }

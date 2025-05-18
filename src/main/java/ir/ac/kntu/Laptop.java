@@ -13,4 +13,26 @@ public class Laptop extends DigitalProduct{
         this.hasBluetooth = hasBluetooth;
         this.hasWebcam = hasWebcam;
     }
+
+    @Override
+    public String getProductDetail() {
+        String hasBluetooth;
+        String hasWebcam;
+        
+        if (this.hasBluetooth) {
+            hasBluetooth = "Yes";
+        } else {
+            hasBluetooth = "No";
+        }
+        if (this.hasWebcam) {
+            hasWebcam = "Yes";
+        } else {
+            hasWebcam = "No";
+        }
+
+        return super.getProductDetail() + 
+        "\nGPU model: " + gpuModel +
+        "\nBluetooth: " + hasBluetooth +
+        "\nWebcam: " + hasWebcam;
+    }
 }

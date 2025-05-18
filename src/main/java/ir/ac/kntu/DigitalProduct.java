@@ -16,5 +16,11 @@ public abstract class DigitalProduct extends Product{
         this.ramSize = ramSize;
     }
 
-
+    @Override
+    public String getProductDetail() {
+        return super.getProductDetail() + 
+        "\nBrand: " + brand +
+        "\nInternal memory size: " + internalMemorySize +
+        "\nRAM size: " + ramSize;
+    }
 }

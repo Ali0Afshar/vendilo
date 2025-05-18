@@ -1,5 +1,7 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.database.SellerDAO;
+
 public abstract class Product {
     private ProductType type; 
     private String name;
@@ -45,5 +47,16 @@ public abstract class Product {
         "\nProduct type: " + type.name() + 
         "\nPrice: " + price +
         " | average rating: " + averageRating;
+    }
+
+    public String getProductDetail() {
+        SellerDAO dao = new SellerDAO();
+        String storeName = dao.getStoreTitleById(sellerId);
+        String storeState = dao.getStoreStateById(sellerId);
+
+        return "Product type: " + type.name() +
+        "\nname: " + name +
+        "\nPrice: " + price + " | average rating: " + averageRating +
+        "\nstore name: " + storeName + " | store state: " + storeState;
     }
 }
