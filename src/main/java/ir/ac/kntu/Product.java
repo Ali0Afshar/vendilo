@@ -16,6 +16,30 @@ public abstract class Product {
         this.sellerId = sellerId;
     }
 
+    public ProductType getType() {
+        return type;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public double getAverageRating() {
+        return averageRating;
+    }
+
+    public void setAverageRating(double averageRating) {
+        this.averageRating = averageRating;
+    }
+
     public String displayProduct() {
         return "Name: " + name + 
         "\nProduct type: " + type.name() + 
