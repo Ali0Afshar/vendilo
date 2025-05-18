@@ -5,6 +5,7 @@ import java.util.List;
 
 public class ShowSearchResultPage extends MenuPage {
     private int index = 0;
+    private boolean ascending = true;
     private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
 
     private List<Product> products;
@@ -25,6 +26,54 @@ public class ShowSearchResultPage extends MenuPage {
             Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
         } else {
             Printer.printMenu(title, options.toArray(new String[0]), message);
+        }
+    }
+
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionIndex)) {
+            case "Sort by price" -> {
+                ProductUtils.sortProduct(products, "price");
+                index = 0;
+                fillOptions();
+            }
+            case "Sort by rating" -> {
+                ProductUtils.sortProduct(products, "averageRating");
+                index = 0;
+                fillOptions();
+            }
+            case "Ascending" -> {
+                index = 0;
+                if (!ascending) {
+                    products = products.reversed();
+                    ascending = false;
+                    fillOptions();
+                }
+            }
+            case "Descending" -> {
+                index = 0;
+                if (ascending) {
+                    products = products.reversed();
+                    ascending = true;
+                    fillOptions();
+                }
+            }
+            case "Previous" -> {
+                index -= MAX_PRODUCT_COUNT_DISPLAY;
+                fillOptions();
+            }
+            case "Next" -> {
+                index += MAX_PRODUCT_COUNT_DISPLAY;
+                fillOptions();
+            }
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> {
+                Product selectedProduct = products.get(MAX_PRODUCT_COUNT_DISPLAY * index + optionIndex);
+                new ProductDetailPage(selectedProduct).handle();
+            }
         }
     }
 
