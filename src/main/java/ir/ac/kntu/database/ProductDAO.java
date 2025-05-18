@@ -51,6 +51,7 @@ public class ProductDAO {
                 }
 
                 if (product != null) {
+                    product.setAverageRating(resultSet.getDouble("average_rating"));
                     results.add(product);
                 }
             }
@@ -72,7 +73,7 @@ public class ProductDAO {
             if (resultSet.next()) {
                 Book book = new Book(ProductType.BOOK, base.getString("name"), base.getDouble("price"), resultSet.getString("author_name"),
                 resultSet.getInt("page_count"), resultSet.getString("genre"), resultSet.getString("age_category"), resultSet.getString("isbn"), 
-                resultSet.getInt("count"), base.getInt("seller_id"));
+                base.getInt("count"), base.getInt("seller_id"));
 
                 return book;
             }

@@ -68,7 +68,7 @@ public class DatabaseInitializer {
                             national_code TEXT NOT NULL UNIQUE,
                             phone_number TEXT NOT NULL UNIQUE,
                             state TEXT NOT NULL,
-                            store_code TEXT NOT NULL UNIQUE,
+                            store_id TEXT NOT NULL UNIQUE,
                             FOREIGN KEY (user_id) REFERENCES user(id));""");
                 }
             }
@@ -106,6 +106,7 @@ public class DatabaseInitializer {
                             count INTEGER NOT NULL,
                             price REAL NOT NULL,
                             name TEXT NOT NULL,
+                            average_rating  DOUBLE,
                             FOREIGN KEY (seller_id) REFERENCES seller(user_id));""");
                 }
             }
