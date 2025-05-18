@@ -29,6 +29,7 @@ public class ProductDAO {
         try (Connection connection = Database.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
+            type = findType(type);
             statement.setString(1, type);
             statement.setString(2, type);
             statement.setString(3, name);
@@ -61,6 +62,16 @@ public class ProductDAO {
         }
 
         return results;
+    }
+
+    private String findType(String type) {
+        if (type.equalsIgnoreCase("laptop") || type.equalsIgnoreCase("mobile")) {
+            return "digital";
+        } else if (type.equalsIgnoreCase("book")) {
+            return "book";
+        }
+
+        return null;
     }
 
     private Book fetchBook(Connection connection, int productId, ResultSet base) throws SQLException {
