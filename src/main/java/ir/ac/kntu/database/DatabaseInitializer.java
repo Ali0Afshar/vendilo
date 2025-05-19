@@ -18,6 +18,7 @@ public class DatabaseInitializer {
         createLaptopTable();
         createMobileTable();
         createBookTable();
+        createShoppingCartTable();
     }
 
     public static void createUserTable() {
@@ -183,6 +184,26 @@ public class DatabaseInitializer {
                             genre TEXT NOT NULL,
                             age_category TEXT NOT NULL,
                             isbn TEXT UNIQUE NOT NULL,
+                            FOREIGN KEY (product_id) REFERENCES product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createShoppingCartTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS shopping_cart (
+                            customer_id INTEGER,
+                            product_id INTEGER,
+                            count INTEGER NOT NULL,
+
+                            PRIMARY KEY (customer_id, product_id),
+                            FOREIGN KEY (customer_id) REFERENCES customer(id),
                             FOREIGN KEY (product_id) REFERENCES product(id));""");
                 }
             }
