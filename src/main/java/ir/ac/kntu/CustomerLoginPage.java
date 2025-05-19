@@ -2,7 +2,8 @@ package ir.ac.kntu;
 
 import ir.ac.kntu.database.CustomerDAO;
 
-public class CustomerLoginPage extends ActionPage{
+public class CustomerLoginPage extends ActionPage {
+    private int customerId;
     private String username;
     private final int STEP_COUNT = 2;
 
@@ -49,6 +50,8 @@ public class CustomerLoginPage extends ActionPage{
             return;
         }
 
+        customerId = dao.getCustomerIdByUsername(username);
+
         nextStep();
     }
 
@@ -64,6 +67,6 @@ public class CustomerLoginPage extends ActionPage{
 
     @Override
     public void nextPage() {
-        new CustomerMainMenuPage().handle();
+        new CustomerMainMenuPage(customerId).handle();
     }
 }

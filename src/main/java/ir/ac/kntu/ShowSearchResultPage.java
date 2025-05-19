@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ShowSearchResultPage extends MenuPage {
+    private int customerId;
     private int index = 0;
     private boolean ascending = true;
     private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
@@ -11,7 +12,8 @@ public class ShowSearchResultPage extends MenuPage {
     private List<Product> products;
     private List<String> options = new ArrayList<>();
 
-    public ShowSearchResultPage(List<Product> products) {
+    public ShowSearchResultPage(int customerId, List<Product> products) {
+        this.customerId = customerId;
         this.products = products;
         fillOptions();
     }
@@ -72,7 +74,7 @@ public class ShowSearchResultPage extends MenuPage {
             case "Exit" -> System.exit(0);
             default -> {
                 Product selectedProduct = products.get(MAX_PRODUCT_COUNT_DISPLAY * index + optionIndex);
-                new ProductDetailPage(selectedProduct).handle();
+                new ProductDetailPage(customerId, selectedProduct).handle();
             }
         }
     }
