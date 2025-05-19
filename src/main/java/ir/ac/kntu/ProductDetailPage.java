@@ -30,6 +30,32 @@ public class ProductDetailPage extends MenuPage{
 
         Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
     }
+
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+        
+        switch (options.get(optionIndex)) {
+            case "Add one more" -> {
+                count++;
+                fillOptions();
+            }
+            case "Remove one item" -> {
+                count--;
+                fillOptions();
+            }
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> { /* handle add to cart option */
+                CustomerDAO dao = new CustomerDAO();
+                if (dao.addToShoppingCart(customerId, product.getId(), count)) {
+                    Printer.printColored("Successfully add to shopping cart", TextColor.GREEN);
+                } else {
+                    Printer.printError("Something went wrong");
+                }
+            }
+        }
+    }
     
     private void fillOptions() {
         options.clear();
