@@ -94,4 +94,45 @@ public class CustomerDAO {
     
         return false;
     }
+
+    public boolean addToShoppingCart(int customerId, int productId, int count) {
+        String sql = "INSERT INTO shopping_cart (customer_id, product_id, count) VALUES (?, ?, ?)";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);
+            statement.setInt(2, productId);
+            statement.setInt(3, count);
+    
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected > 0;
+    
+        } catch (SQLException e) {
+            System.out.println("addToShoppingCart -> " + e.getMessage());
+            return false;
+        }
+    }
+
+    public int getCustomerIdByUsername(String identifier) {
+        String sql = "SELECT user_id FROM customers WHERE email = ? OR phone_number = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, identifier);
+            statement.setString(2, identifier);
+    
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                return resultSet.getInt("user_id");
+            }
+    
+        } catch (SQLException e) {
+            System.out.println("Error fetching user ID: " + e.getMessage());
+        }
+    
+        return -1;
+    }
 }
