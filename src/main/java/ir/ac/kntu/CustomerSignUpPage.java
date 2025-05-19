@@ -3,7 +3,7 @@ package ir.ac.kntu;
 import ir.ac.kntu.database.CustomerDAO;
 
 public class CustomerSignUpPage extends ActionPage {
-    private int customerId;
+    private Customer customer;
     private String firstName;
     private String lastName;
     private String email;
@@ -111,18 +111,17 @@ public class CustomerSignUpPage extends ActionPage {
 
     @Override
     public void nextPage() {
-        new CustomerMainMenuPage(customerId).handle();
+        new CustomerMainMenuPage(customer).handle();
     }
 
     @Override
     public boolean onComplete() {
         CustomerDAO dao = new CustomerDAO();
-        customerId = dao.addCustomer(new Customer(firstName, lastName, email, phoneNumber, password));
-
-        if (customerId == -1) {
+        if (!dao.addCustomer(new Customer(firstName, lastName, email, phoneNumber, password))) {
             return false;
         }
 
+        customer = dao.getCustomerByUsername(email);
         return true;
     }
 

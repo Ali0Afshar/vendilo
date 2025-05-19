@@ -3,7 +3,7 @@ package ir.ac.kntu;
 import ir.ac.kntu.database.CustomerDAO;
 
 public class CustomerLoginPage extends ActionPage {
-    private int customerId;
+    private Customer customer;
     private String username;
     private final int STEP_COUNT = 2;
 
@@ -50,7 +50,7 @@ public class CustomerLoginPage extends ActionPage {
             return;
         }
 
-        customerId = dao.getCustomerIdByUsername(username);
+        customer = dao.getCustomerByUsername(username);
 
         nextStep();
     }
@@ -67,6 +67,6 @@ public class CustomerLoginPage extends ActionPage {
 
     @Override
     public void nextPage() {
-        new CustomerMainMenuPage(customerId).handle();
+        new CustomerMainMenuPage(customer).handle();
     }
 }

@@ -42,11 +42,11 @@ public class CustomerDAO {
         return false;
     }
 
-    public int addCustomer(Customer customer) {
+    public boolean addCustomer(Customer customer) {
         int userId = UserDAO.addUser(customer);
         if (userId == -1) {
             Printer.printError("Failed to insert user.");
-            return -1;
+            return false;
         }
 
         customer.setId(userId);
@@ -62,12 +62,12 @@ public class CustomerDAO {
             statement.setString(4, customer.getEmail());
             statement.setString(5, customer.getPhoneNumber());
 
-            statement.executeUpdate();
-            return userId;
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected > 0;
 
         } catch (SQLException e) {
             Printer.printError("inserting customer: " + e.getMessage());
-            return -1;
+            return false;
         }
     }
 
@@ -114,25 +114,34 @@ public class CustomerDAO {
         }
     }
 
-    public int getCustomerIdByUsername(String identifier) {
+    public Customer getCustomerByUsername(String username) {
         String sql = "SELECT user_id FROM customers WHERE email = ? OR phone_number = ?";
     
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
     
-            statement.setString(1, identifier);
-            statement.setString(2, identifier);
+            statement.setString(1, username);
+            statement.setString(2, username);
     
             ResultSet resultSet = statement.executeQuery();
     
             if (resultSet.next()) {
-                return resultSet.getInt("user_id");
+                int userId = resultSet.getInt("user_id");
+                String email = resultSet.getString("email");
+                String phoneNumber = resultSet.getString("phone_number");
+                String firstName = resultSet.getString("first_name");
+                String lastName = resultSet.getString("last_name");
+                String address = resultSet.getString("address");
+                Customer customer = new Customer(firstName, lastName, email, phoneNumber, address);
+                customer.setId(userId);
+
+                return customer;
             }
     
         } catch (SQLException e) {
             System.out.println("Error fetching user ID: " + e.getMessage());
         }
     
-        return -1;
+        return null;
     }
 }

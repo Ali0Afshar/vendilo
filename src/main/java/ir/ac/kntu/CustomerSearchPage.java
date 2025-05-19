@@ -5,7 +5,7 @@ import java.util.List;
 import ir.ac.kntu.database.ProductDAO;
 
 public class CustomerSearchPage extends ActionPage {
-    private int customerId;
+    private Customer customer;
     private String productType;
     private String productName;
     private double minPrice;
@@ -15,8 +15,8 @@ public class CustomerSearchPage extends ActionPage {
 
     private final int STEP_COUNT = 4;
 
-    public CustomerSearchPage(int customerId) {
-        this.customerId = customerId;
+    public CustomerSearchPage(Customer customer) {
+        this.customer = customer;
     }
 
     @Override
@@ -138,7 +138,7 @@ public class CustomerSearchPage extends ActionPage {
 
     @Override
     public void nextPage() {
-        new ShowSearchResultPage(customerId, products).handle();
+        new ShowSearchResultPage(customer, products).handle();
     }
 }
 

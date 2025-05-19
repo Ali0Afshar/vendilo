@@ -3,6 +3,7 @@ package ir.ac.kntu;
 import ir.ac.kntu.database.SellerDAO;
 
 public abstract class Product {
+    private int id;
     private ProductType type; 
     private String name;
     private double price;
@@ -16,6 +17,14 @@ public abstract class Product {
         this.price = price;
         this.count = count;
         this.sellerId = sellerId;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public ProductType getType() {
@@ -43,10 +52,16 @@ public abstract class Product {
     }
 
     public String displayProduct() {
-        return "Name: " + name + 
+        String info = "Name: " + name + 
         "\nProduct type: " + type.name() + 
         "\nPrice: " + price +
         " | average rating: " + averageRating;
+
+        if (count == 0) {
+            info += "\nOut of stock";
+        }
+
+        return info;
     }
 
     public String getProductDetail() {

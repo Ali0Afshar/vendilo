@@ -1,10 +1,10 @@
 package ir.ac.kntu;
 
 public class CustomerMainMenuPage extends MenuPage{
-    private int customerId;
+    private Customer customer;
 
-    public CustomerMainMenuPage(int customerId) {
-        this.customerId = customerId;
+    public CustomerMainMenuPage(Customer customer) {
+        this.customer = customer;
     }
 
     @Override
@@ -19,8 +19,8 @@ public class CustomerMainMenuPage extends MenuPage{
     @Override
     public void handleOption() {
         switch (getOption(MainMenuOption.class)) {
-            case SEARCH -> new CustomerSearchPage(customerId).handle();
-            case SHOPPING_CART -> new CustomerShoppingCartPage().handle();
+            case SEARCH -> new CustomerSearchPage(customer).handle();
+            case SHOPPING_CART -> new CustomerShoppingCartPage(customer).handle();
             case ADDRESSES -> new CustomerAddressesPage().handle();
             case WALLET -> new CustomerWalletPage().handle();
             case ORDERS -> new CustomerOrdersPage().handle();

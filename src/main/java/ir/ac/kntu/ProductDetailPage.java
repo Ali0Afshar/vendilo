@@ -3,17 +3,15 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.database.CustomerDAO;
-
-public class ProductDetailPage extends MenuPage{
-    private int customerId;
+public class ProductDetailPage extends MenuPage {
+    private Customer customer;
     private Product product;
     private int count = 1;
 
     List<String> options = new ArrayList<>();
 
-    public ProductDetailPage(int customerId, Product product) {
-        this.customerId = customerId;
+    public ProductDetailPage(Customer customer, Product product) {
+        this.customer = customer;
         this.product = product;
         fillOptions();
     }
@@ -47,8 +45,8 @@ public class ProductDetailPage extends MenuPage{
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> { /* handle add to cart option */
-                CustomerDAO dao = new CustomerDAO();
-                if (dao.addToShoppingCart(customerId, product.getId(), count)) {
+                boolean success = customer.getShoppingCart().addProduct(product.getId(), count);
+                if (success) {
                     Printer.printColored("Successfully add to shopping cart", TextColor.GREEN);
                 } else {
                     Printer.printError("Something went wrong");
