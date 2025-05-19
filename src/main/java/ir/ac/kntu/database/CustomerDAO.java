@@ -42,11 +42,11 @@ public class CustomerDAO {
         return false;
     }
 
-    public static boolean addCustomer(Customer customer) {
+    public int addCustomer(Customer customer) {
         int userId = UserDAO.addUser(customer);
         if (userId == -1) {
             Printer.printError("Failed to insert user.");
-            return false;
+            return -1;
         }
 
         customer.setId(userId);
@@ -62,12 +62,12 @@ public class CustomerDAO {
             statement.setString(4, customer.getEmail());
             statement.setString(5, customer.getPhoneNumber());
 
-            int rows = statement.executeUpdate();
-            return rows > 0;
+            statement.executeUpdate();
+            return userId;
 
         } catch (SQLException e) {
             Printer.printError("inserting customer: " + e.getMessage());
-            return false;
+            return -1;
         }
     }
 
@@ -94,5 +94,4 @@ public class CustomerDAO {
     
         return false;
     }
-    
 }
