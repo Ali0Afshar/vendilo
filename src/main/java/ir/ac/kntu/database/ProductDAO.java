@@ -52,6 +52,7 @@ public class ProductDAO {
                 }
 
                 if (product != null) {
+                    product.setId(productId);
                     product.setAverageRating(resultSet.getDouble("average_rating"));
                     results.add(product);
                 }
@@ -65,6 +66,10 @@ public class ProductDAO {
     }
 
     private String findType(String type) {
+        if (type == null) {
+            return null;
+        }
+
         if (type.equalsIgnoreCase("laptop") || type.equalsIgnoreCase("mobile")) {
             return "digital";
         } else if (type.equalsIgnoreCase("book")) {
