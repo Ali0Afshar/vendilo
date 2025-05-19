@@ -203,7 +203,7 @@ public class DatabaseInitializer {
                             count INTEGER NOT NULL,
 
                             PRIMARY KEY (customer_id, product_id),
-                            FOREIGN KEY (customer_id) REFERENCES customer(id),
+                            FOREIGN KEY (customer_id) REFERENCES customer(user_id),
                             FOREIGN KEY (product_id) REFERENCES product(id));""");
                 }
             }
