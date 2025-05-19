@@ -63,4 +63,8 @@ public class Printer {
         typeText(text);
         System.out.println();
     }
+
+    public static void printColored(String text, TextColor color) {
+        System.out.println(color.getCode() + text + TextColor.RESET.getCode());
+    }
 }
