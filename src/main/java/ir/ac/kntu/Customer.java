@@ -17,8 +17,8 @@ public class Customer extends User{
     private List<SupportTicket> tickets = new ArrayList<>();
     private List<Transaction> transactions = new ArrayList<>();
 
-    public Customer(String firstName,String lastName, String email, String phoneNumber, String password) {
-        super(password);
+    public Customer(int id, String firstName,String lastName, String email, String phoneNumber, String password) {
+        super(id, password);
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;

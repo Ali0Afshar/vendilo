@@ -16,10 +16,10 @@ public class Seller extends User{
     private List<Product> products = new ArrayList<>();
     private List<Order> orders = new ArrayList<>();
 
-    public Seller(String password, String firstName, String lastName, String storeTitle, String nationalCode,
+    public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
             String phoneNumber, String state) {
 
-        super(password);
+        super(id, password);
         this.firstName = firstName;
         this.lastName = lastName;
         this.storeTitle = storeTitle;

@@ -4,12 +4,9 @@ public abstract class User {
     private int id;
     private String password;
 
-    public User(String password) {
-        this.password = password;
-    }
-
-    public void setId(int id) {
+    public User(int id, String password) {
         this.id = id;
+        this.password = password;
     }
 
     public int getId() {

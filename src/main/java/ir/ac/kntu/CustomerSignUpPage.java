@@ -117,7 +117,7 @@ public class CustomerSignUpPage extends ActionPage {
     @Override
     public boolean onComplete() {
         CustomerDAO dao = new CustomerDAO();
-        if (!dao.addCustomer(new Customer(firstName, lastName, email, phoneNumber, password))) {
+        if (!dao.addCustomer(firstName, lastName, email, phoneNumber, password)) {
             return false;
         }
 

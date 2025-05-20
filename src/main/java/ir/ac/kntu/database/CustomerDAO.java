@@ -42,25 +42,23 @@ public class CustomerDAO {
         return false;
     }
 
-    public boolean addCustomer(Customer customer) {
-        int userId = UserDAO.addUser(customer);
+    public boolean addCustomer(String firstName,String lastName, String email, String phoneNumber, String password) {
+        int userId = UserDAO.addUser("customer", password);
         if (userId == -1) {
             Printer.printError("Failed to insert user.");
             return false;
         }
-
-        customer.setId(userId);
 
         String sql = "INSERT INTO customers (user_id, first_name, last_name, email, phone) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
-            statement.setInt(1, customer.getId());
-            statement.setString(2, customer.getFirstName());
-            statement.setString(3, customer.getLastName());
-            statement.setString(4, customer.getEmail());
-            statement.setString(5, customer.getPhoneNumber());
+            statement.setInt(1, userId);
+            statement.setString(2, firstName);
+            statement.setString(3, lastName);
+            statement.setString(4, email);
+            statement.setString(5, phoneNumber);
 
             int rowsAffected = statement.executeUpdate();
             return rowsAffected > 0;
@@ -132,8 +130,7 @@ public class CustomerDAO {
                 String firstName = resultSet.getString("first_name");
                 String lastName = resultSet.getString("last_name");
                 String address = resultSet.getString("address");
-                Customer customer = new Customer(firstName, lastName, email, phoneNumber, address);
-                customer.setId(userId);
+                Customer customer = new Customer(userId, firstName, lastName, email, phoneNumber, address);
 
                 return customer;
             }
