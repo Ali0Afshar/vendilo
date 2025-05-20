@@ -1,0 +1,67 @@
+package ir.ac.kntu;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import ir.ac.kntu.database.ProductDAO;
+
+public class CustomerShoppingCartPage extends MenuPage{
+    private Customer customer;
+    private int index = 0;
+    private double totalPrice;
+
+    private List<Product> products;
+    private List<String> options = new ArrayList<>();
+
+    private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
+
+    public CustomerShoppingCartPage(Customer customer) {
+        ProductDAO dao = new ProductDAO();
+        this.customer = customer;
+        products = dao.getShoppingCartProduct(customer.getId());
+        totalPrice = customer.getShoppingCart().getTotalPrice();
+        fillOptions();
+    }
+
+    @Override
+    public void printMenu() {
+        String title = "Shopping cart";
+        String message = "Choice Option";
+        String description;
+
+        if (products.size() == 0) {
+            description = "Shopping cart is empty.";
+        } else {
+            description = "Total price: " + String.valueOf(totalPrice);
+        }
+
+        Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
+
+    }
+
+    private void fillOptions() {
+        options.clear();
+
+        if (products.size() == 0) {
+            options.add("Back");
+            options.add("Exit");
+            return;
+        }
+
+        for (int i = index; i < products.size() && i < index + MAX_PRODUCT_COUNT_DISPLAY; i++) {
+            options.add(products.get(i).displayProductWithCountInShoppingCart(customer.getId()));
+        }
+
+        options.add("Buy");
+
+        if (index > 0) {
+            options.add("Previous");
+        }
+        if (index + MAX_PRODUCT_COUNT_DISPLAY < products.size()) {
+            options.add("Next");
+        }
+
+        options.add("Back");
+        options.add("Exit");
+    }
+}
