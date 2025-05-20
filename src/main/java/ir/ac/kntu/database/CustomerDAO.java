@@ -141,4 +141,82 @@ public class CustomerDAO {
     
         return null;
     }
+
+    public double getTotalPriceOfShoppingCart(int customerId) {
+        String sql = """
+            SELECT COALESCE(SUM(p.price * sc.count), 0) AS total_price
+            FROM shopping_cart sc
+            JOIN product p ON sc.product_id = p.id
+            WHERE sc.customer_id = ?
+            """;
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                return resultSet.getDouble(1);
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("calculating total price: " + e.getMessage());
+        }
+    
+        return 0.0;
+    }
+    
+    public int getProductCountInShoppingCart(int customerId, int productId) {
+        String sql = """
+            SELECT count FROM shopping_cart
+            WHERE customer_id = ? AND product_id = ?
+            """;
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);
+            statement.setInt(2, productId);
+    
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                return resultSet.getInt("count");
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("fetching product count: " + e.getMessage());
+        }
+    
+        return 0;
+    }
+    
+
+    public boolean updateProductCountInShoppingCart(int customerId, int productId, int newCount) {
+        String sql = """
+            UPDATE shopping_cart
+            SET count = ?
+            WHERE customer_id = ? AND product_id = ?
+            """;
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, newCount);
+            statement.setInt(2, customerId);
+            statement.setInt(3, productId);
+    
+            int rowsUpdated = statement.executeUpdate();
+    
+            if (rowsUpdated > 0) {
+                return true;
+            }
+        } catch (SQLException e) {
+            Printer.printError("updating shopping cart: " + e.getMessage());
+        }
+
+        return false;
+    }
+    
 }
