@@ -65,6 +65,49 @@ public class ProductDAO {
         return results;
     }
 
+    public List<Product> getShoppingCartProduct(int customerId) {
+        List<Product> results = new ArrayList<>();
+    
+        String sql = """
+            SELECT p.*, sc.count AS cart_count
+            FROM shopping_cart sc
+            JOIN product p ON sc.product_id = p.id
+            WHERE sc.customer_id = ?
+            """;
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            while (resultSet.next()) {
+                String productType = resultSet.getString("type");
+                int productId = resultSet.getInt("id");
+    
+                Product product = null;
+    
+                if ("book".equalsIgnoreCase(productType)) {
+                    product = fetchBook(connection, productId, resultSet);
+                } else if ("digital".equalsIgnoreCase(productType)) {
+                    product = fetchDigital(connection, productId, resultSet);
+                }
+    
+                if (product != null) {
+                    product.setId(productId);
+                    product.setAverageRating(resultSet.getDouble("average_rating"));
+                    results.add(product);
+                }
+            }
+    
+        } catch (SQLException e) {
+            System.out.println("Error fetching shopping cart products: " + e.getMessage());
+        }
+    
+        return results;
+    }
+    
+
     private String findType(String type) {
         if (type == null) {
             return null;
