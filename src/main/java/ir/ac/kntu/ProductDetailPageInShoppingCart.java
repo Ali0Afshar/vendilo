@@ -1,0 +1,51 @@
+package ir.ac.kntu;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ProductDetailPageInShoppingCart extends MenuPage {
+    private Customer customer;
+    private Product product;
+    private int count;
+
+    List<String> options = new ArrayList<>();
+
+    public ProductDetailPageInShoppingCart(Customer customer, Product product) {
+        this.customer = customer;
+        this.product = product;
+        count = customer.getShoppingCart().getProductCount(product.getId());
+        fillOptions();
+    }
+
+    @Override
+    public void printMenu() {
+        String title = "Product";
+        String message = "Choice Option";
+        String description = product.getProductDetail();
+
+        if (product.getCount() < 1) {
+            description += "\nOut of stock";
+        }
+
+        description += "\n" + count + " of these products are in your cart";
+
+        Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
+    }
+    
+    private void fillOptions() {
+        options.clear();
+
+        if (product.getCount() > count) {
+            options.add("Add one more");
+        }
+
+        if (count >= 1) {
+            options.add("Remove one item");
+            options.add("Remove all items");
+        }
+
+        options.add("Back");
+        options.add("Exit");
+    }
+
+}
