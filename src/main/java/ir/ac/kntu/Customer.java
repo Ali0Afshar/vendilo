@@ -25,6 +25,14 @@ public class Customer extends User{
         this.phoneNumber = phoneNumber;
     }
 
+    public ShoppingCart getShoppingCart() {
+        return shoppingCart;
+    }
+
+    public double getBalance() {
+        return wallet.getBalance();
+    }
+
     public String getFirstName() {
         return firstName;
     }
