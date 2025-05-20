@@ -1,5 +1,6 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.SellerDAO;
 
 public abstract class Product {
@@ -62,6 +63,11 @@ public abstract class Product {
         }
 
         return info;
+    }
+
+    public String displayProductWithCountInShoppingCart(int customerId) {
+        CustomerDAO dao = new CustomerDAO();
+        return displayProduct() + "\nCount: " + dao.getProductCountInShoppingCart(customerId, id);
     }
 
     public String getProductDetail() {
