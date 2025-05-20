@@ -31,6 +31,32 @@ public class ProductDetailPageInShoppingCart extends MenuPage {
 
         Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
     }
+
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+        
+        switch (options.get(optionIndex)) {
+            case "Add one more" -> {
+                count++;
+                fillOptions();
+                customer.getShoppingCart().updateProductCount(product.getId(), count);
+            }
+            case "Remove one item" -> {
+                count--;
+                fillOptions();
+                customer.getShoppingCart().updateProductCount(product.getId(), count);
+            }
+            case "Remove all items" -> {
+                count = 0;
+                fillOptions();
+                customer.getShoppingCart().updateProductCount(product.getId(), count);
+            }
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> {}
+        }
+    }
     
     private void fillOptions() {
         options.clear();
