@@ -19,6 +19,7 @@ public class DatabaseInitializer {
         createMobileTable();
         createBookTable();
         createShoppingCartTable();
+        createAddressTable();
     }
 
     public static void createUserTable() {
@@ -205,6 +206,26 @@ public class DatabaseInitializer {
                             PRIMARY KEY (customer_id, product_id),
                             FOREIGN KEY (customer_id) REFERENCES customer(user_id),
                             FOREIGN KEY (product_id) REFERENCES product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createAddressTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS address (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            user_id INTEGER NOT NULL,
+                            title TEXT NOT NULL,
+                            state TEXT NOT NULL,
+                            city TEXT NOT NULL,
+                            description TEXT NOT NULL,
+                            FOREIGN KEY (user_id) REFERENCES user(id));""");
                 }
             }
         } catch (SQLException e) {
