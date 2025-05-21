@@ -3,7 +3,10 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Customer extends User{
+import ir.ac.kntu.database.CustomerDAO;
+
+public class Customer extends User {
+    private int id;
     private String firstName;
 	private String lastName;
     private String email;
@@ -19,10 +22,33 @@ public class Customer extends User{
 
     public Customer(int id, String firstName,String lastName, String email, String phoneNumber, String password) {
         super(id, password);
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
+    }
+
+
+    public Wallet getWallet() {
+        return wallet;
+    }
+
+    public List<Address> getAddresses() {
+        CustomerDAO dao = new CustomerDAO();
+        return dao.getAddresses(id);
+    }
+
+    public List<Order> getOrders() {
+        return orders;
+    }
+
+    public List<SupportTicket> getTickets() {
+        return tickets;
+    }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
     }
 
     public ShoppingCart getShoppingCart() {

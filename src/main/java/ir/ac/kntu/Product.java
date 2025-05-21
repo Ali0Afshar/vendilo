@@ -48,6 +48,11 @@ public abstract class Product {
         return averageRating;
     }
 
+    public String getSellerState() {
+        SellerDAO dao = new SellerDAO();
+        return dao.getSellerState(sellerId);
+    }
+
     public void setAverageRating(double averageRating) {
         this.averageRating = averageRating;
     }
