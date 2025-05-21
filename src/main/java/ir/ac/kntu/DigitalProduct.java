@@ -1,12 +1,13 @@
 package ir.ac.kntu;
 
-public abstract class DigitalProduct extends Product{
+public abstract class DigitalProduct extends Product {
     private DigitalProductType digitalProductType;
     private String brand;
-	private String internalMemorySize;
-	private String ramSize;
+    private String internalMemorySize;
+    private String ramSize;
 
-    public DigitalProduct(ProductType type, String name, double price, DigitalProductType digitalProductType, String brand,
+    public DigitalProduct(ProductType type, String name, double price, DigitalProductType digitalProductType,
+            String brand,
             String internalMemorySize, String ramSize, int count, int sellerId) {
 
         super(type, name, price, count, sellerId);
@@ -18,9 +19,9 @@ public abstract class DigitalProduct extends Product{
 
     @Override
     public String getProductDetail() {
-        return super.getProductDetail() + 
-        "\nBrand: " + brand +
-        "\nInternal memory size: " + internalMemorySize +
-        "\nRAM size: " + ramSize;
+        return super.getProductDetail() +
+                "\nBrand: " + brand +
+                "\nInternal memory size: " + internalMemorySize +
+                "\nRAM size: " + ramSize;
     }
 }

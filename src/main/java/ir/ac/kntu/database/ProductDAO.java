@@ -19,15 +19,15 @@ public class ProductDAO {
         List<Product> results = new ArrayList<>();
 
         String sql = """
-            SELECT * FROM product
-            WHERE (? IS NULL OR type = ?)
-            AND (? IS NULL OR name LIKE ?)
-            AND price >= ?
-            AND (? = -1 OR price <= ?)
-        """;
+                    SELECT * FROM product
+                    WHERE (? IS NULL OR type = ?)
+                    AND (? IS NULL OR name LIKE ?)
+                    AND price >= ?
+                    AND (? = -1 OR price <= ?)
+                """;
 
         try (Connection connection = Database.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             type = findType(type);
             statement.setString(1, type);
@@ -67,46 +67,45 @@ public class ProductDAO {
 
     public List<Product> getShoppingCartProduct(int customerId) {
         List<Product> results = new ArrayList<>();
-    
+
         String sql = """
-            SELECT p.*, sc.count AS cart_count
-            FROM shopping_cart sc
-            JOIN product p ON sc.product_id = p.id
-            WHERE sc.customer_id = ?
-            """;
-    
+                SELECT p.*, sc.count AS cart_count
+                FROM shopping_cart sc
+                JOIN product p ON sc.product_id = p.id
+                WHERE sc.customer_id = ?
+                """;
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setInt(1, customerId);
             ResultSet resultSet = statement.executeQuery();
-    
+
             while (resultSet.next()) {
                 String productType = resultSet.getString("type");
                 int productId = resultSet.getInt("id");
-    
+
                 Product product = null;
-    
+
                 if ("book".equalsIgnoreCase(productType)) {
                     product = fetchBook(connection, productId, resultSet);
                 } else if ("digital".equalsIgnoreCase(productType)) {
                     product = fetchDigital(connection, productId, resultSet);
                 }
-    
+
                 if (product != null) {
                     product.setId(productId);
                     product.setAverageRating(resultSet.getDouble("average_rating"));
                     results.add(product);
                 }
             }
-    
+
         } catch (SQLException e) {
             System.out.println("Error fetching shopping cart products: " + e.getMessage());
         }
-    
+
         return results;
     }
-    
 
     private String findType(String type) {
         if (type == null) {
@@ -130,9 +129,11 @@ public class ProductDAO {
             ResultSet resultSet = statement.executeQuery();
 
             if (resultSet.next()) {
-                Book book = new Book(ProductType.BOOK, base.getString("name"), base.getDouble("price"), resultSet.getString("author_name"),
-                resultSet.getInt("page_count"), resultSet.getString("genre"), resultSet.getString("age_category"), resultSet.getString("isbn"), 
-                base.getInt("count"), base.getInt("seller_id"));
+                Book book = new Book(ProductType.BOOK, base.getString("name"), base.getDouble("price"),
+                        resultSet.getString("author_name"),
+                        resultSet.getInt("page_count"), resultSet.getString("genre"),
+                        resultSet.getString("age_category"), resultSet.getString("isbn"),
+                        base.getInt("count"), base.getInt("seller_id"));
 
                 return book;
             }
@@ -160,16 +161,20 @@ public class ProductDAO {
         return null;
     }
 
-    private Laptop fetchLaptop(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base) throws SQLException {
+    private Laptop fetchLaptop(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base)
+            throws SQLException {
         String sql = "SELECT * FROM laptop WHERE digital_product_id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, digitalId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                Laptop laptop = new Laptop(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"), DigitalProductType.LAPTOP,
-                digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"), digitalRow.getString("ram_size"),
-                resultSet.getString("gpu_model"), resultSet.getBoolean("has_bluetooth"), resultSet.getBoolean("has_webcam"),
-                base.getInt("count"), base.getInt("seller_id"));
+                Laptop laptop = new Laptop(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"),
+                        DigitalProductType.LAPTOP,
+                        digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"),
+                        digitalRow.getString("ram_size"),
+                        resultSet.getString("gpu_model"), resultSet.getBoolean("has_bluetooth"),
+                        resultSet.getBoolean("has_webcam"),
+                        base.getInt("count"), base.getInt("seller_id"));
 
                 return laptop;
             }
@@ -177,22 +182,25 @@ public class ProductDAO {
         return null;
     }
 
-    private Mobile fetchMobile(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base) throws SQLException {
+    private Mobile fetchMobile(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base)
+            throws SQLException {
         String sql = "SELECT * FROM mobile WHERE digital_product_id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, digitalId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                Mobile mobile = new Mobile(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"), DigitalProductType.LAPTOP,
-                digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"), digitalRow.getString("ram_size"),
-                resultSet.getString("rear_camera_resolution"), resultSet.getString("front_camera_resolution"), resultSet.getString("network"),
-                base.getInt("count"), base.getInt("seller_id"));
+                Mobile mobile = new Mobile(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"),
+                        DigitalProductType.LAPTOP,
+                        digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"),
+                        digitalRow.getString("ram_size"),
+                        resultSet.getString("rear_camera_resolution"), resultSet.getString("front_camera_resolution"),
+                        resultSet.getString("network"),
+                        base.getInt("count"), base.getInt("seller_id"));
 
                 return mobile;
             }
         }
         return null;
     }
-
 
 }

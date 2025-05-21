@@ -1,10 +1,10 @@
 package ir.ac.kntu;
 
-public class Mobile extends DigitalProduct{
+public class Mobile extends DigitalProduct {
     private String rearCameraResolution;
     private String frontCameraResolution;
     private String network;
-    
+
     public Mobile(ProductType type, String name, double price, DigitalProductType digitalProductType, String brand,
             String internalMemorySize, String ramSize, String rearCameraResolution, String frontCameraResolution,
             String network, int count, int sellerId) {
@@ -18,8 +18,8 @@ public class Mobile extends DigitalProduct{
     @Override
     public String getProductDetail() {
         return super.getProductDetail() +
-        "\nRear camera resolution: " + rearCameraResolution +
-        "\nFront camera resolution: " + frontCameraResolution + 
-        "\nNetwork: " + network;
+                "\nRear camera resolution: " + rearCameraResolution +
+                "\nFront camera resolution: " + frontCameraResolution +
+                "\nNetwork: " + network;
     }
 }

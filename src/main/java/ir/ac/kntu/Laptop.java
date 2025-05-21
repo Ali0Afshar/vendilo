@@ -1,12 +1,13 @@
 package ir.ac.kntu;
 
-public class Laptop extends DigitalProduct{
+public class Laptop extends DigitalProduct {
     private String gpuModel;
     private boolean hasBluetooth;
     private boolean hasWebcam;
 
     public Laptop(ProductType type, String name, double price, DigitalProductType digitalProductType, String brand,
-            String internalMemorySize, String ramSize, String gpuModel, boolean hasBluetooth, boolean hasWebcam, int count, int sellerId) {
+            String internalMemorySize, String ramSize, String gpuModel, boolean hasBluetooth, boolean hasWebcam,
+            int count, int sellerId) {
 
         super(type, name, price, digitalProductType, brand, internalMemorySize, ramSize, count, sellerId);
         this.gpuModel = gpuModel;
@@ -18,7 +19,7 @@ public class Laptop extends DigitalProduct{
     public String getProductDetail() {
         String hasBluetooth;
         String hasWebcam;
-        
+
         if (this.hasBluetooth) {
             hasBluetooth = "Yes";
         } else {
@@ -30,9 +31,9 @@ public class Laptop extends DigitalProduct{
             hasWebcam = "No";
         }
 
-        return super.getProductDetail() + 
-        "\nGPU model: " + gpuModel +
-        "\nBluetooth: " + hasBluetooth +
-        "\nWebcam: " + hasWebcam;
+        return super.getProductDetail() +
+                "\nGPU model: " + gpuModel +
+                "\nBluetooth: " + hasBluetooth +
+                "\nWebcam: " + hasWebcam;
     }
 }

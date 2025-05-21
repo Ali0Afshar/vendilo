@@ -2,10 +2,10 @@ package ir.ac.kntu;
 
 public class Book extends Product {
     private String authorName;
-	private int pageCount;
+    private int pageCount;
     private String genre;
-	private String ageCategory;
-	private String isbn;
+    private String ageCategory;
+    private String isbn;
 
     public Book(ProductType type, String name, double price, String authorName, int pageCount, String genre,
             String ageCategory, String isbn, int count, int sellerId) {
@@ -17,14 +17,14 @@ public class Book extends Product {
         this.ageCategory = ageCategory;
         this.isbn = isbn;
     }
-    
+
     @Override
     public String getProductDetail() {
         return super.getProductDetail() +
-        "\nAuthor name: " + authorName + 
-        "\nNumber of page: " + pageCount +
-        "\nGenre: " + genre +
-        "\nAge group: " + ageCategory +
-        "\nISBN: " + isbn;
+                "\nAuthor name: " + authorName +
+                "\nNumber of page: " + pageCount +
+                "\nGenre: " + genre +
+                "\nAge group: " + ageCategory +
+                "\nISBN: " + isbn;
     }
 }

@@ -8,7 +8,7 @@ public class ProductDetailPage extends MenuPage {
     private Product product;
     private int count = 1;
 
-    List<String> options = new ArrayList<>();
+    private List<String> options = new ArrayList<>();
 
     public ProductDetailPage(Customer customer, Product product) {
         this.customer = customer;

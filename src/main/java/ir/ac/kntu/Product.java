@@ -5,7 +5,7 @@ import ir.ac.kntu.database.SellerDAO;
 
 public abstract class Product {
     private int id;
-    private ProductType type; 
+    private ProductType type;
     private String name;
     private double price;
     private int count;
@@ -53,10 +53,10 @@ public abstract class Product {
     }
 
     public String displayProduct() {
-        String info = "Name: " + name + 
-        "\nProduct type: " + type.name() + 
-        "\nPrice: " + price +
-        " | average rating: " + averageRating;
+        String info = "Name: " + name +
+                "\nProduct type: " + type.name() +
+                "\nPrice: " + price +
+                " | average rating: " + averageRating;
 
         if (count == 0) {
             info += "\nOut of stock";
@@ -76,8 +76,8 @@ public abstract class Product {
         String storeState = dao.getStoreStateById(sellerId);
 
         return "Product type: " + type.name() +
-        "\nname: " + name +
-        "\nPrice: " + price + " | average rating: " + averageRating +
-        "\nstore name: " + storeName + " | store state: " + storeState;
+                "\nname: " + name +
+                "\nPrice: " + price + " | average rating: " + averageRating +
+                "\nstore name: " + storeName + " | store state: " + storeState;
     }
 }
