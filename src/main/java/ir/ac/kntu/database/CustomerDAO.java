@@ -1,7 +1,10 @@
 package ir.ac.kntu.database;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
+import ir.ac.kntu.Address;
 import ir.ac.kntu.Customer;
 import ir.ac.kntu.Printer;
 
@@ -219,4 +222,29 @@ public class CustomerDAO {
         return false;
     }
     
+    public List<Address> getAddresses(int customerId) {
+        String sql = "SELECT * FROM address WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);    
+            ResultSet resultSet = statement.executeQuery();
+
+            List<Address> addresses = new ArrayList<>();
+    
+            while (resultSet.next()) {
+                addresses.add(new Address(customerId, resultSet.getString("title"), 
+                resultSet.getString("state"), resultSet.getString("city"), 
+                resultSet.getString("description")));
+            }
+
+            return addresses;
+    
+        } catch (SQLException e) {
+            Printer.printError("fetching product count: " + e.getMessage());
+        }
+    
+        return null;
+    }
 }
