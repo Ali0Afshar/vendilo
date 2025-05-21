@@ -42,4 +42,24 @@ public class SellerDAO {
 
         return null;
     }
+
+    public String getSellerState(int sellerId) {
+        String query = "SELECT state FROM seller WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+    
+            statement.setInt(1, sellerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                return resultSet.getString("state");
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getSellerState -> " + e.getMessage());
+        }
+    
+        return null;
+    }
 }
