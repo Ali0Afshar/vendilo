@@ -3,6 +3,7 @@ package ir.ac.kntu;
 import java.util.List;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.database.ProductDAO;
 
 public class ShoppingCart {
     private int customerId;
@@ -36,5 +37,10 @@ public class ShoppingCart {
     public void updateProductCount(int productId, int count) {
         CustomerDAO dao = new CustomerDAO();
         dao.updateProductCountInShoppingCart(customerId, productId, count);
+    }
+
+    public List<Product> getProducts() {
+        ProductDAO dao = new ProductDAO();
+        return dao.getShoppingCartProduct(customerId);
     }
 }

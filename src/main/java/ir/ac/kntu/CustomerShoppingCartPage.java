@@ -16,9 +16,8 @@ public class CustomerShoppingCartPage extends MenuPage{
     private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
 
     public CustomerShoppingCartPage(Customer customer) {
-        ProductDAO dao = new ProductDAO();
         this.customer = customer;
-        products = dao.getShoppingCartProduct(customer.getId());
+        products = customer.getShoppingCart().getProducts();
         totalPrice = customer.getShoppingCart().getTotalPrice();
         fillOptions();
     }
@@ -44,7 +43,7 @@ public class CustomerShoppingCartPage extends MenuPage{
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Buy" -> handleBuyOption();
+            case "Choice address" -> new ChoiceAddressPage(customer).handle();
             case "Previous" -> {
                 index -= MAX_PRODUCT_COUNT_DISPLAY;
                 fillOptions();
@@ -79,11 +78,11 @@ public class CustomerShoppingCartPage extends MenuPage{
         if (customer.getBalance() < totalPrice) {
             Printer.printError("Insufficient funds. You have $" + customer.getBalance() +  
             " in your account, but your cart is $" + totalPrice + ".");
-            return;
+            canBuy = false;
         }
 
         if (canBuy) {
-            new ChoiceAddressPage(customer);
+            
         }
     }
 
@@ -100,7 +99,7 @@ public class CustomerShoppingCartPage extends MenuPage{
             options.add(products.get(i).displayProductWithCountInShoppingCart(customer.getId()));
         }
 
-        options.add("Buy");
+        options.add("Choice address");
 
         if (index > 0) {
             options.add("Previous");
