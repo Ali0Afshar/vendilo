@@ -34,6 +34,28 @@ public class ChoiceAddressPage extends MenuPage {
 
     }
 
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionIndex)) {
+            case "Add address" -> new AddAddressPage(customer).handle();
+            case "Previous" -> {
+                index -= MAX_ADDRESS_COUNT_DISPLAY;
+                fillOptions();
+            }
+            case "Next" -> {
+                index += MAX_ADDRESS_COUNT_DISPLAY;
+                fillOptions();
+            }
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> {
+                new ShoppingPage(customer, addresses.get(MAX_ADDRESS_COUNT_DISPLAY * index + optionIndex)).handle();
+            }
+        }
+    }
+
     private void fillOptions() {
         options.clear();
 
