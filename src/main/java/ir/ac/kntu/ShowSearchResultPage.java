@@ -73,7 +73,7 @@ public class ShowSearchResultPage extends MenuPage {
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
-                Product selectedProduct = products.get(MAX_PRODUCT_COUNT_DISPLAY * index + optionIndex);
+                Product selectedProduct = products.get(index + optionIndex);
                 new ProductDetailPage(customer, selectedProduct).handle();
             }
         }

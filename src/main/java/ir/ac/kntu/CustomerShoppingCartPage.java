@@ -55,34 +55,13 @@ public class CustomerShoppingCartPage extends MenuPage{
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
-                Product selectedProduct = products.get(MAX_PRODUCT_COUNT_DISPLAY * index + optionIndex);
+                Product selectedProduct = products.get(index + optionIndex);
                 new ProductDetailPageInShoppingCart(customer, selectedProduct).handle();
                 ProductDAO dao = new ProductDAO();
                 products = dao.getShoppingCartProduct(customer.getId());
                 totalPrice = customer.getShoppingCart().getTotalPrice();
                 fillOptions();
             }
-        }
-    }
-
-    private void handleBuyOption() {
-        boolean canBuy = true;
-
-        for (Product product : products) {
-            if (product.getCount() < customer.getShoppingCart().getProductCount(product.getId())) {
-                Printer.printError("This quantity of product " + product.getName() + " is not available");
-                canBuy = false;
-            }
-        }
-
-        if (customer.getBalance() < totalPrice) {
-            Printer.printError("Insufficient funds. You have $" + customer.getBalance() +  
-            " in your account, but your cart is $" + totalPrice + ".");
-            canBuy = false;
-        }
-
-        if (canBuy) {
-            
         }
     }
 

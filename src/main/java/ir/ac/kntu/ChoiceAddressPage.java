@@ -51,7 +51,7 @@ public class ChoiceAddressPage extends MenuPage {
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
-                new ShoppingPage(customer, addresses.get(MAX_ADDRESS_COUNT_DISPLAY * index + optionIndex)).handle();
+                new ShoppingPage(customer, addresses.get(index + optionIndex)).handle();
             }
         }
     }
