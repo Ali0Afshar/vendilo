@@ -109,4 +109,23 @@ public class EditAddressPage extends ActionPage {
     public boolean isComplete() {
         return getStep() >= STEP_COUNT;
     }
+
+    @Override
+    public boolean onComplete() {
+        Address address = new Address(-1, customer.getId(), addressTitle, state, city, description);
+
+        if (customer.getAddresses().contains(address)) {
+            Printer.printError("This address already exist");
+            return false;
+        }
+
+        customer.updateAddress(this.address.getId(), address);
+        Printer.printColored("Address successfully updated", TextColor.GREEN);
+        return true;
+    }
+
+    @Override
+    public void nextPage() {
+        stopRunning();
+    }    
 }
