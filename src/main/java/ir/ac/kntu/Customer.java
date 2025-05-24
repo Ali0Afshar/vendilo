@@ -39,8 +39,7 @@ public class Customer extends User {
 
     public List<Address> getAddresses() {
         if (addresses == null) {
-            CustomerDAO dao = new CustomerDAO();
-            addresses = dao.getAddresses(id);
+            addresses = CustomerDAO.getAddresses(id);
         }
 
         return addresses;
@@ -99,16 +98,14 @@ public class Customer extends User {
     }
 
     public void buy(Address address) {
-        CustomerDAO dao = new CustomerDAO();
-
         wallet.reduceAmount(shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
 
-        dao.addOrder(id, shoppingCart, address);
+        CustomerDAO.addOrder(id, shoppingCart, address);
 
         for (Product product : shoppingCart.getProducts()) {
             int productId = product.getId();
-            int productCount = dao.getProductCountInShoppingCart(id, productId);
-            dao.reduceProductCount(productId, productCount);
+            int productCount = CustomerDAO.getProductCountInShoppingCart(id, productId);
+            CustomerDAO.reduceProductCount(productId, productCount);
         }
         
         shoppingCart.clear();
@@ -116,8 +113,7 @@ public class Customer extends User {
     }
 
     public void addAddress(Address address) {
-        CustomerDAO dao = new CustomerDAO();
-        dao.addAddress(address);
+        CustomerDAO.addAddress(address);
 
         addresses = null;
     }

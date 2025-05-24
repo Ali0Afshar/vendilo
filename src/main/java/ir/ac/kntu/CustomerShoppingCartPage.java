@@ -51,8 +51,7 @@ public class CustomerShoppingCartPage extends MenuPage{
             default -> {
                 Product selectedProduct = products.get(index + optionIndex);
                 new ProductDetailPageInShoppingCart(customer, selectedProduct).handle();
-                ProductDAO dao = new ProductDAO();
-                products = dao.getShoppingCartProduct(customer.getId());
+                products = ProductDAO.getShoppingCartProduct(customer.getId());
                 totalPrice = customer.getShoppingCart().getTotalPrice();
             }
         }

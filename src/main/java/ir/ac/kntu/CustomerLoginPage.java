@@ -31,9 +31,7 @@ public class CustomerLoginPage extends ActionPage {
     }
 
     private void handleUsername(String input) {
-        CustomerDAO dao = new CustomerDAO();
-
-        if (!dao.isExistEmail(input) && !dao.isExistPhoneNumber(input)) {
+        if (!CustomerDAO.isExistEmail(input) && !CustomerDAO.isExistPhoneNumber(input)) {
             Printer.printError("This email/phone number does not exist.");
             return;
         }
@@ -43,14 +41,12 @@ public class CustomerLoginPage extends ActionPage {
     }
 
     private void handlePassword(String input) {
-        CustomerDAO dao = new CustomerDAO();
-
-        if (!dao.isValidCustomerLogin(username, input)) {
+        if (!CustomerDAO.isValidCustomerLogin(username, input)) {
             Printer.printError("Invalid email/phone or password.");
             return;
         }
 
-        customer = dao.getCustomerByUsername(username);
+        customer = CustomerDAO.getCustomerByUsername(username);
 
         nextStep();
     }

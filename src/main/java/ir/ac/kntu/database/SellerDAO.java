@@ -5,7 +5,7 @@ import java.sql.*;
 import ir.ac.kntu.Printer;
 
 public class SellerDAO {
-    public String getStoreTitleById(int sellerId) {
+    public static String getStoreTitleById(int sellerId) {
         String sql = "SELECT store_title FROM seller WHERE user_id = ?";
         try (Connection connection = Database.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -24,7 +24,7 @@ public class SellerDAO {
         return null;
     }
 
-    public String getStoreStateById(int sellerId) {
+    public static String getStoreStateById(int sellerId) {
         String sql = "SELECT state FROM seller WHERE user_id = ?";
         try (Connection connection = Database.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -43,7 +43,7 @@ public class SellerDAO {
         return null;
     }
 
-    public String getSellerState(int sellerId) {
+    public static String getSellerState(int sellerId) {
         String query = "SELECT state FROM seller WHERE user_id = ?";
     
         try (Connection connection = Database.getConnection();

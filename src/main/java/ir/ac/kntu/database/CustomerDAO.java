@@ -12,7 +12,7 @@ import ir.ac.kntu.ShoppingCart;
 import ir.ac.kntu.util.Calendar;
 
 public class CustomerDAO {
-    public boolean isExistEmail(String email) {
+    public static boolean isExistEmail(String email) {
         String sql = "SELECT * FROM customers WHERE email = ?";
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -30,7 +30,7 @@ public class CustomerDAO {
         return false;
     }
 
-    public boolean isExistPhoneNumber(String phoneNumber) {
+    public static boolean isExistPhoneNumber(String phoneNumber) {
         String sql = "SELECT * FROM customers WHERE phone = ?";
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -48,7 +48,7 @@ public class CustomerDAO {
         return false;
     }
 
-    public boolean addCustomer(String firstName,String lastName, String email, String phoneNumber, String password) {
+    public static  boolean addCustomer(String firstName,String lastName, String email, String phoneNumber, String password) {
         int userId = UserDAO.addUser("customer", password);
         if (userId == -1) {
             Printer.printError("Failed to insert user.");
@@ -75,7 +75,7 @@ public class CustomerDAO {
         }
     }
 
-    public boolean isValidCustomerLogin(String username, String password) {
+    public static  boolean isValidCustomerLogin(String username, String password) {
         String sql = "SELECT u.id " +
                      "FROM users u " +
                      "JOIN customers c ON u.id = c.user_id " +
@@ -99,7 +99,7 @@ public class CustomerDAO {
         return false;
     }
 
-    public boolean addToShoppingCart(int customerId, int productId, int count) {
+    public static  boolean addToShoppingCart(int customerId, int productId, int count) {
         String sql = "INSERT INTO shopping_cart (customer_id, product_id, count) VALUES (?, ?, ?)";
     
         try (Connection connection = Database.getConnection();
@@ -118,7 +118,7 @@ public class CustomerDAO {
         }
     }
 
-    public Customer getCustomerByUsername(String username) {
+    public static  Customer getCustomerByUsername(String username) {
         String sql = "SELECT user_id FROM customers WHERE email = ? OR phone_number = ?";
     
         try (Connection connection = Database.getConnection();
@@ -148,7 +148,7 @@ public class CustomerDAO {
         return null;
     }
 
-    public double getTotalPriceOfShoppingCart(int customerId) {
+    public static  double getTotalPriceOfShoppingCart(int customerId) {
         String sql = """
             SELECT COALESCE(SUM(p.price * sc.count), 0) AS total_price
             FROM shopping_cart sc
@@ -173,7 +173,7 @@ public class CustomerDAO {
         return 0.0;
     }
     
-    public int getProductCountInShoppingCart(int customerId, int productId) {
+    public static int getProductCountInShoppingCart(int customerId, int productId) {
         String sql = """
             SELECT count FROM shopping_cart
             WHERE customer_id = ? AND product_id = ?
@@ -199,7 +199,7 @@ public class CustomerDAO {
     }
     
 
-    public boolean updateProductCountInShoppingCart(int customerId, int productId, int newCount) {
+    public static boolean updateProductCountInShoppingCart(int customerId, int productId, int newCount) {
         String sql = """
             UPDATE shopping_cart
             SET count = ?
@@ -225,7 +225,7 @@ public class CustomerDAO {
         return false;
     }
     
-    public List<Address> getAddresses(int customerId) {
+    public static List<Address> getAddresses(int customerId) {
         String sql = "SELECT * FROM address WHERE user_id = ?";
     
         try (Connection connection = Database.getConnection();
@@ -251,7 +251,7 @@ public class CustomerDAO {
         return null;
     }
 
-    public boolean reduceProductCount(int productId, int countToReduce) {
+    public static boolean reduceProductCount(int productId, int countToReduce) {
         String checkSql = "SELECT count FROM product WHERE id = ?";
         String updateSql = "UPDATE product SET count = count - ? WHERE id = ?";
     
@@ -277,7 +277,7 @@ public class CustomerDAO {
         return false;
     }
     
-    public boolean clearShoppingCart(int customerId) {
+    public static boolean clearShoppingCart(int customerId) {
         String sql = "DELETE FROM shopping_cart WHERE customer_id = ?";
     
         try (Connection connection = Database.getConnection();
@@ -295,7 +295,7 @@ public class CustomerDAO {
         return false;
     }
 
-    public void addOrder(int customerId, ShoppingCart cart, Address address) {
+    public static void addOrder(int customerId, ShoppingCart cart, Address address) {
         String insertOrderSQL = "INSERT INTO `order` (customer_id, total_price, shipping_cost, address_id, created_at) VALUES (?, ?, ?, ?, ?)";
         String insertItemSQL = "INSERT INTO order_item (order_id, product_id, count) VALUES (?, ?, ?)";
     
@@ -345,7 +345,7 @@ public class CustomerDAO {
         }
     }
 
-    public boolean addAddress(Address address) {
+    public static boolean addAddress(Address address) {
         String sql = "INSERT INTO address (user_id, title, state, city, description) VALUES (?, ?, ?, ?, ?)";
     
         try (Connection connection = Database.getConnection();

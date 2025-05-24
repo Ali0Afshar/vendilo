@@ -49,8 +49,7 @@ public abstract class Product {
     }
 
     public String getSellerState() {
-        SellerDAO dao = new SellerDAO();
-        return dao.getSellerState(sellerId);
+        return SellerDAO.getSellerState(sellerId);
     }
 
     public void setAverageRating(double averageRating) {
@@ -71,14 +70,12 @@ public abstract class Product {
     }
 
     public String displayProductWithCountInShoppingCart(int customerId) {
-        CustomerDAO dao = new CustomerDAO();
-        return displayProduct() + "\nCount: " + dao.getProductCountInShoppingCart(customerId, id);
+        return displayProduct() + "\nCount: " + CustomerDAO.getProductCountInShoppingCart(customerId, id);
     }
 
     public String getProductDetail() {
-        SellerDAO dao = new SellerDAO();
-        String storeName = dao.getStoreTitleById(sellerId);
-        String storeState = dao.getStoreStateById(sellerId);
+        String storeName = SellerDAO.getStoreTitleById(sellerId);
+        String storeState = SellerDAO.getStoreStateById(sellerId);
 
         return "Product type: " + type.name() +
                 "\nname: " + name +

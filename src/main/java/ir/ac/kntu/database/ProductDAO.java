@@ -15,7 +15,7 @@ import ir.ac.kntu.ProductType;
 import ir.ac.kntu.DigitalProductType;
 
 public class ProductDAO {
-    public List<Product> searchProducts(String type, String name, double minPrice, double maxPrice) {
+    public static List<Product> searchProducts(String type, String name, double minPrice, double maxPrice) {
         List<Product> results = new ArrayList<>();
 
         String sql = """
@@ -65,7 +65,7 @@ public class ProductDAO {
         return results;
     }
 
-    public List<Product> getShoppingCartProduct(int customerId) {
+    public static List<Product> getShoppingCartProduct(int customerId) {
         List<Product> results = new ArrayList<>();
 
         String sql = """
@@ -107,7 +107,7 @@ public class ProductDAO {
         return results;
     }
 
-    private String findType(String type) {
+    private static String findType(String type) {
         if (type == null) {
             return null;
         }
@@ -121,7 +121,7 @@ public class ProductDAO {
         return null;
     }
 
-    private Book fetchBook(Connection connection, int productId, ResultSet base) throws SQLException {
+    private static Book fetchBook(Connection connection, int productId, ResultSet base) throws SQLException {
         String sql = "SELECT * FROM book WHERE product_id = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -142,7 +142,7 @@ public class ProductDAO {
         return null;
     }
 
-    private DigitalProduct fetchDigital(Connection connection, int productId, ResultSet base) throws SQLException {
+    private static DigitalProduct fetchDigital(Connection connection, int productId, ResultSet base) throws SQLException {
         String sql = "SELECT * FROM digital_product WHERE product_id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, productId);
@@ -161,7 +161,7 @@ public class ProductDAO {
         return null;
     }
 
-    private Laptop fetchLaptop(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base)
+    private static Laptop fetchLaptop(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base)
             throws SQLException {
         String sql = "SELECT * FROM laptop WHERE digital_product_id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -182,7 +182,7 @@ public class ProductDAO {
         return null;
     }
 
-    private Mobile fetchMobile(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base)
+    private static Mobile fetchMobile(Connection connection, int digitalId, ResultSet digitalRow, ResultSet base)
             throws SQLException {
         String sql = "SELECT * FROM mobile WHERE digital_product_id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {

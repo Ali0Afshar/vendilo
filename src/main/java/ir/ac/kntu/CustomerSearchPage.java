@@ -131,8 +131,7 @@ public class CustomerSearchPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        ProductDAO dao = new ProductDAO();
-        products = dao.searchProducts(productType, productName, minPrice, maxPrice);
+        products = ProductDAO.searchProducts(productType, productName, minPrice, maxPrice);
         return true;
     }
 

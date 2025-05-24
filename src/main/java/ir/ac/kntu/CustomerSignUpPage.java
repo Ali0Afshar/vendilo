@@ -60,8 +60,6 @@ public class CustomerSignUpPage extends ActionPage {
     }
 
     private void handleEmail(String input) {
-        CustomerDAO dao = new CustomerDAO();
-
         if (UserValidator.isValidEmail(input)) {
             email = input;
         } else {
@@ -69,7 +67,7 @@ public class CustomerSignUpPage extends ActionPage {
             return;
         }
 
-        if (dao.isExistEmail(email)) {
+        if (CustomerDAO.isExistEmail(email)) {
             Printer.printError("This email is exist. Use login.");
             return;
         }
@@ -78,8 +76,6 @@ public class CustomerSignUpPage extends ActionPage {
     }
 
     private void handlePhoneNumber(String input) {
-        CustomerDAO dao = new CustomerDAO();
-
         if (UserValidator.isValidPhoneNumber(input)) {
             phoneNumber = input;
         } else {
@@ -87,7 +83,7 @@ public class CustomerSignUpPage extends ActionPage {
             return;
         }
 
-        if (dao.isExistPhoneNumber(phoneNumber)) {
+        if (CustomerDAO.isExistPhoneNumber(phoneNumber)) {
             Printer.printError("This phone number is exist. Use login.");
             return;
         }
@@ -116,12 +112,11 @@ public class CustomerSignUpPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        CustomerDAO dao = new CustomerDAO();
-        if (!dao.addCustomer(firstName, lastName, email, phoneNumber, password)) {
+        if (!CustomerDAO.addCustomer(firstName, lastName, email, phoneNumber, password)) {
             return false;
         }
 
-        customer = dao.getCustomerByUsername(email);
+        customer = CustomerDAO.getCustomerByUsername(email);
         return true;
     }
 
