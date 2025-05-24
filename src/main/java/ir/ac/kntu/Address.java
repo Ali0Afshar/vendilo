@@ -1,13 +1,15 @@
 package ir.ac.kntu;
 
 public class Address {
+    private int id;
     private int userId;
     private String title;
     private String state;
     private String city;
     private String description;
 
-    public Address(int userId, String title, String state, String city, String description) {
+    public Address(int id, int userId, String title, String state, String city, String description) {
+        this.id = id;
         this.userId = userId;
         this.title = title;
         this.state = state;
@@ -19,6 +21,10 @@ public class Address {
         return "Title: " + title + 
         "\nState: " + state + 
         "\nCity: " + city;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getTitle() {
