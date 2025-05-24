@@ -44,14 +44,8 @@ public class CustomerShoppingCartPage extends MenuPage{
 
         switch (options.get(optionIndex)) {
             case "Choice address" -> new ChoiceAddressPage(customer).handle();
-            case "Previous" -> {
-                index -= MAX_PRODUCT_COUNT_DISPLAY;
-                fillOptions();
-            }
-            case "Next" -> {
-                index += MAX_PRODUCT_COUNT_DISPLAY;
-                fillOptions();
-            }
+            case "Previous" -> index -= MAX_PRODUCT_COUNT_DISPLAY;
+            case "Next" -> index += MAX_PRODUCT_COUNT_DISPLAY;
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
@@ -60,9 +54,10 @@ public class CustomerShoppingCartPage extends MenuPage{
                 ProductDAO dao = new ProductDAO();
                 products = dao.getShoppingCartProduct(customer.getId());
                 totalPrice = customer.getShoppingCart().getTotalPrice();
-                fillOptions();
             }
         }
+
+        fillOptions();
     }
 
     private void fillOptions() {
