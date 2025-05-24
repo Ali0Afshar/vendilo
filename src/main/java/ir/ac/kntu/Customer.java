@@ -12,8 +12,8 @@ public class Customer extends User {
     private String email;
 	private String phoneNumber;
 
-    private ShoppingCart shoppingCart = new ShoppingCart(getId());
-    private Wallet wallet = new CustomerWallet(getId());
+    private ShoppingCart shoppingCart;
+    private Wallet wallet;
 
     private List<Address> addresses = new ArrayList<>();
     private List<Order> orders = new ArrayList<>();
@@ -27,6 +27,9 @@ public class Customer extends User {
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
+
+        shoppingCart = new ShoppingCart(getId());
+        wallet = new CustomerWallet(getId());
     }
 
 
@@ -89,5 +92,22 @@ public class Customer extends User {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public void buy(Address address) {
+        CustomerDAO dao = new CustomerDAO();
+
+        wallet.reduceAmount(shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
+
+        dao.addOrder(id, shoppingCart, address);
+
+        for (Product product : shoppingCart.getProducts()) {
+            int productId = product.getId();
+            int productCount = dao.getProductCountInShoppingCart(id, productId);
+            dao.reduceProductCount(productId, productCount);
+        }
+        
+        shoppingCart.clear();
+
     }
 }
