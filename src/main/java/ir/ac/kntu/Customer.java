@@ -15,10 +15,10 @@ public class Customer extends User {
     private ShoppingCart shoppingCart;
     private Wallet wallet;
 
-    private List<Address> addresses = new ArrayList<>();
-    private List<Order> orders = new ArrayList<>();
-    private List<SupportTicket> tickets = new ArrayList<>();
-    private List<Transaction> transactions = new ArrayList<>();
+    private List<Address> addresses;
+    private List<Order> orders;
+    private List<SupportTicket> tickets;
+    private List<Transaction> transactions;
 
     public Customer(int id, String firstName,String lastName, String email, String phoneNumber, String password) {
         super(id, password);
@@ -38,8 +38,12 @@ public class Customer extends User {
     }
 
     public List<Address> getAddresses() {
-        CustomerDAO dao = new CustomerDAO();
-        return dao.getAddresses(id);
+        if (addresses == null) {
+            CustomerDAO dao = new CustomerDAO();
+            addresses = dao.getAddresses(id);
+        }
+
+        return addresses;
     }
 
     public List<Order> getOrders() {
@@ -109,5 +113,12 @@ public class Customer extends User {
         
         shoppingCart.clear();
 
+    }
+
+    public void addAddress(Address address) {
+        CustomerDAO dao = new CustomerDAO();
+        dao.addAddress(address);
+
+        addresses = null;
     }
 }

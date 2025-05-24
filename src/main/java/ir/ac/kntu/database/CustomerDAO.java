@@ -344,4 +344,25 @@ public class CustomerDAO {
             }
         }
     }
+
+    public boolean addAddress(Address address) {
+        String sql = "INSERT INTO address (user_id, title, state, city, description) VALUES (?, ?, ?, ?, ?)";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, address.getUserId());
+            statement.setString(2, address.getTitle());
+            statement.setString(3, address.getState());
+            statement.setString(4, address.getCity());
+            statement.setString(5, address.getDescription());
+    
+            int rowsInserted = statement.executeUpdate();
+            return rowsInserted > 0;
+    
+        } catch (SQLException e) {
+            System.out.println("Error inserting address: " + e.getMessage());
+            return false;
+        }
+    }
 }
