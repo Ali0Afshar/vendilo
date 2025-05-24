@@ -45,12 +45,8 @@ public class ProductDetailPage extends MenuPage {
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> { /* handle add to cart option */
-                boolean success = customer.getShoppingCart().addProduct(product.getId(), count);
-                if (success) {
-                    Printer.printColored("Successfully add to shopping cart", TextColor.GREEN);
-                } else {
-                    Printer.printError("Something went wrong");
-                }
+                customer.getShoppingCart().addProduct(product.getId(), count);
+                Printer.printColored("Successfully add to shopping cart", TextColor.GREEN);
             }
         }
     }
