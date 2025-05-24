@@ -63,6 +63,13 @@ public class Address {
         this.description = description;
     }
 
+    public String getDetail() {
+        return "Title: " + title +
+        "\nState: " + state +
+        "\nCity: " + city +
+        "\nDescription: " + description;
+    }
+
     @Override
     public int hashCode() {
         final int prime = 31;
