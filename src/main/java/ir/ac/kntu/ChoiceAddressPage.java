@@ -71,7 +71,7 @@ public class ChoiceAddressPage extends MenuPage {
         }
 
         for (int i = index; i < addresses.size() && i < index + MAX_ADDRESS_COUNT_DISPLAY; i++) {
-            options.add(addresses.get(i).displayAddress(customer.getId()));
+            options.add(addresses.get(i).displayAddress());
         }
 
         options.add("Add address");

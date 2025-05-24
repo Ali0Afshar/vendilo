@@ -17,7 +17,7 @@ public class Address {
         this.description = description;
     }
 
-    public String displayAddress(int userId) {
+    public String displayAddress() {
         return "Title: " + title +
                 "\nState: " + state +
                 "\nCity: " + city;
