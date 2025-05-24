@@ -253,4 +253,22 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createOrderItemTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE order_item (
+                            order_id INTEGER NOT NULL,
+                            product_id INTEGER NOT NULL,
+                            count INTEGER NOT NULL,
+                            FOREIGN KEY (order_id) REFERENCES "order"(id),
+                            FOREIGN KEY (product_id) REFERENCES product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
