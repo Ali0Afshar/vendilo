@@ -1,0 +1,56 @@
+package ir.ac.kntu;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ShoppingPage extends MenuPage {
+    private Customer customer;
+    private Address selectedAddress;
+    private double cartPrice;
+    private double shippingPrice;
+
+    private List<Product> products;
+    private List<String> options = new ArrayList<>();
+
+    public ShoppingPage(Customer customer, Address selectedAddress) {
+        this.customer = customer;
+        this.selectedAddress = selectedAddress;
+        products = customer.getShoppingCart().getProducts();
+        cartPrice = customer.getShoppingCart().getTotalPrice();
+        shippingPrice = customer.getShoppingCart().getShippingCost(selectedAddress);
+        fillOptions();
+    }
+
+    @Override
+    public void printMenu() {
+        String title = "Shopping";
+        String message = "Choice Option";
+        String description = "";
+
+        if (products.isEmpty()) {
+            description = "Cart is empty";
+        } else {
+            for (Product product : products) {
+                description += product.displayProductWithCountInShoppingCart(customer.getId()) + 
+                "\n------------------------------\n";
+            }
+
+            description += "cart price: " + cartPrice + 
+            "\nShipping cost: " + shippingPrice + 
+            "\nTotal price: " + (shippingPrice + cartPrice);
+        }
+        
+        Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
+    }
+
+    private void fillOptions() {
+        options.clear();
+
+        if (!products.isEmpty()) {
+            options.add("Buy");
+        }
+
+        options.add("Back");
+        options.add("Exit");
+    }
+}
