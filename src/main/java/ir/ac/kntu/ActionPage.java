@@ -2,6 +2,7 @@ package ir.ac.kntu;
 
 public abstract class ActionPage implements Page{
     private int step = 0;
+    private boolean running = true;
     private String message = getMessage();
     
     @Override
@@ -9,7 +10,7 @@ public abstract class ActionPage implements Page{
         try {
             startPage();
 
-            while (true) {
+            while (running) {
                 printPrompt();
                 String input = InputScanner.nextString();
 
@@ -23,7 +24,9 @@ public abstract class ActionPage implements Page{
                     if (onComplete()) {
                         step = 0;
                         nextPage();
-                        startPage();
+                        if (running) {
+                            startPage();
+                        }
                     } else {
                         Printer.printError("Operation failed.");
                         return;
@@ -34,6 +37,10 @@ public abstract class ActionPage implements Page{
             Printer.printError(e.getMessage());
             return;
         }
+    }
+
+    public void stopRunning() {
+        running = false;
     }
 
     public String getMessage() {

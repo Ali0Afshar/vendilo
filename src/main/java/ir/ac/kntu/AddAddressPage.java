@@ -113,5 +113,10 @@ public class AddAddressPage extends ActionPage {
         customer.addAddress(address);
         return true;
 
-    }   
+    }
+
+    @Override
+    public void nextPage() {
+        stopRunning();
+    }    
 }
