@@ -294,4 +294,54 @@ public class CustomerDAO {
     
         return false;
     }
+
+    public void addOrder(int customerId, ShoppingCart cart, Address address) {
+        String insertOrderSQL = "INSERT INTO `order` (customer_id, total_price, shipping_cost, address_id, created_at) VALUES (?, ?, ?, ?, ?)";
+        String insertItemSQL = "INSERT INTO order_item (order_id, product_id, count) VALUES (?, ?, ?)";
+    
+        try (Connection conn = Database.getConnection()) {
+            conn.setAutoCommit(false);
+    
+            int orderId;
+            try (PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
+                orderStmt.setInt(1, customerId);
+                orderStmt.setDouble(2, cart.getTotalPrice());
+                orderStmt.setDouble(3, cart.getShippingCost(address));
+                orderStmt.setInt(4, address.getId());
+                orderStmt.setString(5, Calendar.now().toString());
+    
+                if (orderStmt.executeUpdate() == 0) {
+                    Printer.printError("No rows added");
+                    return;
+                }
+    
+                try (ResultSet keys = orderStmt.getGeneratedKeys()) {
+                    if (!keys.next()) {
+                        Printer.printError("Can't get order id");
+                        return;
+                    }
+                    orderId = keys.getInt(1);
+                }
+            }
+    
+            try (PreparedStatement itemStmt = conn.prepareStatement(insertItemSQL)) {
+                for (Product p : cart.getProducts()) {
+                    itemStmt.setInt(1, orderId);
+                    itemStmt.setInt(2, p.getId());
+                    itemStmt.setInt(3, p.getCount());
+                    itemStmt.addBatch();
+                }
+                itemStmt.executeBatch();
+            }
+    
+            conn.commit();
+        } catch (SQLException e) {
+            Printer.printError("addOrder -> " + e.getMessage());
+            try (Connection conn = Database.getConnection()) {
+                if (conn != null) conn.rollback();
+            } catch (SQLException ex) {
+                Printer.printError("rollback -> " + ex.getMessage());
+            }
+        }
+    }
 }
