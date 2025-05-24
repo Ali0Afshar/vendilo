@@ -43,6 +43,43 @@ public class ShoppingPage extends MenuPage {
         Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
     }
 
+    @Override
+    public void handleOption() {
+        int optionsIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionsIndex)) {
+            case "Buy" -> {
+                handleBuyOption();
+                fillOptions();
+            }
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+        }
+    }
+
+    private void handleBuyOption() {
+        boolean canBuy = true;
+
+        for (Product product : products) {
+            if (product.getCount() < customer.getShoppingCart().getProductCount(product.getId())) {
+                Printer.printError("This quantity of product " + product.getName() + " is not available");
+                canBuy = false;
+            }
+        }
+
+        if (customer.getBalance() < cartPrice + shippingPrice) {
+            Printer.printError("Insufficient funds. You have $" + customer.getBalance() +  
+            " in your account, but your cart is $" + cartPrice + shippingPrice + ".");
+            canBuy = false;
+        }
+
+        if (canBuy) {
+            customer.buy(selectedAddress);
+            products.clear();
+            Printer.printColored("The purchase was successful.", TextColor.GREEN);
+        }
+    }
+
     private void fillOptions() {
         options.clear();
 
