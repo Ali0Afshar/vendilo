@@ -33,6 +33,29 @@ public class CustomerAddressesPage extends MenuPage {
             Printer.printMenu(title, options.toArray(new String[0]), message);
         }
     }
+
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionIndex)) {
+            case "Add address" -> {
+                new AddAddressPage(customer).handle();
+                addresses = customer.getAddresses();
+            }
+            case "Previous" -> index -= MAX_ADDRESSES_COUNT_DISPLAY;
+            case "Next" -> index += MAX_ADDRESSES_COUNT_DISPLAY;
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> {
+                Address selectedAddress = addresses.get(index + optionIndex);
+                new AddressDetailPage(customer, selectedAddress).handle();
+                addresses = customer.getAddresses();
+            }
+        }
+
+        fillOptions();
+    }
     
     private void fillOptions() {
         options.clear();
