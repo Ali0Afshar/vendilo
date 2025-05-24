@@ -275,5 +275,23 @@ public class CustomerDAO {
         }
     
         return false;
-    }       
+    }
+    
+    public boolean clearShoppingCart(int customerId) {
+        String sql = "DELETE FROM shopping_cart WHERE customer_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);
+    
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("clearing shopping cart: " + e.getMessage());
+        }
+    
+        return false;
+    }
 }
