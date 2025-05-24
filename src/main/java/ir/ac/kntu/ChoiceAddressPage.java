@@ -39,7 +39,11 @@ public class ChoiceAddressPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Add address" -> new AddAddressPage(customer).handle();
+            case "Add address" -> {
+                new AddAddressPage(customer).handle();
+                addresses = customer.getAddresses();
+                fillOptions();
+            }
             case "Previous" -> {
                 index -= MAX_ADDRESS_COUNT_DISPLAY;
                 fillOptions();
