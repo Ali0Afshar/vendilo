@@ -232,4 +232,25 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createOrderTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE "order" (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            customer_id INTEGER NOT NULL,
+                            total_price REAL NOT NULL,
+                            shipping_cost REAL NOT NULL,
+                            address_id INTEGER NOT NULL,
+                            created_at TEXT NOT NULL,
+                            FOREIGN KEY (customer_id) REFERENCES customer(user_id),
+                            FOREIGN KEY (address_id) REFERENCES address(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
