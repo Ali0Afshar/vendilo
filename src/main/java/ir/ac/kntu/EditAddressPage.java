@@ -38,6 +38,74 @@ public class EditAddressPage extends ActionPage {
     }
 
     @Override
+    public void handleInput(String input) {
+        switch (getStep()) {
+            case 0 -> handleAddressTitle(input);
+            case 1 -> handleState(input);
+            case 2 -> handleCity(input);
+            case 3 -> handleDescription(input);
+            default -> {}
+        }
+    }
+
+    private void handleAddressTitle(String input) {
+        if (input.equals(" ")) {
+            Printer.printError("The address title can't empty");
+            return;
+        }
+
+        if (input.isEmpty()) {
+            addressTitle = address.getTitle();
+        } else {
+            addressTitle = input;
+        }
+
+        nextStep();
+    }
+
+    private void handleState(String input) {
+        if (input.equals(" ")) {
+            Printer.printError("The state name can't empty");
+            return;
+        }
+
+        if (input.isEmpty()) {
+            state = address.getState();
+        } else {
+            state = input;
+        }
+
+        nextStep();
+    }
+
+    private void handleCity(String input) {
+        if (input.equals(" ")) {
+            Printer.printError("The city name can't empty");
+            return;
+        }
+
+        if (input.isEmpty()) {
+            city = address.getCity();
+        } else {
+            city = input;
+        }
+
+        nextStep();
+    }
+
+    private void handleDescription(String input) {
+        if (input.equals(" ")) {
+            description = "";
+        } else if (input.isEmpty()) {
+            description = address.getDescription();
+        } else {
+            description = input;
+        }
+
+        nextStep();
+    }
+
+    @Override
     public boolean isComplete() {
         return getStep() >= STEP_COUNT;
     }
