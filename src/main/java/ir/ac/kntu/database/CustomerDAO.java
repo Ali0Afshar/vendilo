@@ -7,6 +7,9 @@ import java.util.List;
 import ir.ac.kntu.Address;
 import ir.ac.kntu.Customer;
 import ir.ac.kntu.Printer;
+import ir.ac.kntu.Product;
+import ir.ac.kntu.ShoppingCart;
+import ir.ac.kntu.util.Calendar;
 
 public class CustomerDAO {
     public boolean isExistEmail(String email) {
@@ -234,7 +237,7 @@ public class CustomerDAO {
             List<Address> addresses = new ArrayList<>();
     
             while (resultSet.next()) {
-                addresses.add(new Address(customerId, resultSet.getString("title"), 
+                addresses.add(new Address(resultSet.getInt("id"), customerId, resultSet.getString("title"), 
                 resultSet.getString("state"), resultSet.getString("city"), 
                 resultSet.getString("description")));
             }
@@ -247,4 +250,30 @@ public class CustomerDAO {
     
         return null;
     }
+
+    public boolean reduceProductCount(int productId, int countToReduce) {
+        String checkSql = "SELECT count FROM product WHERE id = ?";
+        String updateSql = "UPDATE product SET count = count - ? WHERE id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement checkStatement = connection.prepareStatement(checkSql);
+             PreparedStatement updateStatement = connection.prepareStatement(updateSql)) {
+    
+            checkStatement.setInt(1, productId);
+            ResultSet rs = checkStatement.executeQuery();
+    
+            if (rs.next()) {
+                updateStatement.setInt(1, countToReduce);
+                updateStatement.setInt(2, productId);
+
+                int rowsAffected = updateStatement.executeUpdate();
+                return rowsAffected > 0;
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("reducing product count: " + e.getMessage());
+        }
+    
+        return false;
+    }       
 }
