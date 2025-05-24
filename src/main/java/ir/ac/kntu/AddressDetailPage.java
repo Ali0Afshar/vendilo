@@ -18,4 +18,26 @@ public class AddressDetailPage extends MenuPage {
 
         Printer.printMenuWithDescription(title, description, options, message);
     }
+
+    @Override
+    public void handleOption() {
+        switch (getOption(AddressDetailPageOptions.class)) {
+            case EDIT -> {
+                new EditAddressPage(customer, address).handle();
+                address = customer.getAddressById(address.getId());
+            }
+            case DELETE -> {
+                customer.deleteAddress(address.getId());
+                Printer.printColored("Address successfully deleted", TextColor.GREEN);
+                stopRunning();
+            }
+            case BACK -> stopRunning();
+            case EXIT -> System.exit(0);
+            default -> {}
+        };
+    }
+}
+
+enum AddressDetailPageOptions {
+    EDIT, DELETE, BACK, EXIT
 }
