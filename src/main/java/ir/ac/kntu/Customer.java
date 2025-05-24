@@ -117,4 +117,24 @@ public class Customer extends User {
 
         addresses = null;
     }
+
+    public void deleteAddress(int addressId) {
+        CustomerDAO.deleteAddress(addressId);
+        addresses = null;
+    }
+
+    public void updateAddress(int addressId, Address address) {
+        CustomerDAO.updateAddress(addressId, address);
+        addresses = null;
+    }
+
+    public Address getAddressById(int id) {
+        for (Address address : getAddresses()) {
+            if (address.getId() == id) {
+                return address;
+            }
+        }
+
+        return null;
+    }
 }

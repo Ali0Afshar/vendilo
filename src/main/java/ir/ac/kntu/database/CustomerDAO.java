@@ -365,4 +365,40 @@ public class CustomerDAO {
             return false;
         }
     }
+
+    public static void deleteAddress(int addressId) {
+        String sql = "DELETE FROM address WHERE id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, addressId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            Printer.printError("deleting address: " + e.getMessage());
+        }
+    }
+    
+    public static void updateAddress(int addressId, Address updatedAddress) {
+        String sql = """
+            UPDATE address
+            SET title = ?, state = ?, city = ?, description = ?
+            WHERE id = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, updatedAddress.getTitle());
+            statement.setString(2, updatedAddress.getState());
+            statement.setString(3, updatedAddress.getCity());
+            statement.setString(4, updatedAddress.getDescription());
+            statement.setInt(5, addressId);
+    
+            statement.executeUpdate();
+    
+        } catch (SQLException e) {
+            Printer.printError("Error updating address: " + e.getMessage());
+        }
+    }
+    
 }
