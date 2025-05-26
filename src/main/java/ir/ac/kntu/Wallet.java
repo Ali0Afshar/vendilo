@@ -30,6 +30,14 @@ public abstract class Wallet {
         return balance;
     }
 
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    public int getId() {
+        return id;
+    }
+
     public List<Transaction> geTransactions() {
         if (transactions == null) {
             transactions = UserDAO.getTransactions(id);

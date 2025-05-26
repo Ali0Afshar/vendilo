@@ -462,4 +462,18 @@ public class CustomerDAO {
 
         return null;
     }
+
+    public static void increaseWalletBalance(int walletId, double amount) {
+        String sql = "UPDATE wallet SET balance = balance + ? WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setDouble(1, amount);
+            statement.setInt(2, walletId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            Printer.printError("increase wallet balance: " + e.getMessage());
+        }
+    }
 }
