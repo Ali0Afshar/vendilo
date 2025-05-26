@@ -1,6 +1,5 @@
 package ir.ac.kntu;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.database.CustomerDAO;
@@ -18,7 +17,6 @@ public class Customer extends User {
     private List<Address> addresses;
     private List<Order> orders;
     private List<SupportTicket> tickets;
-    private List<Transaction> transactions;
 
     public Customer(int id, String firstName,String lastName, String email, String phoneNumber, String password) {
         super(id, password);
@@ -51,10 +49,6 @@ public class Customer extends User {
 
     public List<SupportTicket> getTickets() {
         return tickets;
-    }
-
-    public List<Transaction> getTransactions() {
-        return transactions;
     }
 
     public ShoppingCart getShoppingCart() {
@@ -101,6 +95,8 @@ public class Customer extends User {
         wallet.reduceAmount(shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
 
         CustomerDAO.addOrder(id, shoppingCart, address);
+        double amount = -1 * (shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
+        wallet.addTransaction(amount);
 
         for (Product product : shoppingCart.getProducts()) {
             int productId = product.getId();
@@ -109,7 +105,8 @@ public class Customer extends User {
         }
         
         shoppingCart.clear();
-
+        wallet.clear();
+        System.out.println(wallet.geTransactions());
     }
 
     public void addAddress(Address address) {
