@@ -272,6 +272,23 @@ public class DatabaseInitializer {
         }
     }
 
+    public static void createWalletTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE wallet (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            user_id INTEGER UNIQUE,
+                            balance REAL NOT NULL DEFAULT 0,
+                            FOREIGN KEY (user_id) REFERENCES user(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
     public static void createTransactionTable() {
         try (Connection conn = DriverManager.getConnection(DB_URL)) {
             if (conn != null) {
@@ -279,10 +296,10 @@ public class DatabaseInitializer {
                     stmt.execute("""
                             CREATE TABLE IF NOT EXISTS `transaction` (
                             id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            user_id INTEGER NOT NULL,
+                            wallet_id INTEGER NOT NULL,
                             amount REAL NOT NULL,
                             date TEXT NOT NULL,
-                            FOREIGN KEY (user_id) REFERENCES user(id));""");
+                            FOREIGN KEY (wallet_id) REFERENCES wallet(id));""");
                 }
             }
         } catch (SQLException e) {
