@@ -3,6 +3,7 @@ package ir.ac.kntu;
 import java.util.List;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.database.UserDAO;
 
 public class Customer extends User {
     private int id;
@@ -27,7 +28,7 @@ public class Customer extends User {
         this.phoneNumber = phoneNumber;
 
         shoppingCart = new ShoppingCart(getId());
-        wallet = new CustomerWallet(getId());
+        wallet = UserDAO.createWalletIfNotExists(id);
     }
 
 
@@ -105,8 +106,6 @@ public class Customer extends User {
         }
         
         shoppingCart.clear();
-        wallet.clear();
-        System.out.println(wallet.geTransactions());
     }
 
     public void addAddress(Address address) {

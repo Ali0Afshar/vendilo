@@ -5,37 +5,46 @@ import java.util.List;
 import ir.ac.kntu.database.UserDAO;
 
 public abstract class Wallet {
+    private int id;
     private int userId;
-    private double balance = 10000;
+    private double balance = -1;
 
     private List<Transaction> transactions;
 
-    public Wallet(int userId) {
+    public Wallet(int id, int userId) {
+        this.id = id;
         this.userId = userId;
     }
 
+    public Wallet(int id, int userId, double balance) {
+        this.id = id;
+        this.userId = userId;
+        this.balance = balance;
+    }
+
     public double getBalance() {
+        if (balance == -1) {
+            balance = UserDAO.getWalletBalance(userId);
+        }
+
         return balance;
     }
 
     public List<Transaction> geTransactions() {
         if (transactions == null) {
-            transactions = UserDAO.getTransactions(userId);
+            transactions = UserDAO.getTransactions(id);
         }
 
         return transactions;
     }
 
     public void reduceAmount(double amount) {
-        balance -= amount;
+        UserDAO.reduceAmountFromWallet(id, amount);
+        balance = -1;
     }
 
     public void addTransaction(double amount) {
-        UserDAO.addTransaction(userId, amount);
-        clear();
-    }
-
-    public void clear() {
+        UserDAO.addTransaction(id, amount);
         transactions = null;
     }
 }
