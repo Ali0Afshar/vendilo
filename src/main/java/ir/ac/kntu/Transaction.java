@@ -2,18 +2,17 @@ package ir.ac.kntu;
 
 import java.time.Instant;
 
-import ir.ac.kntu.util.Calendar;
-
 public class Transaction {
     private int id;
     private int userId;
     private double amount;
     private Instant createAt;
     
-    public Transaction(int userId, double amount) {
+    public Transaction(int id, int userId, double amount, Instant createAt) {
+        this.id = id;
         this.userId = userId;
         this.amount = amount;
-        createAt = Calendar.now();
+        this.createAt = createAt;
     }
     
 }
