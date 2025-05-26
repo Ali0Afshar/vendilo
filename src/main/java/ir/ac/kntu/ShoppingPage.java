@@ -67,8 +67,8 @@ public class ShoppingPage extends MenuPage {
             }
         }
 
-        if (customer.getBalance() < cartPrice + shippingPrice) {
-            Printer.printError("Insufficient funds. You have $" + customer.getBalance() +  
+        if (customer.getWallet().getBalance() < cartPrice + shippingPrice) {
+            Printer.printError("Insufficient funds. You have $" + customer.getWallet().getBalance() +
             " in your account, but your cart is $" + cartPrice + shippingPrice + ".");
             canBuy = false;
         }
