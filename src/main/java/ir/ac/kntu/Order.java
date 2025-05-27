@@ -1,7 +1,6 @@
 package ir.ac.kntu;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.util.Calendar;
@@ -9,14 +8,72 @@ import ir.ac.kntu.util.Calendar;
 public class Order {
     private int id;
     private int customerId;
-    private Address address;
+    private String addressTitle;
+    private String addressState;
+    private String addressCity;
+    private String addressDescription;
+    private double totalPrice;
+    private double shippingCost;
     private Instant createAt;
 
-    private List<Product> products = new ArrayList<>();
+    private List<Product> products;
 
-    public Order(int customerId, Address address) {
+    public Order(int id, int customerId, double totalPrice, double shippingCost, Instant createAt, String addressTitle,
+            String addressState, String addressCity, String addressDescription) {
+        this.id = id;
         this.customerId = customerId;
-        this.address = address;
-        createAt = Calendar.now();
+        this.totalPrice = totalPrice;
+        this.shippingCost = shippingCost;
+        this.createAt = createAt;
+        this.addressTitle = addressTitle;
+        this.addressState = addressState;
+        this.addressCity = addressCity;
+        this.addressDescription = addressDescription;
+    }
+
+    public String display() {
+        return "Order placed on date " + Calendar.formatReadable(createAt) +
+                " for address " + addressTitle +
+                " for $" + totalPrice;
+    }
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
+    }
+
+    public String getAddressTitle() {
+        return addressTitle;
+    }
+
+    public String getAddressState() {
+        return addressState;
+    }
+
+    public String getAddressCity() {
+        return addressCity;
+    }
+
+    public String getAddressDescription() {
+        return addressDescription;
+    }
+
+    public double getTotalPrice() {
+        return totalPrice;
+    }
+
+    public double getShippingCost() {
+        return shippingCost;
+    }
+
+    public Instant getCreateAt() {
+        return createAt;
+    }
+
+    public String getCreateAtString() {
+        return Calendar.formatReadable(createAt);
+    }
+
+    public List<Product> getProducts() {
+        return products;
     }
 }

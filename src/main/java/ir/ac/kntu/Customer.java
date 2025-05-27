@@ -44,6 +44,10 @@ public class Customer extends User {
     }
 
     public List<Order> getOrders() {
+        if (orders == null) {
+            orders = CustomerDAO.getOrdersByCustomerId(id);
+        }
+
         return orders;
     }
 
@@ -101,6 +105,7 @@ public class Customer extends User {
         }
         
         shoppingCart.clear();
+        orders = null;
     }
 
     public void addAddress(Address address) {

@@ -1,12 +1,15 @@
 package ir.ac.kntu.database;
 
 import java.sql.*;
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.Address;
 import ir.ac.kntu.Customer;
 import ir.ac.kntu.CustomerWallet;
+import ir.ac.kntu.Order;
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.Product;
 import ir.ac.kntu.ShoppingCart;
@@ -297,52 +300,76 @@ public class CustomerDAO {
     }
 
     public static void addOrder(int customerId, ShoppingCart cart, Address address) {
-        String insertOrderSQL = "INSERT INTO `order` (customer_id, total_price, shipping_cost, address_id, created_at) VALUES (?, ?, ?, ?, ?)";
-        String insertItemSQL = "INSERT INTO order_item (order_id, product_id, count) VALUES (?, ?, ?)";
-    
-        try (Connection conn = Database.getConnection()) {
+        Connection conn = null;
+        try {
+            conn = Database.getConnection();
             conn.setAutoCommit(false);
     
-            int orderId;
-            try (PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
-                orderStmt.setInt(1, customerId);
-                orderStmt.setDouble(2, cart.getTotalPrice());
-                orderStmt.setDouble(3, cart.getShippingCost(address));
-                orderStmt.setInt(4, address.getId());
-                orderStmt.setString(5, Calendar.now().toString());
-    
-                if (orderStmt.executeUpdate() == 0) {
-                    Printer.printError("No rows added");
-                    return;
-                }
-    
-                try (ResultSet keys = orderStmt.getGeneratedKeys()) {
-                    if (!keys.next()) {
-                        Printer.printError("Can't get order id");
-                        return;
-                    }
-                    orderId = keys.getInt(1);
-                }
+            int orderId = insertOrder(conn, customerId, cart, address);
+            if (orderId == -1) {
+                conn.rollback();
+                return;
             }
     
-            try (PreparedStatement itemStmt = conn.prepareStatement(insertItemSQL)) {
-                for (Product p : cart.getProducts()) {
-                    itemStmt.setInt(1, orderId);
-                    itemStmt.setInt(2, p.getId());
-                    itemStmt.setInt(3, p.getCount());
-                    itemStmt.addBatch();
-                }
-                itemStmt.executeBatch();
-            }
+            insertOrderItems(conn, orderId, cart);
     
             conn.commit();
         } catch (SQLException e) {
             Printer.printError("addOrder -> " + e.getMessage());
-            try (Connection conn = Database.getConnection()) {
+            try {
                 if (conn != null) conn.rollback();
             } catch (SQLException ex) {
                 Printer.printError("rollback -> " + ex.getMessage());
             }
+        }
+    }
+    
+    private static int insertOrder(Connection conn, int customerId, ShoppingCart cart, Address address) throws SQLException {
+        String sql = """
+            INSERT INTO `order` (
+                customer_id, total_price, shipping_cost, created_at,
+                address_title, address_state, address_city, address_description
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """;
+    
+        try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setInt(1, customerId);
+            stmt.setDouble(2, cart.getTotalPrice());
+            stmt.setDouble(3, cart.getShippingCost(address));
+            stmt.setString(4, Calendar.now().toString());
+    
+            stmt.setString(5, address.getTitle());
+            stmt.setString(6, address.getState());
+            stmt.setString(7, address.getCity());
+            stmt.setString(8, address.getDescription());
+    
+            if (stmt.executeUpdate() == 0) {
+                Printer.printError("No rows added");
+                return -1;
+            }
+    
+            try (ResultSet keys = stmt.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                } else {
+                    Printer.printError("Can't get order id");
+                    return -1;
+                }
+            }
+        }
+    }
+    
+    private static void insertOrderItems(Connection conn, int orderId, ShoppingCart cart) throws SQLException {
+        String sql = "INSERT INTO order_item (order_id, product_id, count) VALUES (?, ?, ?)";
+    
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            for (Product p : cart.getProducts()) {
+                stmt.setInt(1, orderId);
+                stmt.setInt(2, p.getId());
+                stmt.setInt(3, p.getCount());
+                stmt.addBatch();
+            }
+            stmt.executeBatch();
         }
     }
 

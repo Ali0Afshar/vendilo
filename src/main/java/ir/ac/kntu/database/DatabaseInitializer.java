@@ -243,10 +243,13 @@ public class DatabaseInitializer {
                             customer_id INTEGER NOT NULL,
                             total_price REAL NOT NULL,
                             shipping_cost REAL NOT NULL,
-                            address_id INTEGER NOT NULL,
                             created_at TEXT NOT NULL,
-                            FOREIGN KEY (customer_id) REFERENCES customer(user_id),
-                            FOREIGN KEY (address_id) REFERENCES address(id));""");
+                            address_title TEXT NOT NULL,
+                            address_state TEXT NOT NULL,
+                            address_city TEXT NOT NULL,
+                            address_description TEXT NOT NULL,
+
+                            FOREIGN KEY (customer_id) REFERENCES customer(user_id));""");
                 }
             }
         } catch (SQLException e) {
