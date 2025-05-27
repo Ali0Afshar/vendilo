@@ -7,12 +7,14 @@ public class ViewTransactionPage extends MenuPage {
     private Customer customer;
     private int index = 0;
 
+    private List<Transaction> transactions;
     private List<String> options = new ArrayList<>();
 
     private final int MAX_TRANSACTION_COUNT_DISPLAY = 5;
 
     public ViewTransactionPage(Customer customer) {
         this.customer = customer;
+        transactions = customer.getWallet().getTransactions();
         fillOptions();
     }
 
@@ -29,13 +31,16 @@ public class ViewTransactionPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Filter by date" -> new FilterTransactionPage().handle();
+            case "Filter by date" -> {
+                FilterTransactionPage filterPage = new FilterTransactionPage(customer);
+                filterPage.handle();
+                transactions = filterPage.getFilteredTransactions();
+            }
             case "Previous" -> index -= MAX_TRANSACTION_COUNT_DISPLAY;
             case "Next" -> index += MAX_TRANSACTION_COUNT_DISPLAY;
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
-                List<Transaction> transactions = customer.getWallet().geTransactions();
                 Transaction transaction = transactions.get(index + optionIndex);
                 new TransactionDetailsPage(transaction).handle();
             }
@@ -46,7 +51,6 @@ public class ViewTransactionPage extends MenuPage {
     
     private void fillOptions() {
         options.clear();
-        List<Transaction> transactions = customer.getWallet().geTransactions();
 
         if (transactions.size() == 0) {
             options.add("Back");
