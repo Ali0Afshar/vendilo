@@ -23,6 +23,26 @@ public class ViewTransactionPage extends MenuPage {
         
         Printer.printMenu(title, options.toArray(new String[0]), message);
     }
+
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionIndex)) {
+            case "Filter by date" -> new FilterTransactionPage().handle();
+            case "Previous" -> index -= MAX_TRANSACTION_COUNT_DISPLAY;
+            case "Next" -> index += MAX_TRANSACTION_COUNT_DISPLAY;
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> {
+                List<Transaction> transactions = customer.getWallet().geTransactions();
+                Transaction transaction = transactions.get(index + optionIndex);
+                new TransactionDetailsPage(transaction).handle();
+            }
+        }
+
+        fillOptions();
+    }
     
     private void fillOptions() {
         options.clear();
