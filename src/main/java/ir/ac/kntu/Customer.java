@@ -156,4 +156,9 @@ public class Customer extends User {
         CustomerDAO.updateCustomerField(id, "first_name", newName);
         firstName = newName;
     }
+
+    public void updateLastName(String newLastName) {
+        CustomerDAO.updateCustomerField(id, "last_name", newLastName);
+        lastName = newLastName;
+    }
 }
