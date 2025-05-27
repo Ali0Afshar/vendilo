@@ -1,0 +1,53 @@
+package ir.ac.kntu;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ViewTransactionPage extends MenuPage {
+    private Customer customer;
+    private int index = 0;
+
+    private List<String> options = new ArrayList<>();
+
+    private final int MAX_TRANSACTION_COUNT_DISPLAY = 5;
+
+    public ViewTransactionPage(Customer customer) {
+        this.customer = customer;
+        fillOptions();
+    }
+
+    @Override
+    public void printMenu() {
+        String title = "Transactions";
+        String message = "Choice option";
+        
+        Printer.printMenu(title, options.toArray(new String[0]), message);
+    }
+    
+    private void fillOptions() {
+        options.clear();
+        List<Transaction> transactions = customer.getWallet().geTransactions();
+
+        if (transactions.size() == 0) {
+            options.add("Back");
+            options.add("Exit");
+            return;
+        }
+
+        for (int i = index; i < transactions.size() && i < index + MAX_TRANSACTION_COUNT_DISPLAY; i++) {
+            options.add(transactions.get(i).display());
+        }
+
+        options.add("Filter by date");
+
+        if (index > 0) {
+            options.add("Previous");
+        }
+        if (index + MAX_TRANSACTION_COUNT_DISPLAY < transactions.size()) {
+            options.add("Next");
+        }
+
+        options.add("Back");
+        options.add("Exit");
+    }
+}
