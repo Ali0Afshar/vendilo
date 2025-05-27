@@ -7,6 +7,7 @@ import java.util.List;
 
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.Transaction;
+import ir.ac.kntu.util.Calendar;
 
 public class UserDAO {
     public static int addUser(String type, String password) {
@@ -45,7 +46,7 @@ public class UserDAO {
     
             statement.setInt(1, walletId);
             statement.setDouble(2, amount);
-            statement.setString(3, Instant.now().toString());
+            statement.setString(3, Calendar.now().toString());
     
             statement.executeUpdate();
     
@@ -56,7 +57,7 @@ public class UserDAO {
 
     public static List<Transaction> getTransactions(int walletId) {
         List<Transaction> transactions = new ArrayList<>();
-        String sql = "SELECT id, wallet_id, amount, date FROM `transaction` WHERE user_id = ?";
+        String sql = "SELECT id, wallet_id, amount, date FROM `transaction` WHERE wallet_id = ?";
 
         try (Connection connection = Database.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
