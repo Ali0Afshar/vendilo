@@ -44,7 +44,8 @@ public class OrderDetailPage extends MenuPage {
             case "Exit" -> System.exit(0);
             default -> {
                 Product selectedProduct = products.get(index + optionIndex);
-                new ProductInOrderDetailPage(customer, selectedProduct).handle();
+                new VoteProductPage(customer, selectedProduct).handle();
+                order.getProducts();
             }
         }
 

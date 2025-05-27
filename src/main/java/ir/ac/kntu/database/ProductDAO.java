@@ -296,4 +296,23 @@ public class ProductDAO {
             return false;
         }
     }
+    
+    public static void updateProductRating(Product product) {
+        String sql = "SELECT vote_count, average_rating FROM product WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, product.getId());
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                product.setVoteCount(resultSet.getInt("vote_count"));
+                product.setAverageRating(resultSet.getDouble("average_rating"));
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("updateProductRatingFields -> " + e.getMessage());
+        }
+    }
 }
