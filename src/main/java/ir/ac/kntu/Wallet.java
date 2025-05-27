@@ -1,5 +1,6 @@
 package ir.ac.kntu;
 
+import java.time.Instant;
 import java.util.List;
 
 import ir.ac.kntu.database.UserDAO;
@@ -38,7 +39,7 @@ public abstract class Wallet {
         return id;
     }
 
-    public List<Transaction> geTransactions() {
+    public List<Transaction> getTransactions() {
         if (transactions == null) {
             transactions = UserDAO.getTransactions(id);
         }
@@ -54,5 +55,9 @@ public abstract class Wallet {
     public void addTransaction(double amount) {
         UserDAO.addTransaction(id, amount);
         transactions = null;
+    }
+
+    public List<Transaction> filterTransactions(Instant start, Instant end) {
+        return UserDAO.getTransactionsBetweenDates(start, end);
     }
 }
