@@ -373,6 +373,52 @@ public class CustomerDAO {
         }
     }
 
+    public static List<Order> getOrdersByCustomerId(int customerId) {
+        List<Order> orders = new ArrayList<>();
+    
+        String orderSql = """
+            SELECT id, total_price, shipping_cost, created_at,
+                   address_title, address_state, address_city, address_description
+            FROM `order`
+            WHERE customer_id = ?
+            ORDER BY created_at DESC
+        """;
+    
+        try (Connection conn = Database.getConnection();
+             PreparedStatement orderStmt = conn.prepareStatement(orderSql)) {
+    
+            orderStmt.setInt(1, customerId);
+            ResultSet orderRs = orderStmt.executeQuery();
+    
+            while (orderRs.next()) {
+                int orderId = orderRs.getInt("id");
+    
+                Order order = new Order(
+                    orderId,
+                    customerId,
+                    orderRs.getDouble("total_price"),
+                    orderRs.getDouble("shipping_cost"),
+                    Instant.parse(orderRs.getString("created_at")),
+                    orderRs.getString("address_title"),
+                    orderRs.getString("address_state"),
+                    orderRs.getString("address_city"),
+                    orderRs.getString("address_description")
+                );
+    
+                List<Product> products = ProductDAO.fetchProductsForOrder(conn, orderId);
+                order.setProducts(products);
+    
+                orders.add(order);
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getOrdersByCustomerId -> " + e.getMessage());
+        }
+    
+        return orders;
+    }
+    
+
     public static boolean addAddress(Address address) {
         String sql = "INSERT INTO address (user_id, title, state, city, description) VALUES (?, ?, ?, ?, ?)";
     

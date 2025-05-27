@@ -107,6 +107,44 @@ public class ProductDAO {
         return results;
     }
 
+    public static List<Product> fetchProductsForOrder(Connection conn, int orderId) throws SQLException {
+        List<Product> products = new ArrayList<>();
+    
+        String sql = """
+            SELECT p.*
+            FROM order_item oi
+            JOIN product p ON p.id = oi.product_id
+            WHERE oi.order_id = ?
+        """;
+    
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, orderId);
+            ResultSet rs = stmt.executeQuery();
+    
+            while (rs.next()) {
+                String type = rs.getString("type");
+                int productId = rs.getInt("id");
+    
+                Product product = null;
+    
+                if ("book".equalsIgnoreCase(type)) {
+                    product = ProductDAO.fetchBook(conn, productId, rs);
+                } else if ("digital".equalsIgnoreCase(type)) {
+                    product = ProductDAO.fetchDigital(conn, productId, rs);
+                }
+    
+                if (product != null) {
+                    product.setId(productId);
+                    product.setAverageRating(rs.getDouble("average_rating"));
+                    products.add(product);
+                }
+            }
+        }
+    
+        return products;
+    }
+    
+
     private static String findType(String type) {
         if (type == null) {
             return null;
