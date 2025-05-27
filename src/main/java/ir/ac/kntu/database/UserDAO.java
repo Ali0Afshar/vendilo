@@ -124,21 +124,21 @@ public class UserDAO {
         return false;
     }
 
-    public static List<Transaction> getTransactionsBetweenDates(Instant start, Instant end) {
+    public static List<Transaction> getTransactionsBetweenDates(int walletId, Instant start, Instant end) {
         List<Transaction> transactions = new ArrayList<>();
     
-        String sql = "SELECT id, wallet_id, amount, date FROM `transaction` WHERE date >= ? AND date <= ?";
+        String sql = "SELECT id, amount, date FROM `transaction` WHERE date >= ? AND date <= ? AND wallet_id = ?";
     
         try (Connection connection = Database.getConnection(); 
              PreparedStatement statement = connection.prepareStatement(sql)) {
     
             statement.setString(1, start.toString());
             statement.setString(2, end.toString());
+            statement.setInt(3, walletId);
     
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 int id = resultSet.getInt("id");
-                int walletId = resultSet.getInt("wallet_id");
                 double amount = resultSet.getDouble("amount");
                 String dateStr = resultSet.getString("date");
                 Instant date = Instant.parse(dateStr);

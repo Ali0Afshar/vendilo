@@ -58,6 +58,6 @@ public abstract class Wallet {
     }
 
     public List<Transaction> filterTransactions(Instant start, Instant end) {
-        return UserDAO.getTransactionsBetweenDates(start, end);
+        return UserDAO.getTransactionsBetweenDates(id, start, end);
     }
 }
