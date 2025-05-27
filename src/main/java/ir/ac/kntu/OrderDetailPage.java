@@ -33,6 +33,24 @@ public class OrderDetailPage extends MenuPage {
         }
     }
 
+    @Override
+    public void handleOption() {
+        int optionIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionIndex)) {
+            case "Previous" -> index -= MAX_PRODUCT_COUNT_DISPLAY;
+            case "Next" -> index += MAX_PRODUCT_COUNT_DISPLAY;
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
+            default -> {
+                Product selectedProduct = products.get(index + optionIndex);
+                new ProductInOrderDetailPage(customer, selectedProduct).handle();
+            }
+        }
+
+        fillOptions();
+    }
+
     private void fillOptions() {
         options.clear();
 
