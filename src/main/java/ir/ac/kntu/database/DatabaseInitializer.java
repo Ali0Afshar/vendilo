@@ -109,6 +109,7 @@ public class DatabaseInitializer {
                             price REAL NOT NULL,
                             name TEXT NOT NULL,
                             average_rating  DOUBLE,
+                            vote_count INTEGER DEFAULT 0,
                             FOREIGN KEY (seller_id) REFERENCES seller(user_id));""");
                 }
             }
@@ -303,6 +304,25 @@ public class DatabaseInitializer {
                             amount REAL NOT NULL,
                             date TEXT NOT NULL,
                             FOREIGN KEY (wallet_id) REFERENCES wallet(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createProductRatingTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS product_rating (
+                            customer_id INTEGER NOT NULL,
+                            product_id INTEGER NOT NULL,
+                            rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                            PRIMARY KEY (customer_id, product_id),
+                            FOREIGN KEY (customer_id) REFERENCES customer(user_id),
+                            FOREIGN KEY (product_id) REFERENCES product(id));""");
                 }
             }
         } catch (SQLException e) {
