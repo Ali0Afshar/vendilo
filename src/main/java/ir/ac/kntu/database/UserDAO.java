@@ -154,4 +154,19 @@ public class UserDAO {
         return transactions;
     }
     
+    public static void updateUserPassword(int userId, String newPassword) {
+        String sql = "UPDATE user SET password = ? WHERE id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, newPassword);
+            statement.setInt(2, userId);
+    
+            statement.executeUpdate();
+    
+        } catch (SQLException e) {
+            Printer.printError("updateUserPassword -> " + e.getMessage());
+        }
+    }
 }

@@ -3,6 +3,7 @@ package ir.ac.kntu;
 import java.util.List;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.database.UserDAO;
 
 public class Customer extends User {
     private int id;
@@ -160,5 +161,10 @@ public class Customer extends User {
     public void updateLastName(String newLastName) {
         CustomerDAO.updateCustomerField(id, "last_name", newLastName);
         lastName = newLastName;
+    }
+
+    public void updatePassword(String newPassword) {
+        UserDAO.updateUserPassword(id, newPassword);
+        setPassword(newPassword);
     }
 }
