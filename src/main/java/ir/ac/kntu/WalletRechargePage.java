@@ -62,6 +62,7 @@ public class WalletRechargePage extends ActionPage {
     public boolean onComplete() {
         customer.getWallet().increaseBalance(amount);
         Printer.printColored("Wallet recharge was successful.", TextColor.GREEN);
+        customer.getWallet().addTransaction(amount);
         return true;
     }
 
