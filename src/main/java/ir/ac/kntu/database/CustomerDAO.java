@@ -2,7 +2,6 @@ package ir.ac.kntu.database;
 
 import java.sql.*;
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +16,7 @@ import ir.ac.kntu.util.Calendar;
 
 public class CustomerDAO {
     public static boolean isExistEmail(String email) {
-        String sql = "SELECT * FROM customers WHERE email = ?";
+        String sql = "SELECT * FROM customer WHERE email = ?";
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -35,7 +34,7 @@ public class CustomerDAO {
     }
 
     public static boolean isExistPhoneNumber(String phoneNumber) {
-        String sql = "SELECT * FROM customers WHERE phone = ?";
+        String sql = "SELECT * FROM customer WHERE phone = ?";
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -549,4 +548,21 @@ public class CustomerDAO {
             Printer.printError("increase wallet balance: " + e.getMessage());
         }
     }
+
+    public static void updateCustomerField(int customerId, String fieldName, String newValue) {
+        String sql = "UPDATE customer SET " + fieldName + " = ? WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, newValue);
+            statement.setInt(2, customerId);
+    
+            statement.executeUpdate();
+    
+        } catch (SQLException e) {
+            Printer.printError("updateField -> " + e.getMessage());
+        }
+    }
+    
 }
