@@ -2,8 +2,6 @@ package ir.ac.kntu;
 
 import java.util.List;
 
-import javax.xml.validation.Validator;
-
 import ir.ac.kntu.database.CustomerDAO;
 
 public class Customer extends User {
@@ -147,5 +145,10 @@ public class Customer extends User {
     public void updateEmail(String newEmail) {
         CustomerDAO.updateCustomerField(id, "email", newEmail);
         email = newEmail;
+    }
+
+    public void updatePhoneNumber(String newPhoneNumber) {
+        CustomerDAO.updateCustomerField(id, "phone_number", newPhoneNumber);
+        phoneNumber = newPhoneNumber;
     }
 }

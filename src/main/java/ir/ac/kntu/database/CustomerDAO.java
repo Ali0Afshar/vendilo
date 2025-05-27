@@ -34,7 +34,7 @@ public class CustomerDAO {
     }
 
     public static boolean isExistPhoneNumber(String phoneNumber) {
-        String sql = "SELECT * FROM customer WHERE phone = ?";
+        String sql = "SELECT * FROM customer WHERE phone_number = ?";
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
