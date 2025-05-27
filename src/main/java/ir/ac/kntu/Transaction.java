@@ -2,6 +2,8 @@ package ir.ac.kntu;
 
 import java.time.Instant;
 
+import ir.ac.kntu.util.Calendar;
+
 public class Transaction {
     private int id;
     private int walletId;
@@ -15,4 +17,17 @@ public class Transaction {
         this.createAt = createAt;
     }
     
+    public String display() {
+        String message = "";
+
+        if (amount > 0) {
+            message += "Deposit $" + amount;
+        } else {
+            message += "Withdraw $" + (-1 * amount);
+        }
+
+        message += " at " + Calendar.formatReadable(createAt);
+
+        return message;
+    }
 }
