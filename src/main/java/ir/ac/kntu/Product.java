@@ -1,6 +1,7 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 
 public abstract class Product {
@@ -10,7 +11,8 @@ public abstract class Product {
     private double price;
     private int count;
     private int sellerId;
-    private double averageRating = 0;
+    private double averageRating;
+    private int voteCount = 0;
 
     public Product(ProductType type, String name, double price, int count, int sellerId) {
         this.type = type;
@@ -56,11 +58,19 @@ public abstract class Product {
         this.averageRating = averageRating;
     }
 
+    public int getVoteCount() {
+        return voteCount;
+    }
+
+    public void setVoteCount(int voteCount) {
+        this.voteCount = voteCount;
+    }
+
     public String displayProduct() {
         String info = "Name: " + name +
                 "\nProduct type: " + type.name() +
                 "\nPrice: " + price +
-                " | average rating: " + averageRating;
+                " | Average rating out of " + voteCount + " votes: " + averageRating;
 
         if (count == 0) {
             info += "\nOut of stock";
@@ -81,5 +91,15 @@ public abstract class Product {
                 "\nname: " + name +
                 "\nPrice: " + price + " | average rating: " + averageRating +
                 "\nstore name: " + storeName + " | store state: " + storeState;
+    }
+
+    public boolean rate(int customerId, int rating) {
+        if (ProductDAO.hasCustomerRated(customerId, id)) {
+            return false;
+        }
+
+        ProductDAO.rateProduct(customerId, id, rating);
+        ProductDAO.updateProductRating(this);
+        return true;
     }
 }

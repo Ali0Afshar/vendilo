@@ -1,18 +1,20 @@
 package ir.ac.kntu.database;
 
-import java.sql.*;
-
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.Book;
 import ir.ac.kntu.DigitalProduct;
+import ir.ac.kntu.DigitalProductType;
 import ir.ac.kntu.Laptop;
 import ir.ac.kntu.Mobile;
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.Product;
 import ir.ac.kntu.ProductType;
-import ir.ac.kntu.DigitalProductType;
 
 public class ProductDAO {
     public static List<Product> searchProducts(String type, String name, double minPrice, double maxPrice) {
@@ -124,6 +126,7 @@ public class ProductDAO {
             while (rs.next()) {
                 String type = rs.getString("type");
                 int productId = rs.getInt("id");
+                int voteCount = rs.getInt("vote_count");
     
                 Product product = null;
     
@@ -136,6 +139,7 @@ public class ProductDAO {
                 if (product != null) {
                     product.setId(productId);
                     product.setAverageRating(rs.getDouble("average_rating"));
+                    product.setVoteCount(voteCount);
                     products.add(product);
                 }
             }
@@ -241,4 +245,55 @@ public class ProductDAO {
         return null;
     }
 
+    public static void rateProduct(int customerId, int productId, int rate) {
+        String insertSql = "INSERT INTO product_rating (customer_id, product_id, rating) VALUES (?, ?, ?)";
+    
+        String updateSql = """
+            UPDATE product SET vote_count = vote_count + 1,
+            average_rating = ((average_rating * vote_count + ?) / (vote_count + 1)) WHERE id = ?""";
+    
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+    
+            try (PreparedStatement insertStatement = connection.prepareStatement(insertSql)) {
+                insertStatement.setInt(1, customerId);
+                insertStatement.setInt(2, productId);
+                insertStatement.setInt(3, rate);
+                insertStatement.executeUpdate();
+            }
+    
+            try (PreparedStatement updateStatement = connection.prepareStatement(updateSql)) {
+                updateStatement.setInt(1, rate);
+                updateStatement.setInt(2, productId);
+                updateStatement.executeUpdate();
+            }
+    
+            connection.commit();    
+        } catch (SQLException e) {
+            Printer.printError("Rating failed -> " + e.getMessage());
+            try {
+                Database.getConnection().rollback();
+            } catch (SQLException ex) {
+                Printer.printError("Rollback failed -> " + ex.getMessage());
+            }
+        }
+    }
+    
+    public static boolean hasCustomerRated(int customerId, int productId) {
+        String sql = "SELECT 1 FROM product_rating WHERE customer_id = ? AND product_id = ? LIMIT 1";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, customerId);
+            statement.setInt(2, productId);
+    
+            ResultSet resultSet = statement.executeQuery();
+            return resultSet.next();
+    
+        } catch (SQLException e) {
+            Printer.printError("hasCustomerRated failed -> " + e.getMessage());
+            return false;
+        }
+    }
 }
