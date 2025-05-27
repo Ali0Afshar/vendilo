@@ -34,6 +34,47 @@ public class FilterTransactionPage extends ActionPage {
     }
 
     @Override
+    public void handleInput(String input) {
+        switch (getStep()) {
+            case 0 -> {
+                if (isValidDate(input)) {
+                    startDate = parseDate(input);
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid date format");
+                }
+            }
+            case 1 -> {
+                if (isValidDate(input)) {
+                    endDate = parseDate(input);
+                    nextStep();
+                } else {
+                    Printer.printError("Invalid date format");
+                }
+            }
+            default -> {}
+        }
+    }
+
+    private boolean isValidDate(String stringDate) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        try {
+            LocalDate localDate = LocalDate.parse(stringDate, formatter);
+            localDate.atStartOfDay().toInstant(java.time.ZoneOffset.UTC);
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+
+    private Instant parseDate(String stringDate) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        LocalDate localDate = LocalDate.parse(stringDate, formatter);
+        return localDate.atStartOfDay().toInstant(java.time.ZoneOffset.UTC);
+    }
+
+    @Override
     public boolean isComplete() {
         return getStep() >= STEP_COUNT;
     }
