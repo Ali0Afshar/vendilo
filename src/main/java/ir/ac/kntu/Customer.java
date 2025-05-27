@@ -151,4 +151,9 @@ public class Customer extends User {
         CustomerDAO.updateCustomerField(id, "phone_number", newPhoneNumber);
         phoneNumber = newPhoneNumber;
     }
+
+    public void updateName(String newName) {
+        CustomerDAO.updateCustomerField(id, "first_name", newName);
+        firstName = newName;
+    }
 }
