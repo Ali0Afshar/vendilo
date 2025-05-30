@@ -9,6 +9,22 @@ public class UserValidator {
         return name.matches("^[A-Za-z ]{2,}$");
     }
 
+    public static boolean isValidStoreTitle(String storeTitle) {
+        if (storeTitle == null) {
+            return false;
+        }
+
+        return storeTitle.matches("^[A-Za-z ]{2,}$");
+    }
+
+    public static boolean isValidNationalCode(String nationalCode) {
+        if (nationalCode == null) {
+            return false;
+        }
+
+        return nationalCode.matches("\\d{10}");
+    }
+
     public static boolean isValidEmail(String email) {
         if (email == null) {
             return false;
