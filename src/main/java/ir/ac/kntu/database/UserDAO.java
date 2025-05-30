@@ -11,7 +11,7 @@ import ir.ac.kntu.util.Calendar;
 
 public class UserDAO {
     public static int addUser(String type, String password) {
-        String sql = "INSERT INTO users (type, password) VALUES (?, ?)";
+        String sql = "INSERT INTO user (type, password) VALUES (?, ?)";
 
         try (Connection connection = Database.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {

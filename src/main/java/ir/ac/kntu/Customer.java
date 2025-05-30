@@ -6,7 +6,6 @@ import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.UserDAO;
 
 public class Customer extends User {
-    private int id;
     private String firstName;
 	private String lastName;
     private String email;
@@ -21,14 +20,13 @@ public class Customer extends User {
 
     public Customer(int id, String firstName,String lastName, String email, String phoneNumber, String password) {
         super(id, password);
-        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
 
         shoppingCart = new ShoppingCart(getId());
-        wallet = CustomerDAO.createWalletIfNotExists(id);
+        wallet = CustomerDAO.createWalletIfNotExists(getId());
     }
 
 
@@ -38,7 +36,7 @@ public class Customer extends User {
 
     public List<Address> getAddresses() {
         if (addresses == null) {
-            addresses = CustomerDAO.getAddresses(id);
+            addresses = CustomerDAO.getAddresses(getId());
         }
 
         return addresses;
@@ -46,7 +44,7 @@ public class Customer extends User {
 
     public List<Order> getOrders() {
         if (orders == null) {
-            orders = CustomerDAO.getOrdersByCustomerId(id);
+            orders = CustomerDAO.getOrdersByCustomerId(getId());
         }
 
         return orders;
@@ -54,7 +52,7 @@ public class Customer extends User {
 
     public List<SupportTicket> getTickets() {
         if (tickets == null) {
-            tickets = CustomerDAO.getTicketsByCustomerId(id);
+            tickets = CustomerDAO.getTicketsByCustomerId(getId());
         }
 
         return tickets;
@@ -99,13 +97,13 @@ public class Customer extends User {
     public void buy(Address address) {
         wallet.reduceAmount(shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
 
-        CustomerDAO.addOrder(id, shoppingCart, address);
+        CustomerDAO.addOrder(getId(), shoppingCart, address);
         double amount = -1 * (shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
         wallet.addTransaction(amount);
 
         for (Product product : shoppingCart.getProducts()) {
             int productId = product.getId();
-            int productCount = CustomerDAO.getProductCountInShoppingCart(id, productId);
+            int productCount = CustomerDAO.getProductCountInShoppingCart(getId(), productId);
             CustomerDAO.reduceProductCount(productId, productCount);
         }
         
@@ -148,32 +146,32 @@ public class Customer extends User {
     }
 
     public void updateEmail(String newEmail) {
-        CustomerDAO.updateCustomerField(id, "email", newEmail);
+        CustomerDAO.updateCustomerField(getId(), "email", newEmail);
         email = newEmail;
     }
 
     public void updatePhoneNumber(String newPhoneNumber) {
-        CustomerDAO.updateCustomerField(id, "phone_number", newPhoneNumber);
+        CustomerDAO.updateCustomerField(getId(), "phone_number", newPhoneNumber);
         phoneNumber = newPhoneNumber;
     }
 
     public void updateName(String newName) {
-        CustomerDAO.updateCustomerField(id, "first_name", newName);
+        CustomerDAO.updateCustomerField(getId(), "first_name", newName);
         firstName = newName;
     }
 
     public void updateLastName(String newLastName) {
-        CustomerDAO.updateCustomerField(id, "last_name", newLastName);
+        CustomerDAO.updateCustomerField(getId(), "last_name", newLastName);
         lastName = newLastName;
     }
 
     public void updatePassword(String newPassword) {
-        UserDAO.updateUserPassword(id, newPassword);
+        UserDAO.updateUserPassword(getId(), newPassword);
         setPassword(newPassword);
     }
 
     public void newTicket(SupportTicket ticket) {
-        CustomerDAO.addSupportTicket(id, ticket);
+        CustomerDAO.addSupportTicket(getId(), ticket);
         tickets = null;
     }
 }
