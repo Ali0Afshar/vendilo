@@ -21,11 +21,11 @@ public class CustomerMainMenuPage extends MenuPage{
         switch (getOption(MainMenuOption.class)) {
             case SEARCH -> new CustomerSearchPage(customer).handle();
             case SHOPPING_CART -> new CustomerShoppingCartPage(customer).handle();
-            case ADDRESSES -> new CustomerAddressesPage().handle();
-            case WALLET -> new CustomerWalletPage().handle();
-            case ORDERS -> new CustomerOrdersPage().handle();
-            case SETTING -> new CustomerSettingPage().handle();
-            case SUPPORT -> new CustomerSupportPage().handle();
+            case ADDRESSES -> new CustomerAddressesPage(customer).handle();
+            case WALLET -> new CustomerWalletPage(customer).handle();
+            case ORDERS -> new CustomerOrdersPage(customer).handle();
+            case SETTING -> new CustomerSettingPage(customer).handle();
+            case SUPPORT -> new CustomerSupportPage(customer).handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
             default -> {}
