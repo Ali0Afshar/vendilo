@@ -1,7 +1,11 @@
 package ir.ac.kntu;
 
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+
+import ir.ac.kntu.database.SellerDAO;
 
 public class Seller extends User{
     private String firstName;
@@ -11,14 +15,13 @@ public class Seller extends User{
 	private String phoneNumber;
 	private String state;
 	private String storeId;
-    private boolean isAuthenticated;
+    private SellerStatus status;
 
     private List<Product> products = new ArrayList<>();
     private List<Order> orders = new ArrayList<>();
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
-            String phoneNumber, String state) {
-
+            String phoneNumber, String state, SellerStatus status) {
         super(id, password);
         this.firstName = firstName;
         this.lastName = lastName;
@@ -26,5 +29,92 @@ public class Seller extends User{
         this.nationalCode = nationalCode;
         this.phoneNumber = phoneNumber;
         this.state = state;
+        this.status = status;
+        storeId = generateStoreId();
     }
+
+    public static String generateStoreId() {
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        int idLength = 6;
+        Random random = new SecureRandom();
+        String storeId;
+
+        do {
+            StringBuilder storeIdBuilder = new StringBuilder(idLength);
+            
+            for (int i = 0; i < idLength; i++) {
+                storeIdBuilder.append(characters.charAt(random.nextInt(characters.length())));
+            }
+
+            storeId = storeIdBuilder.toString();
+        } while (!SellerDAO.isStoreIdUnique(storeId));
+
+        return storeId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getStoreTitle() {
+        return storeTitle;
+    }
+
+    public void setStoreTitle(String storeTitle) {
+        this.storeTitle = storeTitle;
+    }
+
+    public String getNationalCode() {
+        return nationalCode;
+    }
+
+    public void setNationalCode(String nationalCode) {
+        this.nationalCode = nationalCode;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getStoreId() {
+        return storeId;
+    }
+
+    public void setStoreId(String storeId) {
+        this.storeId = storeId;
+    }
+
+    public SellerStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(SellerStatus status) {
+        this.status = status;
+    }
+
+    
 }

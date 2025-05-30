@@ -3,6 +3,7 @@ package ir.ac.kntu.database;
 import java.sql.*;
 
 import ir.ac.kntu.Printer;
+import ir.ac.kntu.Seller;
 
 public class SellerDAO {
     public static String getStoreTitleById(int sellerId) {
@@ -62,4 +63,92 @@ public class SellerDAO {
     
         return null;
     }
+
+    public static boolean isExistStoreTitle(String storeTitle) {
+        String query = "SELECT 1 FROM seller WHERE store_title = ?";
+        
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+    
+            statement.setString(1, storeTitle);
+            ResultSet resultSet = statement.executeQuery();
+    
+            return resultSet.next();
+    
+        } catch (SQLException e) {
+            Printer.printError("isExistStoreTitle -> " + e.getMessage());
+        }
+
+        return false;
+    }
+
+    public static boolean isExistNationalCode(String nationalCode) {
+        String query = "SELECT 1 FROM seller WHERE national_code = ?";
+        
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+    
+            statement.setString(1, nationalCode);
+            ResultSet resultSet = statement.executeQuery();
+    
+            return resultSet.next();
+    
+        } catch (SQLException e) {
+            Printer.printError("isExistNationalCode -> " + e.getMessage());
+        }
+
+        return false;
+    }
+
+    public static  int addSeller(Seller seller) {
+        int userId = UserDAO.addUser("seller", seller.getPassword());
+        if (userId == -1) {
+            Printer.printError("Failed to insert user.");
+            return -1;
+        }
+
+        String sql = """
+        INSERT INTO seller (user_id, first_name, last_name, store_title, national_code, phone_number, state, store_id, status) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, userId);
+            statement.setString(2, seller.getFirstName());
+            statement.setString(3, seller.getLastName());
+            statement.setString(4, seller.getStoreTitle());
+            statement.setString(5, seller.getNationalCode());
+            statement.setString(6, seller.getPhoneNumber());
+            statement.setString(7, seller.getState());
+            statement.setString(8, seller.getStoreId());
+            statement.setString(9, seller.getStatus().name().toLowerCase());
+
+            statement.executeUpdate();
+            return userId;
+
+        } catch (SQLException e) {
+            Printer.printError("inserting customer: " + e.getMessage());
+        }
+
+        return -1;
+    }
+
+    public static boolean isStoreIdUnique(String storeId) {
+        String sql = "SELECT COUNT(*) FROM seller WHERE store_id = ?";
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, storeId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() && resultSet.getInt(1) == 0;
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("checking store ID uniqueness: " + e.getMessage());
+        }
+
+        return false;
+    }
+    
 }
