@@ -56,6 +56,7 @@ public class ProductDAO {
                 if (product != null) {
                     product.setId(productId);
                     product.setAverageRating(resultSet.getDouble("average_rating"));
+                    product.setVoteCount(resultSet.getInt("vote_count"));
                     results.add(product);
                 }
             }
@@ -66,6 +67,45 @@ public class ProductDAO {
 
         return results;
     }
+
+    public static List<Product> getProductsBySellerId(int sellerId) {
+        List<Product> results = new ArrayList<>();
+    
+        String sql = "SELECT * FROM product WHERE seller_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, sellerId);
+    
+            ResultSet resultSet = statement.executeQuery();
+    
+            while (resultSet.next()) {
+                String productType = resultSet.getString("type");
+                int productId = resultSet.getInt("id");
+    
+                Product product = null;
+    
+                if ("book".equalsIgnoreCase(productType)) {
+                    product = fetchBook(connection, productId, resultSet);
+                } else if ("digital".equalsIgnoreCase(productType)) {
+                    product = fetchDigital(connection, productId, resultSet);
+                }
+    
+                if (product != null) {
+                    product.setId(productId);
+                    product.setAverageRating(resultSet.getDouble("average_rating"));
+                    product.setVoteCount(resultSet.getInt("vote_count"));
+                    results.add(product);
+                }
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("Get products by seller ID failed: " + e.getMessage());
+        }
+    
+        return results;
+    }    
 
     public static List<Product> getShoppingCartProduct(int customerId) {
         List<Product> results = new ArrayList<>();
@@ -98,6 +138,7 @@ public class ProductDAO {
                 if (product != null) {
                     product.setId(productId);
                     product.setAverageRating(resultSet.getDouble("average_rating"));
+                    product.setVoteCount(resultSet.getInt("vote_count"));
                     results.add(product);
                 }
             }

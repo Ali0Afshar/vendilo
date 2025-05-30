@@ -1,10 +1,10 @@
 package ir.ac.kntu;
 
 import java.security.SecureRandom;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 
 public class Seller extends User{
@@ -18,8 +18,8 @@ public class Seller extends User{
     private SellerStatus status;
     private String rejectedReason;
 
-    private List<Product> products = new ArrayList<>();
-    private List<Order> orders = new ArrayList<>();
+    private List<Product> products;
+    private List<Order> orders;
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
             String phoneNumber, String state, SellerStatus status) {
@@ -64,6 +64,14 @@ public class Seller extends User{
         } while (SellerDAO.isExistStoreId(storeId));
 
         return storeId;
+    }
+
+    public List<Product> getProducts() {
+        if (products == null) {
+            products = ProductDAO.getProductsBySellerId(getId());
+        }
+
+        return products;
     }
 
     public String getFirstName() {
@@ -134,7 +142,7 @@ public class Seller extends User{
         if (rejectedReason == null) {
             rejectedReason = SellerDAO.getRejectedReasonById(getId());
         }
-        
+
         return rejectedReason;
     }
 
