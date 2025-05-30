@@ -203,4 +203,39 @@ public class SellerDAO {
     
         return null;
     }
+
+    public static boolean updateSellerByObject(Seller seller) {
+        String sql = """
+            UPDATE seller SET 
+                first_name = ?, 
+                last_name = ?, 
+                store_title = ?, 
+                national_code = ?, 
+                phone_number = ?, 
+                state = ?, 
+                status = ?
+            WHERE user_id = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            
+            statement.setString(1, seller.getFirstName());
+            statement.setString(2, seller.getLastName());
+            statement.setString(3, seller.getStoreTitle());
+            statement.setString(4, seller.getNationalCode());
+            statement.setString(5, seller.getPhoneNumber());
+            statement.setString(6, seller.getState());
+            statement.setString(7, seller.getStatus().name().toLowerCase());
+            statement.setInt(8, seller.getId());
+    
+            int rowsUpdated = statement.executeUpdate();
+            return rowsUpdated > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("Update seller failed: " + e.getMessage());
+        }
+
+        return false;
+    }
+    
 }
