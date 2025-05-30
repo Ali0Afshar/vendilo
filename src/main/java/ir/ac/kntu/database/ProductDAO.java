@@ -189,7 +189,6 @@ public class ProductDAO {
         return products;
     }
     
-
     private static String findType(String type) {
         if (type == null) {
             return null;
@@ -354,6 +353,38 @@ public class ProductDAO {
     
         } catch (SQLException e) {
             Printer.printError("updateProductRatingFields -> " + e.getMessage());
+        }
+    }
+
+    public static void updateProductStringField(int productId, String fieldName, String newValue) {
+        String sql = "UPDATE product SET " + fieldName + " = ? WHERE id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, newValue);
+            statement.setInt(2, productId);
+    
+            statement.executeUpdate();
+    
+        } catch (SQLException e) {
+            Printer.printError("updateField -> " + e.getMessage());
+        }
+    }
+
+    public static void updateProductIntField(int productId, String fieldName, int newValue) {
+        String sql = "UPDATE product SET " + fieldName + " = ? WHERE id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, newValue);
+            statement.setInt(2, productId);
+    
+            statement.executeUpdate();
+    
+        } catch (SQLException e) {
+            Printer.printError("updateField -> " + e.getMessage());
         }
     }
 }

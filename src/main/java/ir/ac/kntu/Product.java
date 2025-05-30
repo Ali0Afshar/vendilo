@@ -46,6 +46,15 @@ public abstract class Product {
         return count;
     }
 
+    public void addCount(int count) {
+        if (this.count + count < 0) {
+            return;
+        }
+
+        this.count += count;
+        ProductDAO.updateProductIntField(id, "count", this.count);
+    }
+
     public double getAverageRating() {
         return averageRating;
     }
@@ -89,8 +98,17 @@ public abstract class Product {
 
         return "Product type: " + type.name() +
                 "\nname: " + name +
-                "\nPrice: " + price + " | average rating: " + averageRating +
+                "\nPrice: " + price + 
+                " | Average rating out of " + voteCount + " votes: " + averageRating +
                 "\nstore name: " + storeName + " | store state: " + storeState;
+    }
+
+    public String getProductDetailForSeller() {
+        return "Product type: " + type.name() +
+                "\nname: " + name +
+                "\nPrice: " + price + 
+                " | Average rating out of " + voteCount + " votes: " + averageRating +
+                "\nCount: " + count;
     }
 
     public boolean rate(int customerId, int rating) {
