@@ -329,4 +329,28 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createSupportTicketTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS support_ticket (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            customer_id INTEGER NOT NULL,
+                            supporter_id INTEGER,
+                            status TEXT NOT NULL CHECK (status IN ('registered', 'in_progress', 'closed')),
+                            create_at TEXT NOT NULL,
+                            answer_at TEXT,
+                            title TEXT NOT NULL,
+                            user_message TEXT NOT NULL,
+                            support_message TEXT,
+                            FOREIGN KEY (customer_id) REFERENCES customer(user_id),
+                            FOREIGN KEY (supporter_id) REFERENCES supporter(user_id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
