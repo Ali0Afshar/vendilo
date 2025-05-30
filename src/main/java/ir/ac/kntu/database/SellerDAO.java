@@ -4,6 +4,7 @@ import java.sql.*;
 
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.Seller;
+import ir.ac.kntu.SellerStatus;
 
 public class SellerDAO {
     public static String getStoreTitleById(int sellerId) {
@@ -134,21 +135,53 @@ public class SellerDAO {
         return -1;
     }
 
-    public static boolean isStoreIdUnique(String storeId) {
+    public static boolean isExistStoreId(String storeId) {
         String sql = "SELECT COUNT(*) FROM seller WHERE store_id = ?";
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-
+    
             statement.setString(1, storeId);
             try (ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next() && resultSet.getInt(1) == 0;
+                return resultSet.next() && resultSet.getInt(1) > 0;
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("checking store ID existence: " + e.getMessage());
+        }
+    
+        return false;
+    }    
+    
+    public static Seller isValidSellerLogin(String storeId, String password) {
+        String sql = """
+            SELECT u.id, u.password, s.first_name, s.last_name, s.store_title, 
+                s.national_code, s.phone_number, s.state, s.store_id, s.status
+            FROM user u
+            JOIN seller s ON u.id = s.user_id
+            WHERE s.store_id = ? AND u.password = ?""";
+
+        try (Connection connection = Database.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, storeId);
+            statement.setString(2, password);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                Seller seller = new Seller(resultSet.getInt("id"), password, resultSet.getString("first_name"),
+                resultSet.getString("last_name"), resultSet.getString("store_title"), resultSet.getString("national_code"),
+                resultSet.getString("phone_number"), resultSet.getString("state"), storeId,
+                SellerStatus.valueOf(resultSet.getString("status").toUpperCase()));
+
+                return seller;
             }
 
         } catch (SQLException e) {
-            Printer.printError("checking store ID uniqueness: " + e.getMessage());
+            Printer.printError("Login -> " + e.getMessage());
         }
 
-        return false;
+        return null;
     }
-    
+
 }

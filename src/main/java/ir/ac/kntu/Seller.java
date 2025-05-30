@@ -33,6 +33,19 @@ public class Seller extends User{
         storeId = generateStoreId();
     }
 
+    public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
+            String phoneNumber, String state, String storeId, SellerStatus status) {
+        super(id, password);
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.storeTitle = storeTitle;
+        this.nationalCode = nationalCode;
+        this.phoneNumber = phoneNumber;
+        this.state = state;
+        this.storeId = storeId;
+        this.status = status;
+    }
+
     public static String generateStoreId() {
         String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         int idLength = 6;
@@ -47,7 +60,7 @@ public class Seller extends User{
             }
 
             storeId = storeIdBuilder.toString();
-        } while (!SellerDAO.isStoreIdUnique(storeId));
+        } while (SellerDAO.isExistStoreId(storeId));
 
         return storeId;
     }
