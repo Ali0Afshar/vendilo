@@ -56,13 +56,7 @@ public class SellerLoginPage extends ActionPage {
     }
 
     @Override
-    public boolean onComplete() {
-        if (!seller.getStatus().equals(SellerStatus.APPROVED)) {
-            Printer.printError("Your registration request has not yet been approved and is in stage " +
-            seller.getStatus() + ".");
-            return false;
-        }
-        
+    public boolean onComplete() {        
         Printer.printColored("Login successfully", TextColor.GREEN);
         return true;
     }

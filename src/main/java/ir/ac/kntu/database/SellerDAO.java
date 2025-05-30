@@ -184,4 +184,23 @@ public class SellerDAO {
         return null;
     }
 
+    public static String getRejectedReasonById(int sellerId) {
+        String query = "SELECT rejection_reason FROM seller WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+    
+            statement.setInt(1, sellerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                return resultSet.getString("rejection_reason");
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getSellerState -> " + e.getMessage());
+        }
+    
+        return null;
+    }
 }

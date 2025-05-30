@@ -71,8 +71,9 @@ public class DatabaseInitializer {
                             phone_number TEXT NOT NULL UNIQUE,
                             state TEXT NOT NULL,
                             store_id TEXT NOT NULL UNIQUE,
-                            status TEXT NOT NULL DEFAULT 'registered' 
+                            status TEXT NOT NULL DEFAULT 'registered'
                             CHECK (status IN ('registered', 'pending', 'approved', 'rejected')),
+                            rejection_reason TEXT;
                             FOREIGN KEY (user_id) REFERENCES user(id));""");
                 }
             }

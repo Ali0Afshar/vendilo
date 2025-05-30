@@ -16,6 +16,7 @@ public class Seller extends User{
 	private String state;
 	private String storeId;
     private SellerStatus status;
+    private String rejectedReason;
 
     private List<Product> products = new ArrayList<>();
     private List<Order> orders = new ArrayList<>();
@@ -129,5 +130,19 @@ public class Seller extends User{
         this.status = status;
     }
 
-    
+    public String getRejectedReason() {
+        if (rejectedReason == null) {
+            rejectedReason = SellerDAO.getRejectedReasonById(getId());
+        }
+        
+        return rejectedReason;
+    }
+
+    public void setRejectedReason(String rejectedReason) {
+        this.rejectedReason = rejectedReason;
+    }
+
+    public void updateSeller() {
+        SellerDAO.updateSellerByObject(this);
+    }
 }

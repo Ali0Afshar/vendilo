@@ -12,7 +12,7 @@ public class SellerLoginOrSignUpPage extends MenuPage{
 
     @Override
     public void handleOption() {
-        switch (getOption(SellerMainMenuOption.class)) {
+        switch (getOption(SellerLoginOrSignUpOption.class)) {
             case LOGIN -> new SellerLoginPage().handle();
             case SIGN_UP -> new SellerSignUpPage().handle();
             case BACK -> stopRunning();
@@ -22,6 +22,6 @@ public class SellerLoginOrSignUpPage extends MenuPage{
     }
 }
 
-enum SellerMainMenuOption {
+enum SellerLoginOrSignUpOption {
     LOGIN, SIGN_UP, BACK, EXIT
 }
