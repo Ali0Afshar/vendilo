@@ -9,9 +9,12 @@ import ir.ac.kntu.Address;
 import ir.ac.kntu.Customer;
 import ir.ac.kntu.CustomerWallet;
 import ir.ac.kntu.Order;
+import ir.ac.kntu.OrderIssue;
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.Product;
+import ir.ac.kntu.RequestStatus;
 import ir.ac.kntu.ShoppingCart;
+import ir.ac.kntu.SupportTicket;
 import ir.ac.kntu.util.Calendar;
 
 public class CustomerDAO {
@@ -565,4 +568,68 @@ public class CustomerDAO {
         }
     }
     
+    public static List<SupportTicket> getTicketsByCustomerId(int customerId) {
+        List<SupportTicket> tickets = new ArrayList<>();
+    
+        String query = "SELECT * FROM support_ticket WHERE customer_id = ?";
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+    
+            statement.setInt(1, customerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            while (resultSet.next()) {
+                int id = resultSet.getInt("id");
+                int supporterId = resultSet.getInt("supporter_id");
+                boolean supporterIdIsNull = resultSet.wasNull();
+                String statusStr = resultSet.getString("status");
+                RequestStatus status = RequestStatus.valueOf(statusStr.toUpperCase());
+                String titleStr = resultSet.getString("title");
+                OrderIssue title = OrderIssue.valueOf(titleStr.toUpperCase());
+                String userMessage = resultSet.getString("user_message");
+                String supportMessage = resultSet.getString("support_message");    
+                Instant createAt = Instant.parse(resultSet.getString("create_at"));
+    
+                String answerAtStr = resultSet.getString("answer_at");
+                Instant answerAt = null;
+                if (answerAtStr != null) {
+                    answerAt = Instant.parse(answerAtStr);
+                }
+    
+                SupportTicket ticket = new SupportTicket(id, customerId, supporterIdIsNull ? -1 : supporterId,
+                        title, userMessage, status, createAt, answerAt, supportMessage
+                );
+
+                tickets.add(ticket);
+            }
+    
+        } catch (SQLException | IllegalArgumentException e) {
+            Printer.printError("getTicketsByCustomerId -> " + e.getMessage());
+        }
+    
+        return tickets;
+    }
+    
+
+    public static void addSupportTicket(int customerId, SupportTicket ticket) {
+        String sql = "INSERT INTO support_ticket " +
+                "(customer_id, supporter_id, status, create_at, answer_at, title, user_message, support_message) " +
+                "VALUES (?, NULL, ?, ?, NULL, ?, ?, NULL)";
+
+        try (Connection connection = Database.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, customerId);
+            statement.setString(2, ticket.getStatus().name().toLowerCase());
+            statement.setString(3, ticket.getCreateAt().toString());
+            statement.setString(4, ticket.getTitle().name().toLowerCase());
+            statement.setString(5, ticket.getDescription());
+
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            Printer.printError("inserting support ticket: " + e.getMessage());
+        }
+    }
+
 }

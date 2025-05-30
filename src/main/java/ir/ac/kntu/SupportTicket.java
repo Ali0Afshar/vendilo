@@ -1,35 +1,94 @@
 package ir.ac.kntu;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 import ir.ac.kntu.util.Calendar;
 
 public class SupportTicket {
     private int id;
     private int customerId;
+    private int supporterId;
     private OrderIssue title;
     private String description;
     private RequestStatus status;
     private Instant createAt;
+    private Instant answerAt;
+    private String supportAnswer;
 
-    private List<SupportTicketMessage> messages = new ArrayList<>();
+    public SupportTicket(int id, int customerId, int supporterId, OrderIssue title, String description,
+                         RequestStatus status, Instant createAt, Instant answerAt, String supportAnswer) {
+        this.id = id;
+        this.customerId = customerId;
+        this.supporterId = supporterId;
+        this.title = title;
+        this.description = description;
+        this.status = status;
+        this.createAt = createAt;
+        this.answerAt = answerAt;
+        this.supportAnswer = supportAnswer;
+    }
 
     public SupportTicket(int customerId, OrderIssue title, String description) {
         this.customerId = customerId;
         this.title = title;
         this.description = description;
-        createAt = Calendar.now();
         status = RequestStatus.REGISTERED;
+        createAt = Calendar.now();
     }
+
+    public String display() {
+        return "Title: " + title +
+        "\nStatus: " + status.name();
+    }
+
+    public String displayDetail() {
+        String detail = "Title: " + title +
+        "\nStatus: " + status.name() +
+        "\nDescription: " + description +
+        "\nTicket registered on " + Calendar.formatReadable(createAt) + " date";
         
-}
+        if (supportAnswer != null) {
+            detail += "\nSupport answer: " + supportAnswer +
+            "\nSupport responded on " + Calendar.formatReadable(answerAt) + " date";
+        }
 
-enum OrderIssue {
-    QUALITY_REPORT, ORDER_DISCREPANCY, ORDER_NOT_RECEIVED
-}
+        return detail;
+        
+    }
 
-enum RequestStatus {
-    REGISTERED, IN_PROGRESS, CLOSED
+    public int getId() {
+        return id;
+    }
+
+    public int getCustomerId() {
+        return customerId;
+    }
+
+    public int getSupporterId() {
+        return supporterId;
+    }
+
+    public OrderIssue getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public RequestStatus getStatus() {
+        return status;
+    }
+
+    public Instant getCreateAt() {
+        return createAt;
+    }
+
+    public Instant getAnswerAt() {
+        return answerAt;
+    }
+
+    public String getSupportAnswer() {
+        return supportAnswer;
+    }    
 }

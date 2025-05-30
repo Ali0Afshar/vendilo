@@ -53,6 +53,10 @@ public class Customer extends User {
     }
 
     public List<SupportTicket> getTickets() {
+        if (tickets == null) {
+            tickets = CustomerDAO.getTicketsByCustomerId(id);
+        }
+
         return tickets;
     }
 
@@ -166,5 +170,10 @@ public class Customer extends User {
     public void updatePassword(String newPassword) {
         UserDAO.updateUserPassword(id, newPassword);
         setPassword(newPassword);
+    }
+
+    public void newTicket(SupportTicket ticket) {
+        CustomerDAO.addSupportTicket(id, ticket);
+        tickets = null;
     }
 }
