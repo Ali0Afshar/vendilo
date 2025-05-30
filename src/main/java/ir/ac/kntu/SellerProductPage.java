@@ -64,7 +64,7 @@ public class SellerProductPage extends MenuPage {
             case "Exit" -> System.exit(0);
             default -> {
                 Product selectedProduct = products.get(index + optionIndex);
-                new SellerProductDetailPage(seller, selectedProduct).handle();
+                new SellerProductDetailPage(selectedProduct).handle();
             }
         }
 
