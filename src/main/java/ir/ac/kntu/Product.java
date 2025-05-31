@@ -30,6 +30,10 @@ public abstract class Product {
         return id;
     }
 
+    public int getSellerId() {
+        return sellerId;
+    }
+
     public ProductType getType() {
         return type;
     }
