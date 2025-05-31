@@ -7,6 +7,7 @@ import java.util.List;
 
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.Transaction;
+import ir.ac.kntu.Wallet;
 import ir.ac.kntu.util.Calendar;
 
 public class UserDAO {
@@ -168,5 +169,66 @@ public class UserDAO {
         } catch (SQLException e) {
             Printer.printError("updateUserPassword -> " + e.getMessage());
         }
+    }
+
+        public static Wallet createWalletIfNotExists(int userId) {
+        Wallet existing = findWalletByUserId(userId);
+
+        if (existing != null) {
+            return existing;
+        }
+
+        return createNewWallet(userId);
+    }
+
+    private static Wallet findWalletByUserId(int userId) {
+        String sql = "SELECT id, balance FROM wallet WHERE user_id = ?";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, userId);
+            ResultSet rs = statement.executeQuery();
+
+            if (rs.next()) {
+                int id = rs.getInt("id");
+                double balance = rs.getDouble("balance");
+                return new Wallet(id, userId, balance);
+            }
+        } catch (SQLException e) {
+            Printer.printError("find wallet -> " + e.getMessage());
+        }
+
+        return null;
+    }
+
+    private static Wallet createNewWallet(int userId) {
+        String sql = "INSERT INTO wallet (user_id, balance) VALUES (?, ?)";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            statement.setInt(1, userId);
+            statement.setDouble(2, 0);
+
+            int affectedRows = statement.executeUpdate();
+            if (affectedRows == 0) {
+                Printer.printError("Creating wallet failed, no rows affected.");
+            }
+
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    int id = keys.getInt(1);
+                    return new Wallet(id, userId, 0);
+                } else {
+                    Printer.printError("Creating wallet failed, no ID obtained.");
+                }
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("create wallet -> " + e.getMessage());
+        }
+
+        return null;
     }
 }

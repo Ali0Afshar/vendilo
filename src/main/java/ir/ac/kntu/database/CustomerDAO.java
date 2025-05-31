@@ -7,7 +7,6 @@ import java.util.List;
 
 import ir.ac.kntu.Address;
 import ir.ac.kntu.Customer;
-import ir.ac.kntu.CustomerWallet;
 import ir.ac.kntu.Order;
 import ir.ac.kntu.OrderIssue;
 import ir.ac.kntu.Printer;
@@ -15,6 +14,7 @@ import ir.ac.kntu.Product;
 import ir.ac.kntu.RequestStatus;
 import ir.ac.kntu.ShoppingCart;
 import ir.ac.kntu.SupportTicket;
+import ir.ac.kntu.Wallet;
 import ir.ac.kntu.util.Calendar;
 
 public class CustomerDAO {
@@ -475,67 +475,6 @@ public class CustomerDAO {
         } catch (SQLException e) {
             Printer.printError("Error updating address: " + e.getMessage());
         }
-    }
-
-        public static CustomerWallet createWalletIfNotExists(int userId) {
-        CustomerWallet existing = findWalletByUserId(userId);
-
-        if (existing != null) {
-            return existing;
-        }
-
-        return createNewWallet(userId);
-    }
-
-    private static CustomerWallet findWalletByUserId(int userId) {
-        String sql = "SELECT id, balance FROM wallet WHERE user_id = ?";
-
-        try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-
-            statement.setInt(1, userId);
-            ResultSet rs = statement.executeQuery();
-
-            if (rs.next()) {
-                int id = rs.getInt("id");
-                double balance = rs.getDouble("balance");
-                return new CustomerWallet(id, userId, balance);
-            }
-        } catch (SQLException e) {
-            Printer.printError("find wallet -> " + e.getMessage());
-        }
-
-        return null;
-    }
-
-    private static CustomerWallet createNewWallet(int userId) {
-        String sql = "INSERT INTO wallet (user_id, balance) VALUES (?, ?)";
-
-        try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            statement.setInt(1, userId);
-            statement.setDouble(2, 0);
-
-            int affectedRows = statement.executeUpdate();
-            if (affectedRows == 0) {
-                Printer.printError("Creating wallet failed, no rows affected.");
-            }
-
-            try (ResultSet keys = statement.getGeneratedKeys()) {
-                if (keys.next()) {
-                    int id = keys.getInt(1);
-                    return new CustomerWallet(id, userId, 0);
-                } else {
-                    Printer.printError("Creating wallet failed, no ID obtained.");
-                }
-            }
-
-        } catch (SQLException e) {
-            Printer.printError("create wallet -> " + e.getMessage());
-        }
-
-        return null;
     }
 
     public static void increaseWalletBalance(int walletId, double amount) {

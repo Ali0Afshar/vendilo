@@ -12,7 +12,7 @@ public class Customer extends User {
 	private String phoneNumber;
 
     private ShoppingCart shoppingCart;
-    private CustomerWallet wallet;
+    private Wallet wallet;
 
     private List<Address> addresses;
     private List<Order> orders;
@@ -26,11 +26,11 @@ public class Customer extends User {
         this.phoneNumber = phoneNumber;
 
         shoppingCart = new ShoppingCart(getId());
-        wallet = CustomerDAO.createWalletIfNotExists(getId());
+        wallet = UserDAO.createWalletIfNotExists(getId());
     }
 
 
-    public CustomerWallet getWallet() {
+    public Wallet getWallet() {
         return wallet;
     }
 

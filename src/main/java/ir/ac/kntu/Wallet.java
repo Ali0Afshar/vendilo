@@ -3,9 +3,10 @@ package ir.ac.kntu;
 import java.time.Instant;
 import java.util.List;
 
+import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.UserDAO;
 
-public abstract class Wallet {
+public class Wallet {
     private int id;
     private int userId;
     private double balance = -1;
@@ -59,5 +60,10 @@ public abstract class Wallet {
 
     public List<Transaction> filterTransactions(Instant start, Instant end) {
         return UserDAO.getTransactionsBetweenDates(id, start, end);
+    }
+
+    public void increaseBalance(double amount) {
+        CustomerDAO.increaseWalletBalance(getId(), amount);
+        setBalance(-1);
     }
 }
