@@ -84,6 +84,180 @@ public class AddNewProductPage extends ActionPage {
     }
 
     @Override
+    public void handleInput(String input) {
+        switch (getStep()) {
+            case 0 -> {
+                for (AllProductType allProductTypeValue : AllProductType.values()) {
+                    if (input.equalsIgnoreCase(allProductTypeValue.name())) {
+                        productType = input;
+                        nextStep();
+                        return;
+                    }
+                }
+            }
+            case 1 -> {
+                if (input.isEmpty()) {
+                    Printer.printError("Product name can't be empty");
+                    return;
+                }
+
+                values.put("name", input);
+                nextStep();
+            }
+            case 2 -> {
+                try {
+                    double price = Double.parseDouble(input);
+                    if (price < 0) {
+                        Printer.printError("Product price can't be negative");
+                        return;
+                    }
+                    values.put("price", price);
+                    nextStep();
+                } catch (Exception e) {
+                    Printer.printError("Product price should be a number");
+                    return;
+                }
+            }
+            case 3 -> {
+                try {
+                    int count = Integer.parseInt(input);
+                    if (count < 0) {
+                        Printer.printError("Product count can't be negative");
+                        return;
+                    }
+                    values.put("count", count);
+                    nextStep();
+                } catch (Exception e) {
+                    Printer.printError("Product count should be a number");
+                    return;
+                }
+            }
+            default -> {
+                switch (productType) {
+                    case "book" -> handleBookInput(input);
+                    case "laptop", "mobile" -> handleDigitalProductInput(input);
+                    default -> {}
+                }
+            }
+        }
+    }
+
+    private void handleDigitalProductInput(String input) {
+        if (input.isEmpty()) {
+            Printer.printError("Input can't be empty");
+            return;
+        }
+
+        switch (getStep()) {
+            case 4 -> {
+                values.put("brand", input);
+                nextStep();
+            }
+            case 5 -> {
+                values.put("internalMemorySize", input);
+                nextStep();
+            }
+            case 6 -> {
+                values.put("ramSize", input);
+                nextStep();
+            }
+            default -> {
+                switch (productType) {
+                    case "laptop" -> handleLaptopInput(input);
+                    case "mobile" -> handleMobileInput(input);
+                    default -> {}
+                }
+            }
+        }
+    }
+
+    private void handleMobileInput(String input) {
+        if (input.isEmpty()) {
+            Printer.printError("Input can't be empty");
+            return;
+        }
+
+        switch (getStep()) {
+            case 7 -> values.put("rearCameraResolution", input);
+            case 8 -> values.put("frontCameraResolution", input);
+            case 9 -> values.put("network", input);
+            default -> {}
+        }
+
+        nextStep();
+    }
+
+    private void handleLaptopInput(String input) {
+        if (input.isEmpty()) {
+            Printer.printError("Input can't be empty");
+            return;
+        }
+
+        switch (getStep()) {
+            case 7 -> values.put("gpuModel", input);
+            case 8 -> {
+                if (input.equalsIgnoreCase("y")) {
+                    values.put("hasBluetooth", true);
+                } else if (input.equalsIgnoreCase("n")) {
+                    values.put("hasBluetooth", false);
+                } else {
+                    Printer.printError("Input should ne y or n");
+                    return;
+                }
+            }
+            case 9 -> {
+                if (input.equalsIgnoreCase("y")) {
+                    values.put("hasWebcam", true);
+                } else if (input.equalsIgnoreCase("n")) {
+                    values.put("hasWebcam", false);
+                } else {
+                    Printer.printError("Input should ne y or n");
+                    return;
+                }
+            }
+            default -> {}
+        }
+
+        nextStep();
+    }
+
+    private void handleBookInput(String input) {
+        if (input.isEmpty()) {
+            Printer.printError("Input can't be empty");
+            return;
+        }
+
+        switch (getStep()) {
+            case 4 -> values.put("authorName", input);
+            case 5 -> {
+                try {
+                    int pageCount = Integer.parseInt(input);
+                    if (pageCount <= 0) {
+                        Printer.printError("Page count can't be negative");
+                        return;
+                    }
+                    values.put("pageCount", pageCount);
+                } catch (Exception e) {
+                    Printer.printError("Product price should be a number");
+                    return;
+                }
+            }
+            case 6 -> values.put("genre", input);
+            case 7 -> values.put("ageCategory", input);
+            case 8 -> {
+                if (!input.matches("\\d{13}")) {
+                    Printer.printError("Invalid isbn format");
+                    return;
+                }
+                values.put("isbn", input);
+            }
+            default -> {}
+        }
+
+        nextStep();
+    }
+
+    @Override
     public boolean isComplete() {
         if (productType == null) {
             return false;
@@ -98,6 +272,42 @@ public class AddNewProductPage extends ActionPage {
                 yield false;
             }
         };
+    }
+
+    @Override
+    public boolean onComplete() {
+        Product product;
+
+        switch (productType) {
+            case "book" -> {
+                product = new Book(ProductType.BOOK, (String) values.get("name"), (double) values.get("price"),
+                (String) values.get("authorName"), (int) values.get("pageCount"), (String) values.get("genre"),
+                (String) values.get("ageCategory"), (String) values.get("isbn"),
+                (int) values.get("count"), seller.getId());
+            }
+            case "laptop" -> {
+                product = new Laptop(ProductType.DIGITAL, (String) values.get("name"), (double) values.get("price"),
+                DigitalProductType.LAPTOP, (String) values.get("brand"), (String) values.get("internalMemorySize"),
+                (String) values.get("ramSize"), (String) values.get("gpuModel"), (boolean) values.get("hasBluetooth"),
+                (boolean) values.get("hasWebcam"), (int) values.get("count"), seller.getId());
+            }
+            case "mobile" -> {
+                product = new Mobile(ProductType.DIGITAL, (String) values.get("name"), (double) values.get("price"),
+                DigitalProductType.MOBILE, (String) values.get("brand"), (String) values.get("internalMemorySize"),
+                (String) values.get("ramSize"), (String) values.get("rearCameraResolution"), (String) values.get("frontCameraResolution"),
+                (String) values.get("network"), (int) values.get("count"), seller.getId());
+            }
+            default -> {
+                Printer.printError("Unknown type: " + productType);
+                return false;
+            }
+        }
+
+        if (seller.addProduct(product)) {
+            return true;
+        }
+
+        return false;
     }
 
     @Override
