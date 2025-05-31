@@ -11,7 +11,7 @@ public class SellerWalletPage extends MenuPage {
     public void printMenu() {
         String title = "Wallet";
         String description = "Your current balance is $" + seller.getWallet().getBalance();;
-        String[] options = {"Wallet Top-Up", "View transactions","Back", "Exit"};
+        String[] options = {"Withdraw money", "View transactions","Back", "Exit"};
         String message = "Choice option";
 
         Printer.printMenuWithDescription(title, description, options, message);
