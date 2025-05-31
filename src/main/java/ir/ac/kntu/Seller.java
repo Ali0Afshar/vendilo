@@ -6,6 +6,7 @@ import java.util.Random;
 
 import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
+import ir.ac.kntu.database.UserDAO;
 
 public class Seller extends User{
     private String firstName;
@@ -17,6 +18,8 @@ public class Seller extends User{
 	private String storeId;
     private SellerStatus status;
     private String rejectedReason;
+
+    private Wallet wallet;
 
     private List<Product> products;
     private List<Order> orders;
@@ -32,6 +35,8 @@ public class Seller extends User{
         this.state = state;
         this.status = status;
         storeId = generateStoreId();
+
+        wallet = UserDAO.createWalletIfNotExists(id);
     }
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
@@ -45,6 +50,8 @@ public class Seller extends User{
         this.state = state;
         this.storeId = storeId;
         this.status = status;
+
+        wallet = UserDAO.createWalletIfNotExists(id);
     }
 
     public static String generateStoreId() {
@@ -72,6 +79,10 @@ public class Seller extends User{
         }
 
         return products;
+    }
+
+    public Wallet getWallet() {
+        return wallet;
     }
 
     public String getFirstName() {
