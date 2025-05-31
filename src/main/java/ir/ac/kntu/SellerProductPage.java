@@ -36,6 +36,11 @@ public class SellerProductPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
+            case "Add new product" -> {
+                new AddNewProductPage(seller).handle();
+                products = seller.getProducts();
+                index = 0;
+            }
             case "Sort by price" -> {
                 ProductUtils.sortProduct(products, "price");
                 index = 0;
@@ -73,6 +78,7 @@ public class SellerProductPage extends MenuPage {
 
     private void fillOptions() {
         if (products.size() == 0) {
+            options.add("Add new product");
             options.add("Back");
             options.add("Exit");
             return;
@@ -84,6 +90,7 @@ public class SellerProductPage extends MenuPage {
             options.add(products.get(i).displayProduct());
         }
 
+        options.add("Add new product");
         options.add("Sort by price");
         options.add("Sort by rating");
         options.add("Ascending");
