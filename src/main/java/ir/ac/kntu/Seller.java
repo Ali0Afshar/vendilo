@@ -153,4 +153,10 @@ public class Seller extends User{
     public void updateSeller() {
         SellerDAO.updateSellerByObject(this);
     }
+
+    public boolean addProduct(Product product) {
+        boolean result = ProductDAO.insertProduct(product);
+        products = null;
+        return result;
+    }
 }

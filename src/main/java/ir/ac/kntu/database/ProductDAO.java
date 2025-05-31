@@ -1,9 +1,6 @@
 package ir.ac.kntu.database;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -250,7 +247,7 @@ public class ProductDAO {
             statement.setInt(1, digitalId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                Laptop laptop = new Laptop(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"),
+                Laptop laptop = new Laptop(ProductType.DIGITAL, base.getString("name"), base.getDouble("price"),
                         DigitalProductType.LAPTOP,
                         digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"),
                         digitalRow.getString("ram_size"),
@@ -271,7 +268,7 @@ public class ProductDAO {
             statement.setInt(1, digitalId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                Mobile mobile = new Mobile(ProductType.DIGITAL_PRODUCT, base.getString("name"), base.getDouble("price"),
+                Mobile mobile = new Mobile(ProductType.DIGITAL, base.getString("name"), base.getDouble("price"),
                         DigitalProductType.LAPTOP,
                         digitalRow.getString("brand"), digitalRow.getString("internal_memory_size"),
                         digitalRow.getString("ram_size"),
@@ -387,4 +384,139 @@ public class ProductDAO {
             Printer.printError("updateField -> " + e.getMessage());
         }
     }
+
+    public static boolean insertProduct(Product product) {
+        if (product instanceof Book book) {
+            return insertBook(book);
+        } else if (product instanceof Laptop laptop) {
+            return insertLaptop(laptop);
+        } else if (product instanceof Mobile mobile) {
+            return insertMobile(mobile);
+        } else {
+            Printer.printError("Unsupported product type: " + product.getClass().getSimpleName());
+            return false;
+        }
+    }
+    
+    private static int insertBaseProduct(Connection connection, Product product) throws SQLException {
+        String sql = "INSERT INTO product (seller_id, type, count, price, name, average_rating, vote_count) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            statement.setInt(1, product.getSellerId());
+            statement.setString(2, product.getType().name().toLowerCase());
+            statement.setInt(3, product.getCount());
+            statement.setDouble(4, product.getPrice());
+            statement.setString(5, product.getName());
+            statement.setDouble(6, product.getAverageRating());
+            statement.setInt(7, product.getVoteCount());
+
+            statement.executeUpdate();
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+            }
+        }
+
+        throw new SQLException("Failed to insert base product");
+    }
+
+    private static int insertDigitalProduct(Connection connection, DigitalProduct product, int productId) throws SQLException {
+        String sql = "INSERT INTO digital_product (product_id, type, brand, internal_memory_size, ram_size) VALUES (?, ?, ?, ?, ?)";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            statement.setInt(1, productId);
+            statement.setString(2, product.getDigitalProductType().name().toLowerCase());
+            statement.setString(3, product.getBrand());
+            statement.setString(4, product.getInternalMemorySize());
+            statement.setString(5, product.getRamSize());
+
+            statement.executeUpdate();
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+            }
+        }
+        throw new SQLException("Failed to insert digital product");
+    }
+
+    public static boolean insertLaptop(Laptop laptop) {
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+
+            int productId = insertBaseProduct(connection, laptop);
+            laptop.setId(productId);
+            int digitalId = insertDigitalProduct(connection, laptop, productId);
+
+            String sql = "INSERT INTO laptop (digital_product_id, gpu_model, has_bluetooth, has_webcam) VALUES (?, ?, ?, ?)";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setInt(1, digitalId);
+                statement.setString(2, laptop.getGpuModel());
+                statement.setBoolean(3, laptop.hasBluetooth());
+                statement.setBoolean(4, laptop.hasWebcam());
+                statement.executeUpdate();
+            }
+
+            connection.commit();
+            return true;
+
+        } catch (SQLException e) {
+            Printer.printError("Insert laptop failed: " + e.getMessage());
+        }
+        return false;
+    }
+
+    public static boolean insertMobile(Mobile mobile) {
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+
+            int productId = insertBaseProduct(connection, mobile);
+            mobile.setId(productId);
+            int digitalId = insertDigitalProduct(connection, mobile, productId);
+
+            String sql = "INSERT INTO mobile (digital_product_id, rear_camera_resolution, front_camera_resolution, network) VALUES (?, ?, ?, ?)";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setInt(1, digitalId);
+                statement.setString(2, mobile.getRearCameraResolution());
+                statement.setString(3, mobile.getFrontCameraResolution());
+                statement.setString(4, mobile.getNetwork());
+                statement.executeUpdate();
+            }
+
+            connection.commit();
+            return true;
+
+        } catch (SQLException e) {
+            Printer.printError("Insert mobile failed: " + e.getMessage());
+        }
+        return false;
+    }
+
+    public static boolean insertBook(Book book) {
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+
+            int productId = insertBaseProduct(connection, book);
+            book.setId(productId);
+
+            String sql = "INSERT INTO book (product_id, author_name, page_count, genre, age_category, isbn) VALUES (?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setInt(1, productId);
+                statement.setString(2, book.getAuthorName());
+                statement.setInt(3, book.getPageCount());
+                statement.setString(4, book.getGenre());
+                statement.setString(5, book.getAgeCategory());
+                statement.setString(6, book.getIsbn());
+                statement.executeUpdate();
+            }
+
+            connection.commit();
+            return true;
+
+        } catch (SQLException e) {
+            Printer.printError("Insert book failed: " + e.getMessage());
+        }
+        return false;
+    }    
 }
