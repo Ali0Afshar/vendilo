@@ -34,4 +34,12 @@ public class Mobile extends DigitalProduct {
                 "\nFront camera resolution: " + frontCameraResolution +
                 "\nNetwork: " + network;
     }
+
+    @Override
+    public String getProductDetailForSeller() {
+        return super.getProductDetailForSeller() +
+        "\nRear camera resolution: " + rearCameraResolution +
+        "\nFront camera resolution: " + frontCameraResolution +
+        "\nNetwork: " + network;
+    }
 }
