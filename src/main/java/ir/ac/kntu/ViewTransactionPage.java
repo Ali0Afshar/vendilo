@@ -34,7 +34,9 @@ public class ViewTransactionPage extends MenuPage {
             case "Filter by date" -> {
                 FilterTransactionPage filterPage = new FilterTransactionPage(customer);
                 filterPage.handle();
-                transactions = filterPage.getFilteredTransactions();
+                if (filterPage.getFilteredTransactions() != null ) {
+                    transactions = filterPage.getFilteredTransactions();
+                }
             }
             case "Previous" -> index -= MAX_TRANSACTION_COUNT_DISPLAY;
             case "Next" -> index += MAX_TRANSACTION_COUNT_DISPLAY;
