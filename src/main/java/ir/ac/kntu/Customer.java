@@ -1,8 +1,11 @@
 package ir.ac.kntu;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
 
 public class Customer extends User {
@@ -107,8 +110,29 @@ public class Customer extends User {
             CustomerDAO.reduceProductCount(productId, productCount);
         }
         
+        addSellerTransactions();
+
         shoppingCart.clear();
         orders = null;
+    }
+
+    private void addSellerTransactions() {
+        Map<Integer, Double> sellersAmount = new HashMap<>();
+        for (Product product : shoppingCart.getProducts()) {
+            int sellerId = product.getSellerId();
+            double currentSellerAmount = product.getPrice() * CustomerDAO.getProductCountInShoppingCart(getId(), product.getId());
+
+            if (sellersAmount.containsKey(sellerId)) {
+                currentSellerAmount += sellersAmount.get(sellerId);
+            }
+
+            sellersAmount.put(sellerId, currentSellerAmount);
+        }
+
+        for (int sellerId : sellersAmount.keySet()) {    
+            Seller seller = SellerDAO.getSellerById(sellerId);
+            seller.getWallet().addTransaction(sellersAmount.get(sellerId) * seller.getSellerShare());
+        }
     }
 
     public void addAddress(Address address) {

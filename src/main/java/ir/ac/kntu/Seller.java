@@ -23,6 +23,8 @@ public class Seller extends User{
 
     private List<Product> products;
 
+    private final double SELLER_SHARE = 0.9;
+
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
             String phoneNumber, String state, SellerStatus status) {
         super(id, password);
@@ -51,6 +53,10 @@ public class Seller extends User{
         this.status = status;
 
         wallet = UserDAO.createWalletIfNotExists(id);
+    }
+
+    public double getSellerShare() {
+        return SELLER_SHARE;
     }
 
     public static String generateStoreId() {
