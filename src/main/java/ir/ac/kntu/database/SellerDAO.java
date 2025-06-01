@@ -288,4 +288,51 @@ public class SellerDAO {
 
         return orders;
     }
+
+    public static Seller getSellerById(int sellerId) {
+        String sql = """
+        SELECT 
+            u.password,
+            s.first_name,
+            s.last_name,
+            s.store_title,
+            s.national_code,
+            s.phone_number,
+            s.state,
+            s.store_id,
+            s.status,
+            s.rejection_reason
+        FROM seller s
+        JOIN user u ON s.user_id = u.id
+        WHERE s.user_id = ?""";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, sellerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                Seller seller = new Seller(
+                    sellerId,
+                    resultSet.getString("password"),
+                    resultSet.getString("first_name"),
+                    resultSet.getString("last_name"),
+                    resultSet.getString("store_title"),
+                    resultSet.getString("national_code"),
+                    resultSet.getString("phone_number"),
+                    resultSet.getString("state"),
+                    resultSet.getString("store_id"),
+                    SellerStatus.valueOf(resultSet.getString("status").toUpperCase())
+                );
+
+                return seller;
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getById -> " + e.getMessage());
+        }
+    
+        return null;
+    }
 }
