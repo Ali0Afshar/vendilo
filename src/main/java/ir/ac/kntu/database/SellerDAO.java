@@ -1,8 +1,13 @@
 package ir.ac.kntu.database;
 
 import java.sql.*;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
+import ir.ac.kntu.Order;
 import ir.ac.kntu.Printer;
+import ir.ac.kntu.Product;
 import ir.ac.kntu.Seller;
 import ir.ac.kntu.SellerStatus;
 
@@ -238,4 +243,49 @@ public class SellerDAO {
         return false;
     }
     
+    public static List<Order> getOrdersBySellerId(int sellerId) {
+        List<Order> orders = new ArrayList<>();
+        String sql = """
+            SELECT DISTINCT o.* FROM "order" o
+            JOIN order_item oi ON o.id = oi.order_id
+            JOIN product p ON oi.product_id = p.id
+            WHERE p.seller_id = ?
+            ORDER BY o.created_at DESC
+        """;
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, sellerId);
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                Order order = new Order(
+                    resultSet.getInt("id"),
+                    resultSet.getInt("customer_id"),
+                    0,
+                    resultSet.getDouble("shipping_cost"),
+                    Instant.parse(resultSet.getString("created_at")),
+                    resultSet.getString("address_title"),
+                    resultSet.getString("address_state"),
+                    resultSet.getString("address_city"),
+                    resultSet.getString("address_description"));
+
+                List<Product> products = ProductDAO.fetchOrderProductsBySeller(connection, order.getId(), sellerId);
+                order.setProducts(products);
+
+                double totalPriceForSeller = products.stream()
+                        .mapToDouble(p -> p.getPrice() * p.getCount()).sum();
+
+                order.setTotalPrice(totalPriceForSeller);
+
+                orders.add(order);
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("Failed to fetch orders for seller: " + e.getMessage());
+        }
+
+        return orders;
+    }
 }

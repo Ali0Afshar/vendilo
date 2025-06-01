@@ -22,7 +22,6 @@ public class Seller extends User{
     private Wallet wallet;
 
     private List<Product> products;
-    private List<Order> orders;
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
             String phoneNumber, String state, SellerStatus status) {
@@ -79,6 +78,10 @@ public class Seller extends User{
         }
 
         return products;
+    }
+
+    public List<Order> getOrders() {
+        return SellerDAO.getOrdersBySellerId(getId());
     }
 
     public Wallet getWallet() {

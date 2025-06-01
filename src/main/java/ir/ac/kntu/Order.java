@@ -41,6 +41,10 @@ public class Order {
         this.products = products;
     }
 
+    public int getId() {
+        return id;
+    }
+
     public String getAddressTitle() {
         return addressTitle;
     }
@@ -59,6 +63,10 @@ public class Order {
 
     public double getTotalPrice() {
         return totalPrice;
+    }
+
+    public void setTotalPrice(double totalPrice) {
+        this.totalPrice = totalPrice;
     }
 
     public double getShippingCost() {
