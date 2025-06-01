@@ -50,6 +50,10 @@ public abstract class Product {
         return count;
     }
 
+    public void setCount(int count) {
+        this.count = count;
+    }
+
     public void addCount(int count) {
         if (this.count + count < 0) {
             return;

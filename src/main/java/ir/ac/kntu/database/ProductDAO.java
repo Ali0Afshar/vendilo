@@ -147,6 +147,43 @@ public class ProductDAO {
         return results;
     }
 
+    public static List<Product> fetchOrderProductsBySeller(Connection connection, int orderId, int sellerId) throws SQLException {
+        List<Product> products = new ArrayList<>();
+        String sql = """
+            SELECT p.*, oi.count as order_count FROM product p
+            JOIN order_item oi ON oi.product_id = p.id
+            WHERE oi.order_id = ? AND p.seller_id = ?
+        """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, orderId);
+            statement.setInt(2, sellerId);
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                int productId = resultSet.getInt("id");
+                String type = resultSet.getString("type");
+
+                Product product = null;
+                if ("book".equalsIgnoreCase(type)) {
+                    product = fetchBook(connection, productId, resultSet);
+                } else if ("digital".equalsIgnoreCase(type)) {
+                    product = fetchDigital(connection, productId, resultSet);
+                }
+
+                if (product != null) {
+                    product.setId(productId);
+                    product.setAverageRating(resultSet.getDouble("average_rating"));
+                    product.setVoteCount(resultSet.getInt("vote_count"));
+                    product.setCount(resultSet.getInt("order_count"));
+                    products.add(product);
+                }
+            }
+        }
+
+        return products;
+    }
+
     public static List<Product> fetchProductsForOrder(Connection conn, int orderId) throws SQLException {
         List<Product> products = new ArrayList<>();
     
