@@ -136,6 +136,7 @@ public class ProductDAO {
                     product.setId(productId);
                     product.setAverageRating(resultSet.getDouble("average_rating"));
                     product.setVoteCount(resultSet.getInt("vote_count"));
+                    product.setCount(resultSet.getInt("cart_count"));
                     results.add(product);
                 }
             }
