@@ -96,4 +96,53 @@ public class SupporterDAO {
 
         return tickets;
     }
+
+    public static List<SupportTicket> getTicketsByFilters(String status, String title) {
+        List<SupportTicket> tickets = new ArrayList<>();
+    
+        String sql = """
+            SELECT * FROM support_ticket
+            WHERE (? IS NULL OR status = ?) AND (? IS NULL OR title = ?)
+            ORDER BY create_at DESC""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, status);
+            statement.setString(2, status);
+            statement.setString(3, title);
+            statement.setString(4, title);
+    
+            ResultSet resultSet = statement.executeQuery();
+    
+            while (resultSet.next()) {
+                int id = resultSet.getInt("id");
+                int customerId = resultSet.getInt("customer_id");
+                int supporterId = resultSet.getInt("supporter_id");
+                String statusStr = resultSet.getString("status");
+                String titleStr = resultSet.getString("title");
+                String userMessage = resultSet.getString("user_message");
+                String supportMessage = resultSet.getString("support_message");
+                String createAtStr = resultSet.getString("create_at");
+                String answerAtStr = resultSet.getString("answer_at");
+    
+                SupportTicket ticket = new SupportTicket(
+                    id, customerId, supporterId,
+                    OrderIssue.valueOf(titleStr.toUpperCase()),
+                    userMessage,
+                    RequestStatus.valueOf(statusStr.toUpperCase()),
+                    Instant.parse(createAtStr),
+                    answerAtStr != null ? Instant.parse(answerAtStr) : null,
+                    supportMessage
+                );
+    
+                tickets.add(ticket);
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getTicketsByFilters -> " + e.getMessage());
+        }
+    
+        return tickets;
+    }    
 }

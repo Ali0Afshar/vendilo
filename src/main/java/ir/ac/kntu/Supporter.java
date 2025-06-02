@@ -17,5 +17,9 @@ public class Supporter extends User{
     
     public List<SupportTicket> getTickets() {
         return SupporterDAO.getAllTickets();
-    }    
+    }
+
+    public List<SupportTicket> getFilteredTickets(String status, String title) {
+        return SupporterDAO.getTicketsByFilters(status, title);
+    }
 }
