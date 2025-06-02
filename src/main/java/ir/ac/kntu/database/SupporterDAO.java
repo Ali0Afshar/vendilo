@@ -8,6 +8,8 @@ import java.util.List;
 import ir.ac.kntu.OrderIssue;
 import ir.ac.kntu.Printer;
 import ir.ac.kntu.RequestStatus;
+import ir.ac.kntu.Seller;
+import ir.ac.kntu.SellerStatus;
 import ir.ac.kntu.SupportTicket;
 import ir.ac.kntu.Supporter;
 
@@ -191,5 +193,47 @@ public class SupporterDAO {
 
         return false;
     }
+
+    public static List<Seller> getAuthenticationRequests() {
+        List<Seller> sellers = new ArrayList<>();
+
+        String sql = """
+            SELECT 
+                u.password,
+                s.user_id,
+                s.first_name,
+                s.last_name,
+                s.store_title,
+                s.national_code,
+                s.phone_number,
+                s.state,
+                s.store_id,
+                s.rejection_reason
+            FROM seller s
+            JOIN user u ON s.user_id = u.id
+            WHERE s.status = 'registered'""";
     
+            try (Connection connection = Database.getConnection();
+                 PreparedStatement statement = connection.prepareStatement(sql)) {
+        
+                ResultSet resultSet = statement.executeQuery();
+        
+                while (resultSet.next()) {
+                    Seller seller = new Seller(resultSet.getInt("user_id"), resultSet.getString("password"),
+                        resultSet.getString("first_name"), resultSet.getString("last_name"),
+                        resultSet.getString("store_title"), resultSet.getString("national_code"),
+                        resultSet.getString("phone_number"), resultSet.getString("state"),
+                        resultSet.getString("store_id")
+                    );
+
+                    sellers.add(seller);
+                }
+
+                return sellers;
+            } catch (SQLException e) {
+                Printer.printError("getAuthenticationRequests -> " + e.getMessage());
+            }
+        
+        return null;
+    }
 }

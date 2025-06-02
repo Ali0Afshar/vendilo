@@ -55,6 +55,19 @@ public class Seller extends User{
         wallet = UserDAO.createWalletIfNotExists(id);
     }
 
+    public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
+            String phoneNumber, String state, String storeId) {
+        super(id, password);
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.storeTitle = storeTitle;
+        this.nationalCode = nationalCode;
+        this.phoneNumber = phoneNumber;
+        this.state = state;
+        this.storeId = storeId;
+        this.status = SellerStatus.REGISTERED;
+    }
+
     public double getSellerShare() {
         return SELLER_SHARE;
     }
@@ -178,5 +191,11 @@ public class Seller extends User{
         boolean result = ProductDAO.insertProduct(product);
         products = null;
         return result;
+    }
+
+    public String display() {
+        return "Name: " + firstName + " " + lastName +
+        "\nStore title: " + storeTitle + " | " +
+        "Store code: " + storeId;
     }
 }

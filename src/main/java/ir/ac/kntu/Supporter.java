@@ -22,4 +22,8 @@ public class Supporter extends User{
     public List<SupportTicket> getFilteredTickets(String status, String title) {
         return SupporterDAO.getTicketsByFilters(status, title);
     }
+
+    public List<Seller> getAuthenticationRequests() {
+        return  SupporterDAO.getAuthenticationRequests();
+    }
 }
