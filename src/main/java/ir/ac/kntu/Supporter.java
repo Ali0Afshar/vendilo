@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import java.util.List;
+
+import ir.ac.kntu.database.SupporterDAO;
+
 public class Supporter extends User{
     private String name;
     private String username;
@@ -11,4 +15,7 @@ public class Supporter extends User{
         this.username = username;
     }
     
+    public List<SupportTicket> getTickets() {
+        return SupporterDAO.getAllTickets();
+    }    
 }
