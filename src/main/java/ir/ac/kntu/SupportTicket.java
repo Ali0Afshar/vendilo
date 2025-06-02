@@ -2,6 +2,7 @@ package ir.ac.kntu;
 
 import java.time.Instant;
 
+import ir.ac.kntu.database.SupporterDAO;
 import ir.ac.kntu.util.Calendar;
 
 public class SupportTicket {
@@ -90,5 +91,13 @@ public class SupportTicket {
 
     public String getSupportAnswer() {
         return supportAnswer;
-    }    
+    }
+
+    public void answerTicket(int supporterId, String replayMessage) {
+        status = RequestStatus.IN_PROGRESS;
+        this.supporterId = supporterId;
+        supportAnswer = replayMessage;
+        answerAt = Calendar.now();
+        SupporterDAO.answerTicket(id, supporterId, replayMessage, answerAt);
+    }
 }

@@ -145,4 +145,32 @@ public class SupporterDAO {
     
         return tickets;
     }    
+
+    public static boolean answerTicket(int ticketId, int supporterId, String replyMessage, Instant answerAt) {
+        String sql = """
+            UPDATE support_ticket
+            SET supporter_id = ?,
+                status = ?,
+                support_message = ?,
+                answer_at = ?
+            WHERE id = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, supporterId);
+            statement.setString(2, RequestStatus.IN_PROGRESS.name().toLowerCase());
+            statement.setString(3, replyMessage);
+            statement.setString(4, answerAt.toString());
+            statement.setInt(5, ticketId);
+    
+            return statement.executeUpdate() > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("answerTicket -> " + e.getMessage());
+        }
+
+        return false;
+    }
+    
 }
