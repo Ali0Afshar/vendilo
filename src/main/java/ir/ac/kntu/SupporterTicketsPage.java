@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SupporterTicketsPage extends MenuPage {
-        private Supporter supporter;
+    private Supporter supporter;
     private int index = 0;
 
     private List<SupportTicket> supportTickets;
@@ -24,7 +24,7 @@ public class SupporterTicketsPage extends MenuPage {
         String message = "Choice Option";
 
         if (supportTickets.size() == 0) {
-            String description = "There are no requests..";
+            String description = "There are no requests.";
             Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
         } else {
             Printer.printMenu(title, options.toArray(new String[0]), message);
@@ -40,7 +40,7 @@ public class SupporterTicketsPage extends MenuPage {
                 FilterSupporterTicketsPage filterPage = new FilterSupporterTicketsPage(supporter);
                 filterPage.handle();
                 if (filterPage.getFilteredTickets() != null) {
-                    supportTickets = filterPage.getFilteredTransactions();
+                    supportTickets = filterPage.getFilteredTickets();
                 }
             }
             case "Previous" -> index -= MAX_TICKET_COUNT_DISPLAY;
@@ -57,13 +57,13 @@ public class SupporterTicketsPage extends MenuPage {
     }
     
     private void fillOptions() {
+        options.clear();
+        
         if (supportTickets.size() == 0) {
             options.add("Back");
             options.add("Exit");
             return;
         }
-
-        options.clear();
 
         for (int i = index; i < supportTickets.size() && i < index + MAX_TICKET_COUNT_DISPLAY; i++) {
             options.add(supportTickets.get(i).display());
