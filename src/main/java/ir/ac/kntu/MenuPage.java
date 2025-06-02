@@ -1,6 +1,6 @@
 package ir.ac.kntu;
 
-public abstract class MenuPage implements Page{
+public abstract class MenuPage implements Page {
     private boolean running = true;
 
     @Override
@@ -28,7 +28,7 @@ public abstract class MenuPage implements Page{
                 return option;
             } catch (Exception e) {
                 Printer.printError(e.getMessage());
-            }            
+            }
         } while (true);
     }
 
@@ -39,7 +39,7 @@ public abstract class MenuPage implements Page{
             try {
                 printMenu();
                 option = InputScanner.nextInt();
-                if (option >=1 && option <= max) {
+                if (option >= 1 && option <= max) {
                     return option;
                 } else {
                     Printer.printError("Entered number out of range.");

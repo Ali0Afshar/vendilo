@@ -26,7 +26,8 @@ public class AuthenticationRequestDetailsPage extends ActionPage {
         switch (getStep()) {
             case 0 -> Printer.typeText("Please indicate whether the request was rejected or approved (r/a): ");
             case 1 -> Printer.typeText("Please specify the reason for rejection: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -56,7 +57,8 @@ public class AuthenticationRequestDetailsPage extends ActionPage {
                 rejectedReason = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

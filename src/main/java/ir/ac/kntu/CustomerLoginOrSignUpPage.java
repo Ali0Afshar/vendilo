@@ -1,12 +1,12 @@
 package ir.ac.kntu;
 
-public class CustomerLoginOrSignUpPage extends MenuPage{
+public class CustomerLoginOrSignUpPage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Main Menu";
-        String[] options = {"Login", "Sign up", "Back", "Exit"};
+        String[] options = { "Login", "Sign up", "Back", "Exit" };
         String message = "Choice an option";
-        
+
         Printer.printMenu(title, options, message);
     }
 
@@ -17,8 +17,10 @@ public class CustomerLoginOrSignUpPage extends MenuPage{
             case SIGN_UP -> new CustomerSignUpPage().handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
-        };
+            default -> {
+            }
+        }
+        ;
     }
 }
 

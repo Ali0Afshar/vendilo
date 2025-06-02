@@ -85,5 +85,5 @@ public class ChoiceAddressPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    }    
+    }
 }

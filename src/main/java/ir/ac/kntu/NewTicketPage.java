@@ -19,9 +19,11 @@ public class NewTicketPage extends ActionPage {
     @Override
     public void printPrompt() {
         switch (getStep()) {
-            case 0 -> Printer.typeText("Enter title (1. Quality report, 2. Order discrepancy, 3. Order not received, 4. Setting): ");
+            case 0 -> Printer.typeText(
+                    "Enter title (1. Quality report, 2. Order discrepancy, 3. Order not received, 4. Setting): ");
             case 1 -> Printer.typeText("Enter description: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -33,7 +35,8 @@ public class NewTicketPage extends ActionPage {
                 description = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

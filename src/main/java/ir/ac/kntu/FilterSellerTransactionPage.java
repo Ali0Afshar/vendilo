@@ -29,7 +29,8 @@ public class FilterSellerTransactionPage extends ActionPage {
         switch (getStep()) {
             case 0 -> Printer.typeText("Please enter the start date in the format year-month-day (e.g., 2025-01-01): ");
             case 1 -> Printer.typeText("Please enter the end date in the format year-month-day (e.g., 2025-01-02): ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -52,7 +53,8 @@ public class FilterSellerTransactionPage extends ActionPage {
                     Printer.printError("Invalid date format");
                 }
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -89,7 +91,7 @@ public class FilterSellerTransactionPage extends ActionPage {
     public void nextPage() {
         stopRunning();
     }
-    
+
     public List<Transaction> getFilteredTransactions() {
         return filteredTransactions;
     }

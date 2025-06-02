@@ -11,9 +11,9 @@ public class TransactionDetailsPage extends MenuPage {
     public void printMenu() {
         String title = "Transaction detail";
         String description = transaction.display();
-        String[] options = {"Back", "Exit"};
+        String[] options = { "Back", "Exit" };
         String message = "Choice option";
-        
+
         Printer.printMenuWithDescription(title, description, options, message);
     }
 
@@ -22,7 +22,8 @@ public class TransactionDetailsPage extends MenuPage {
         switch (getOption(TransactionDetailsPageOptions.class)) {
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
+            default -> {
+            }
         }
     }
 }

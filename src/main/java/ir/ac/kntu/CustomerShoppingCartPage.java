@@ -5,7 +5,7 @@ import java.util.List;
 
 import ir.ac.kntu.database.ProductDAO;
 
-public class CustomerShoppingCartPage extends MenuPage{
+public class CustomerShoppingCartPage extends MenuPage {
     private Customer customer;
     private int index = 0;
     private double totalPrice;

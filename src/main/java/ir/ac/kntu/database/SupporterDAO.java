@@ -18,7 +18,7 @@ public class SupporterDAO {
     public static boolean isExistUsername(String username) {
         String sql = "SELECT * FROM supporter WHERE username = ?";
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, username);
             ResultSet resultSet = statement.executeQuery();
@@ -35,13 +35,13 @@ public class SupporterDAO {
 
     public static Supporter isValidLogin(String username, String password) {
         String sql = """
-            SELECT u.id, u.password, s.name, s.username
-            FROM user u
-            JOIN supporter s ON u.id = s.user_id
-            WHERE s.username = ? AND u.password = ?""";
+                SELECT u.id, u.password, s.name, s.username
+                FROM user u
+                JOIN supporter s ON u.id = s.user_id
+                WHERE s.username = ? AND u.password = ?""";
 
         try (Connection connection = Database.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, username);
             statement.setString(2, password);
@@ -49,7 +49,8 @@ public class SupporterDAO {
             ResultSet resultSet = statement.executeQuery();
 
             if (resultSet.next()) {
-                Supporter supporter = new Supporter(resultSet.getInt("id"), resultSet.getString("name"), username, password);
+                Supporter supporter = new Supporter(resultSet.getInt("id"), resultSet.getString("name"), username,
+                        password);
 
                 return supporter;
             }
@@ -67,8 +68,8 @@ public class SupporterDAO {
         String sql = "SELECT * FROM support_ticket ORDER BY create_at DESC";
 
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 int id = resultSet.getInt("id");
@@ -88,7 +89,7 @@ public class SupporterDAO {
                 Instant answerAt = (answeredAtStr != null) ? Instant.parse(answeredAtStr) : null;
 
                 SupportTicket ticket = new SupportTicket(id, customerId, supporterId, title,
-                    userMessage, status, createAt, answerAt, supportMessage);
+                        userMessage, status, createAt, answerAt, supportMessage);
 
                 tickets.add(ticket);
             }
@@ -102,22 +103,22 @@ public class SupporterDAO {
 
     public static List<SupportTicket> getTicketsByFilters(String status, String title) {
         List<SupportTicket> tickets = new ArrayList<>();
-    
+
         String sql = """
-            SELECT * FROM support_ticket
-            WHERE (? IS NULL OR status = ?) AND (? IS NULL OR title = ?)
-            ORDER BY create_at DESC""";
-    
+                SELECT * FROM support_ticket
+                WHERE (? IS NULL OR status = ?) AND (? IS NULL OR title = ?)
+                ORDER BY create_at DESC""";
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setString(1, status);
             statement.setString(2, status);
             statement.setString(3, title);
             statement.setString(4, title);
-    
+
             ResultSet resultSet = statement.executeQuery();
-    
+
             while (resultSet.next()) {
                 int id = resultSet.getInt("id");
                 int customerId = resultSet.getInt("customer_id");
@@ -128,66 +129,65 @@ public class SupporterDAO {
                 String supportMessage = resultSet.getString("support_message");
                 String createAtStr = resultSet.getString("create_at");
                 String answerAtStr = resultSet.getString("answer_at");
-    
+
                 SupportTicket ticket = new SupportTicket(
-                    id, customerId, supporterId,
-                    OrderIssue.valueOf(titleStr.toUpperCase()),
-                    userMessage,
-                    RequestStatus.valueOf(statusStr.toUpperCase()),
-                    Instant.parse(createAtStr),
-                    answerAtStr != null ? Instant.parse(answerAtStr) : null,
-                    supportMessage
-                );
-    
+                        id, customerId, supporterId,
+                        OrderIssue.valueOf(titleStr.toUpperCase()),
+                        userMessage,
+                        RequestStatus.valueOf(statusStr.toUpperCase()),
+                        Instant.parse(createAtStr),
+                        answerAtStr != null ? Instant.parse(answerAtStr) : null,
+                        supportMessage);
+
                 tickets.add(ticket);
             }
-    
+
         } catch (SQLException e) {
             Printer.printError("getTicketsByFilters -> " + e.getMessage());
         }
-    
+
         return tickets;
-    }    
+    }
 
     public static boolean answerTicket(int ticketId, int supporterId, String replyMessage, Instant answerAt) {
         String sql = """
-            UPDATE support_ticket
-            SET supporter_id = ?,
-                status = ?,
-                support_message = ?,
-                answer_at = ?
-            WHERE id = ?""";
-    
+                UPDATE support_ticket
+                SET supporter_id = ?,
+                    status = ?,
+                    support_message = ?,
+                    answer_at = ?
+                WHERE id = ?""";
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setInt(1, supporterId);
             statement.setString(2, RequestStatus.IN_PROGRESS.name().toLowerCase());
             statement.setString(3, replyMessage);
             statement.setString(4, answerAt.toString());
             statement.setInt(5, ticketId);
-    
+
             return statement.executeUpdate() > 0;
-    
+
         } catch (SQLException e) {
             Printer.printError("answerTicket -> " + e.getMessage());
         }
 
         return false;
     }
-    
+
     public static boolean updateTicketStatus(int ticketId, String status) {
         String sql = """
-            UPDATE support_ticket SET status = ? WHERE id = ?""";
-    
+                UPDATE support_ticket SET status = ? WHERE id = ?""";
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setString(1, status.toLowerCase());
             statement.setInt(2, ticketId);
-    
+
             return statement.executeUpdate() > 0;
-    
+
         } catch (SQLException e) {
             Printer.printError("updateTicketStatus -> " + e.getMessage());
         }
@@ -199,42 +199,41 @@ public class SupporterDAO {
         List<Seller> sellers = new ArrayList<>();
 
         String sql = """
-            SELECT 
-                u.password,
-                s.user_id,
-                s.first_name,
-                s.last_name,
-                s.store_title,
-                s.national_code,
-                s.phone_number,
-                s.state,
-                s.store_id,
-                s.rejection_reason
-            FROM seller s
-            JOIN user u ON s.user_id = u.id
-            WHERE s.status = 'registered'""";
-    
-            try (Connection connection = Database.getConnection();
-                 PreparedStatement statement = connection.prepareStatement(sql)) {
-        
-                ResultSet resultSet = statement.executeQuery();
-        
-                while (resultSet.next()) {
-                    Seller seller = new Seller(resultSet.getInt("user_id"), resultSet.getString("password"),
+                SELECT
+                    u.password,
+                    s.user_id,
+                    s.first_name,
+                    s.last_name,
+                    s.store_title,
+                    s.national_code,
+                    s.phone_number,
+                    s.state,
+                    s.store_id,
+                    s.rejection_reason
+                FROM seller s
+                JOIN user u ON s.user_id = u.id
+                WHERE s.status = 'registered'""";
+
+        try (Connection connection = Database.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                Seller seller = new Seller(resultSet.getInt("user_id"), resultSet.getString("password"),
                         resultSet.getString("first_name"), resultSet.getString("last_name"),
                         resultSet.getString("store_title"), resultSet.getString("national_code"),
                         resultSet.getString("phone_number"), resultSet.getString("state"),
-                        resultSet.getString("store_id")
-                    );
+                        resultSet.getString("store_id"));
 
-                    sellers.add(seller);
-                }
-
-                return sellers;
-            } catch (SQLException e) {
-                Printer.printError("getAuthenticationRequests -> " + e.getMessage());
+                sellers.add(seller);
             }
-        
+
+            return sellers;
+        } catch (SQLException e) {
+            Printer.printError("getAuthenticationRequests -> " + e.getMessage());
+        }
+
         return null;
     }
 
@@ -242,12 +241,12 @@ public class SupporterDAO {
         List<Order> orders = new ArrayList<>();
 
         String sql = """
-            SELECT * FROM "order"
-            ORDER BY created_at DESC""";
+                SELECT * FROM "order"
+                ORDER BY created_at DESC""";
 
         try (Connection conn = Database.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            ResultSet rs = stmt.executeQuery()) {
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
                 int id = rs.getInt("id");

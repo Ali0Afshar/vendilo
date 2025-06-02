@@ -11,7 +11,7 @@ public class TicketDetailPage extends MenuPage {
     public void printMenu() {
         String title = "Ticket detail";
         String description = ticket.displayDetail();
-        String[] options = {"Back", "Exit"};
+        String[] options = { "Back", "Exit" };
         String message = "Choice option";
 
         Printer.printMenuWithDescription(title, description, options, message);
@@ -23,7 +23,8 @@ public class TicketDetailPage extends MenuPage {
         switch (getOption(TicketDetailOption.class)) {
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
+            default -> {
+            }
         }
 
     }

@@ -9,14 +9,22 @@ public class Transaction {
     private int walletId;
     private double amount;
     private Instant createAt;
-    
+
     public Transaction(int id, int walletId, double amount, Instant createAt) {
         this.id = id;
         this.walletId = walletId;
         this.amount = amount;
         this.createAt = createAt;
     }
-    
+
+    public int getId() {
+        return id;
+    }
+
+    public int getWalletId() {
+        return walletId;
+    }
+
     public String display() {
         String message = "";
 

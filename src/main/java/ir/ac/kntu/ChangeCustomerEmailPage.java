@@ -21,7 +21,8 @@ public class ChangeCustomerEmailPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your new email: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -41,7 +42,8 @@ public class ChangeCustomerEmailPage extends ActionPage {
                 email = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -61,6 +63,5 @@ public class ChangeCustomerEmailPage extends ActionPage {
     public void nextPage() {
         stopRunning();
     }
-    
-        
+
 }

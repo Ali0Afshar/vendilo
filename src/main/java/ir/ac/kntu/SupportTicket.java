@@ -17,7 +17,7 @@ public class SupportTicket {
     private String supportAnswer;
 
     public SupportTicket(int id, int customerId, int supporterId, OrderIssue title, String description,
-                         RequestStatus status, Instant createAt, Instant answerAt, String supportAnswer) {
+            RequestStatus status, Instant createAt, Instant answerAt, String supportAnswer) {
         this.id = id;
         this.customerId = customerId;
         this.supporterId = supporterId;
@@ -39,22 +39,22 @@ public class SupportTicket {
 
     public String display() {
         return "Title: " + title +
-        "\nStatus: " + status.name();
+                "\nStatus: " + status.name();
     }
 
     public String displayDetail() {
         String detail = "Title: " + title +
-        "\nStatus: " + status.name() +
-        "\nDescription: " + description +
-        "\nTicket registered on " + Calendar.formatReadable(createAt) + " date";
-        
+                "\nStatus: " + status.name() +
+                "\nDescription: " + description +
+                "\nTicket registered on " + Calendar.formatReadable(createAt) + " date";
+
         if (supportAnswer != null) {
             detail += "\nSupport answer: " + supportAnswer +
-            "\nSupport responded on " + Calendar.formatReadable(answerAt) + " date";
+                    "\nSupport responded on " + Calendar.formatReadable(answerAt) + " date";
         }
 
         return detail;
-        
+
     }
 
     public int getId() {

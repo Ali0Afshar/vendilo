@@ -10,8 +10,9 @@ public class CustomerWalletPage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Wallet";
-        String description = "Your current balance is $" + customer.getWallet().getBalance();;
-        String[] options = {"Wallet Top-Up", "View transactions","Back", "Exit"};
+        String description = "Your current balance is $" + customer.getWallet().getBalance();
+        ;
+        String[] options = { "Wallet Top-Up", "View transactions", "Back", "Exit" };
         String message = "Choice option";
 
         Printer.printMenuWithDescription(title, description, options, message);
@@ -24,7 +25,8 @@ public class CustomerWalletPage extends MenuPage {
             case VIEW_TRANSACTION -> new ViewTransactionPage(customer).handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
+            default -> {
+            }
         }
     }
 }

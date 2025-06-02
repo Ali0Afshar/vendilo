@@ -19,7 +19,8 @@ public class ChangeTicketStatusPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter new status (Registered, In progress, Closed): ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -37,7 +38,8 @@ public class ChangeTicketStatusPage extends ActionPage {
 
                 Printer.printError("Invalid status.");
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

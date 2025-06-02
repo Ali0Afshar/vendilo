@@ -1,6 +1,6 @@
 package ir.ac.kntu;
 
-public class CustomerMainMenuPage extends MenuPage{
+public class CustomerMainMenuPage extends MenuPage {
     private Customer customer;
 
     public CustomerMainMenuPage(Customer customer) {
@@ -10,9 +10,10 @@ public class CustomerMainMenuPage extends MenuPage{
     @Override
     public void printMenu() {
         String title = "Main Menu";
-        String[] options = {"Search", "Shopping cart", "Addresses", "Wallet", "Orders", "Setting", "Support", "Back", "Exit"};
+        String[] options = { "Search", "Shopping cart", "Addresses", "Wallet", "Orders", "Setting", "Support", "Back",
+                "Exit" };
         String message = "Choice option";
-        
+
         Printer.printMenu(title, options, message);
     }
 
@@ -28,7 +29,8 @@ public class CustomerMainMenuPage extends MenuPage{
             case SUPPORT -> new CustomerSupportPage(customer).handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
+            default -> {
+            }
         }
     }
 }

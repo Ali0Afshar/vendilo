@@ -1,10 +1,10 @@
 package ir.ac.kntu;
 
-public abstract class ActionPage implements Page{
+public abstract class ActionPage implements Page {
     private int step = 0;
     private boolean running = true;
     private String message;
-    
+
     @Override
     public final void handle() {
         try {
@@ -73,5 +73,5 @@ public abstract class ActionPage implements Page{
 
     public abstract boolean onComplete();
 
-    public abstract void nextPage(); 
+    public abstract void nextPage();
 }

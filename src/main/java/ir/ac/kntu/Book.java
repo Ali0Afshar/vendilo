@@ -51,10 +51,10 @@ public class Book extends Product {
     @Override
     public String getProductDetailForSeller() {
         return super.getProductDetailForSeller() +
-        "\nAuthor name: " + authorName +
-        "\nNumber of page: " + pageCount +
-        "\nGenre: " + genre +
-        "\nAge group: " + ageCategory +
-        "\nISBN: " + isbn;
+                "\nAuthor name: " + authorName +
+                "\nNumber of page: " + pageCount +
+                "\nGenre: " + genre +
+                "\nAge group: " + ageCategory +
+                "\nISBN: " + isbn;
     }
 }

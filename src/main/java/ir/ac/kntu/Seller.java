@@ -8,14 +8,14 @@ import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
 
-public class Seller extends User{
+public class Seller extends User {
     private String firstName;
-	private String lastName;
-	private String storeTitle;
-	private String nationalCode;
-	private String phoneNumber;
-	private String state;
-	private String storeId;
+    private String lastName;
+    private String storeTitle;
+    private String nationalCode;
+    private String phoneNumber;
+    private String state;
+    private String storeId;
     private SellerStatus status;
     private String rejectedReason;
 
@@ -80,7 +80,7 @@ public class Seller extends User{
 
         do {
             StringBuilder storeIdBuilder = new StringBuilder(idLength);
-            
+
             for (int i = 0; i < idLength; i++) {
                 storeIdBuilder.append(characters.charAt(random.nextInt(characters.length())));
             }
@@ -195,17 +195,17 @@ public class Seller extends User{
 
     public String display() {
         return "Name: " + firstName + " " + lastName +
-        "\nStore title: " + storeTitle + " | " +
-        "Store code: " + storeId;
+                "\nStore title: " + storeTitle + " | " +
+                "Store code: " + storeId;
     }
 
     public String displayDetails() {
         return "Name: " + firstName + " " + lastName +
-        "\nStore title: " + storeTitle + " | " +
-        "Store code: " + storeId +
-        "\nNational code: " + nationalCode +
-        "\nPhone number: " + phoneNumber +
-        "\nState: " + state;
+                "\nStore title: " + storeTitle + " | " +
+                "Store code: " + storeId +
+                "\nNational code: " + nationalCode +
+                "\nPhone number: " + phoneNumber +
+                "\nState: " + state;
     }
 
     public void updateStatus(String status, String rejectedReason) {

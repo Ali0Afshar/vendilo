@@ -17,7 +17,8 @@ public class SellerLoginPage extends ActionPage {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your store id: ");
             case 1 -> Printer.typeText("Enter your password: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -26,7 +27,8 @@ public class SellerLoginPage extends ActionPage {
         switch (getStep()) {
             case 0 -> handleStoreId(input);
             case 1 -> handlePassword(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -56,7 +58,7 @@ public class SellerLoginPage extends ActionPage {
     }
 
     @Override
-    public boolean onComplete() {        
+    public boolean onComplete() {
         Printer.printColored("Login successfully", TextColor.GREEN);
         return true;
     }

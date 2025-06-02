@@ -25,7 +25,8 @@ public class CustomerSignUpPage extends ActionPage {
             case 2 -> Printer.typeText("Enter your email: ");
             case 3 -> Printer.typeText("Enter your phone number: ");
             case 4 -> Printer.typeText("Enter your password: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -37,7 +38,8 @@ public class CustomerSignUpPage extends ActionPage {
             case 2 -> handleEmail(input);
             case 3 -> handlePhoneNumber(input);
             case 4 -> handlePassword(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -112,7 +114,8 @@ public class CustomerSignUpPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        if (!CustomerDAO.addCustomer(firstName, lastName, email, phoneNumber, password)) {
+        HelperCustomer helperCustomer = new HelperCustomer(firstName, lastName, email, phoneNumber, password);
+        if (!CustomerDAO.addCustomer(helperCustomer)) {
             return false;
         }
 

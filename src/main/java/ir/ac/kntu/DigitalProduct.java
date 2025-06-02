@@ -44,8 +44,8 @@ public abstract class DigitalProduct extends Product {
     @Override
     public String getProductDetailForSeller() {
         return super.getProductDetailForSeller() +
-        "\nBrand: " + brand +
-        "\nInternal memory size: " + internalMemorySize +
-        "\nRAM size: " + ramSize;
+                "\nBrand: " + brand +
+                "\nInternal memory size: " + internalMemorySize +
+                "\nRAM size: " + ramSize;
     }
 }

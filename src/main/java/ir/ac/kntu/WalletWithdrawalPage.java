@@ -4,7 +4,7 @@ public class WalletWithdrawalPage extends ActionPage {
     private Seller seller;
     private double amount;
     private final int STEP_COUNT = 1;
-    
+
     public WalletWithdrawalPage(Seller seller) {
         this.seller = seller;
     }
@@ -18,7 +18,8 @@ public class WalletWithdrawalPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter the amount you want to withdraw from your wallet: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -43,7 +44,8 @@ public class WalletWithdrawalPage extends ActionPage {
 
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

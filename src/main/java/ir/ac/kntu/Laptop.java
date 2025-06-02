@@ -14,7 +14,7 @@ public class Laptop extends DigitalProduct {
         this.hasBluetooth = hasBluetooth;
         this.hasWebcam = hasWebcam;
     }
-    
+
     public String getGpuModel() {
         return gpuModel;
     }
@@ -66,8 +66,8 @@ public class Laptop extends DigitalProduct {
         }
 
         return super.getProductDetailForSeller() +
-        "\nGPU model: " + gpuModel +
-        "\nBluetooth: " + hasBluetooth +
-        "\nWebcam: " + hasWebcam;
+                "\nGPU model: " + gpuModel +
+                "\nBluetooth: " + hasBluetooth +
+                "\nWebcam: " + hasWebcam;
     }
 }

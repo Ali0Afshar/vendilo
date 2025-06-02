@@ -1,7 +1,7 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.database.CustomerDAO;
-import ir.ac.kntu.database.ProductDAO;
+import ir.ac.kntu.database.HelperProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 
 public abstract class Product {
@@ -60,7 +60,7 @@ public abstract class Product {
         }
 
         this.count += count;
-        ProductDAO.updateProductIntField(id, "count", this.count);
+        HelperProductDAO.updateProductIntField(id, "count", this.count);
     }
 
     public double getAverageRating() {
@@ -106,7 +106,7 @@ public abstract class Product {
 
         return "Product type: " + type.name() +
                 "\nname: " + name +
-                "\nPrice: " + price + 
+                "\nPrice: " + price +
                 " | Average rating out of " + voteCount + " votes: " + averageRating +
                 "\nstore name: " + storeName + " | store state: " + storeState;
     }
@@ -114,18 +114,18 @@ public abstract class Product {
     public String getProductDetailForSeller() {
         return "Product type: " + type.name() +
                 "\nname: " + name +
-                "\nPrice: " + price + 
+                "\nPrice: " + price +
                 " | Average rating out of " + voteCount + " votes: " + averageRating +
                 "\nCount: " + count;
     }
 
     public boolean rate(int customerId, int rating) {
-        if (ProductDAO.hasCustomerRated(customerId, id)) {
+        if (HelperProductDAO.hasCustomerRated(customerId, id)) {
             return false;
         }
 
-        ProductDAO.rateProduct(customerId, id, rating);
-        ProductDAO.updateProductRating(this);
+        HelperProductDAO.rateProduct(customerId, id, rating);
+        HelperProductDAO.updateProductRating(this);
         return true;
     }
 }

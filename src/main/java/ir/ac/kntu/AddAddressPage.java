@@ -29,10 +29,11 @@ public class AddAddressPage extends ActionPage {
             case 1 -> Printer.typeText("Enter state: ");
             case 2 -> Printer.typeText("Enter city: ");
             case 3 -> Printer.typeText("Enter description: ");
-            default -> {}
+            default -> {
+            }
         }
     }
-    
+
     @Override
     public boolean isComplete() {
         return getStep() >= STEP_COUNT;
@@ -45,7 +46,8 @@ public class AddAddressPage extends ActionPage {
             case 1 -> handleState(input);
             case 2 -> handleCity(input);
             case 3 -> handleDescription(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -86,7 +88,7 @@ public class AddAddressPage extends ActionPage {
             Printer.printError("The state name is long. Maximum " + CITY_LENGTH + " characters.");
             return;
         }
-        
+
         city = input;
         nextStep();
     }
@@ -118,5 +120,5 @@ public class AddAddressPage extends ActionPage {
     @Override
     public void nextPage() {
         stopRunning();
-    }    
+    }
 }

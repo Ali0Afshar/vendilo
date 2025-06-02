@@ -55,10 +55,10 @@ public class SupporterTicketsPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         options.clear();
-        
+
         if (supportTickets.size() == 0) {
             options.add("Back");
             options.add("Exit");
@@ -80,5 +80,5 @@ public class SupporterTicketsPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    }   
+    }
 }

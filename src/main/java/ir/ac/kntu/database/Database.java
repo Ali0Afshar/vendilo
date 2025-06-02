@@ -8,7 +8,8 @@ public class Database {
     private static final String DATABASE_URL = "jdbc:sqlite:data/database.db";
     private static Connection connection = null;
 
-    private Database() {}
+    private Database() {
+    }
 
     public static Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
@@ -22,6 +23,7 @@ public class Database {
             if (connection != null && !connection.isClosed()) {
                 connection.close();
             }
-        } catch (SQLException e) {}
+        } catch (SQLException e) {
+        }
     }
 }

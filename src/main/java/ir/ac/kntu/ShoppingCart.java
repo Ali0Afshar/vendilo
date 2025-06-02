@@ -27,7 +27,7 @@ public class ShoppingCart {
             CustomerDAO.updateProductCountInShoppingCart(customerId, productId, currentCount + count);
         }
         invalidateCache();
-        
+
     }
 
     public double getTotalPrice() {
@@ -51,7 +51,7 @@ public class ShoppingCart {
                     return shippingCost;
                 }
             }
-    
+
             shippingCost = NORMAL_SHIPPING_COST / 3;
         }
 
@@ -62,7 +62,6 @@ public class ShoppingCart {
         this.shippingCost = shippingPrice;
     }
 
-    
     public int getProductCount(int productId) {
         return CustomerDAO.getProductCountInShoppingCart(customerId, productId);
     }

@@ -53,7 +53,7 @@ public class SupporterOrdersPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         options.clear();
 

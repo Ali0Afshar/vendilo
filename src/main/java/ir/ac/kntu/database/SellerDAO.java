@@ -15,7 +15,7 @@ public class SellerDAO {
     public static String getStoreTitleById(int sellerId) {
         String sql = "SELECT store_title FROM seller WHERE user_id = ?";
         try (Connection connection = Database.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, sellerId);
             ResultSet resultSet = statement.executeQuery();
@@ -34,7 +34,7 @@ public class SellerDAO {
     public static String getStoreStateById(int sellerId) {
         String sql = "SELECT state FROM seller WHERE user_id = ?";
         try (Connection connection = Database.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, sellerId);
             ResultSet resultSet = statement.executeQuery();
@@ -52,35 +52,35 @@ public class SellerDAO {
 
     public static String getSellerState(int sellerId) {
         String query = "SELECT state FROM seller WHERE user_id = ?";
-    
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
-    
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
             statement.setInt(1, sellerId);
             ResultSet resultSet = statement.executeQuery();
-    
+
             if (resultSet.next()) {
                 return resultSet.getString("state");
             }
-    
+
         } catch (SQLException e) {
             Printer.printError("getSellerState -> " + e.getMessage());
         }
-    
+
         return null;
     }
 
     public static boolean isExistStoreTitle(String storeTitle) {
         String query = "SELECT 1 FROM seller WHERE store_title = ?";
-        
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
-    
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
             statement.setString(1, storeTitle);
             ResultSet resultSet = statement.executeQuery();
-    
+
             return resultSet.next();
-    
+
         } catch (SQLException e) {
             Printer.printError("isExistStoreTitle -> " + e.getMessage());
         }
@@ -90,15 +90,15 @@ public class SellerDAO {
 
     public static boolean isExistNationalCode(String nationalCode) {
         String query = "SELECT 1 FROM seller WHERE national_code = ?";
-        
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
-    
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
             statement.setString(1, nationalCode);
             ResultSet resultSet = statement.executeQuery();
-    
+
             return resultSet.next();
-    
+
         } catch (SQLException e) {
             Printer.printError("isExistNationalCode -> " + e.getMessage());
         }
@@ -106,7 +106,7 @@ public class SellerDAO {
         return false;
     }
 
-    public static  int addSeller(Seller seller) {
+    public static int addSeller(Seller seller) {
         int userId = UserDAO.addUser("seller", seller.getPassword());
         if (userId == -1) {
             Printer.printError("Failed to insert user.");
@@ -114,11 +114,11 @@ public class SellerDAO {
         }
 
         String sql = """
-        INSERT INTO seller (user_id, first_name, last_name, store_title, national_code, phone_number, state, store_id, status) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""";
+                INSERT INTO seller (user_id, first_name, last_name, store_title, national_code, phone_number, state, store_id, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""";
 
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, userId);
             statement.setString(2, seller.getFirstName());
@@ -143,30 +143,30 @@ public class SellerDAO {
     public static boolean isExistStoreId(String storeId) {
         String sql = "SELECT COUNT(*) FROM seller WHERE store_id = ?";
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setString(1, storeId);
             try (ResultSet resultSet = statement.executeQuery()) {
                 return resultSet.next() && resultSet.getInt(1) > 0;
             }
-    
+
         } catch (SQLException e) {
             Printer.printError("checking store ID existence: " + e.getMessage());
         }
-    
+
         return false;
-    }    
-    
+    }
+
     public static Seller isValidSellerLogin(String storeId, String password) {
         String sql = """
-            SELECT u.id, u.password, s.first_name, s.last_name, s.store_title, 
-                s.national_code, s.phone_number, s.state, s.store_id, s.status
-            FROM user u
-            JOIN seller s ON u.id = s.user_id
-            WHERE s.store_id = ? AND u.password = ?""";
+                SELECT u.id, u.password, s.first_name, s.last_name, s.store_title,
+                    s.national_code, s.phone_number, s.state, s.store_id, s.status
+                FROM user u
+                JOIN seller s ON u.id = s.user_id
+                WHERE s.store_id = ? AND u.password = ?""";
 
         try (Connection connection = Database.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, storeId);
             statement.setString(2, password);
@@ -175,9 +175,10 @@ public class SellerDAO {
 
             if (resultSet.next()) {
                 Seller seller = new Seller(resultSet.getInt("id"), password, resultSet.getString("first_name"),
-                resultSet.getString("last_name"), resultSet.getString("store_title"), resultSet.getString("national_code"),
-                resultSet.getString("phone_number"), resultSet.getString("state"), storeId,
-                SellerStatus.valueOf(resultSet.getString("status").toUpperCase()));
+                        resultSet.getString("last_name"), resultSet.getString("store_title"),
+                        resultSet.getString("national_code"),
+                        resultSet.getString("phone_number"), resultSet.getString("state"), storeId,
+                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()));
 
                 return seller;
             }
@@ -191,39 +192,39 @@ public class SellerDAO {
 
     public static String getRejectedReasonById(int sellerId) {
         String query = "SELECT rejection_reason FROM seller WHERE user_id = ?";
-    
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
-    
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
             statement.setInt(1, sellerId);
             ResultSet resultSet = statement.executeQuery();
-    
+
             if (resultSet.next()) {
                 return resultSet.getString("rejection_reason");
             }
-    
+
         } catch (SQLException e) {
             Printer.printError("getSellerState -> " + e.getMessage());
         }
-    
+
         return null;
     }
 
     public static boolean updateSellerByObject(Seller seller) {
         String sql = """
-            UPDATE seller SET 
-                first_name = ?, 
-                last_name = ?, 
-                store_title = ?, 
-                national_code = ?, 
-                phone_number = ?, 
-                state = ?, 
-                status = ?
-            WHERE user_id = ?""";
-    
+                UPDATE seller SET
+                    first_name = ?,
+                    last_name = ?,
+                    store_title = ?,
+                    national_code = ?,
+                    phone_number = ?,
+                    state = ?,
+                    status = ?
+                WHERE user_id = ?""";
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setString(1, seller.getFirstName());
             statement.setString(2, seller.getLastName());
             statement.setString(3, seller.getStoreTitle());
@@ -232,44 +233,44 @@ public class SellerDAO {
             statement.setString(6, seller.getState());
             statement.setString(7, seller.getStatus().name().toLowerCase());
             statement.setInt(8, seller.getId());
-    
+
             int rowsUpdated = statement.executeUpdate();
             return rowsUpdated > 0;
-    
+
         } catch (SQLException e) {
             Printer.printError("Update seller failed: " + e.getMessage());
         }
 
         return false;
     }
-    
+
     public static List<Order> getOrdersBySellerId(int sellerId) {
         List<Order> orders = new ArrayList<>();
         String sql = """
-            SELECT DISTINCT o.* FROM "order" o
-            JOIN order_item oi ON o.id = oi.order_id
-            JOIN product p ON oi.product_id = p.id
-            WHERE p.seller_id = ?
-            ORDER BY o.created_at DESC
-        """;
+                    SELECT DISTINCT o.* FROM "order" o
+                    JOIN order_item oi ON o.id = oi.order_id
+                    JOIN product p ON oi.product_id = p.id
+                    WHERE p.seller_id = ?
+                    ORDER BY o.created_at DESC
+                """;
 
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, sellerId);
             ResultSet resultSet = statement.executeQuery();
 
             while (resultSet.next()) {
                 Order order = new Order(
-                    resultSet.getInt("id"),
-                    resultSet.getInt("customer_id"),
-                    0,
-                    resultSet.getDouble("shipping_cost"),
-                    Instant.parse(resultSet.getString("created_at")),
-                    resultSet.getString("address_title"),
-                    resultSet.getString("address_state"),
-                    resultSet.getString("address_city"),
-                    resultSet.getString("address_description"));
+                        resultSet.getInt("id"),
+                        resultSet.getInt("customer_id"),
+                        0,
+                        resultSet.getDouble("shipping_cost"),
+                        Instant.parse(resultSet.getString("created_at")),
+                        resultSet.getString("address_title"),
+                        resultSet.getString("address_state"),
+                        resultSet.getString("address_city"),
+                        resultSet.getString("address_description"));
 
                 List<Product> products = ProductDAO.fetchOrderProductsBySeller(connection, order.getId(), sellerId);
                 order.setProducts(products);
@@ -291,68 +292,67 @@ public class SellerDAO {
 
     public static Seller getSellerById(int sellerId) {
         String sql = """
-        SELECT 
-            u.password,
-            s.first_name,
-            s.last_name,
-            s.store_title,
-            s.national_code,
-            s.phone_number,
-            s.state,
-            s.store_id,
-            s.status,
-            s.rejection_reason
-        FROM seller s
-        JOIN user u ON s.user_id = u.id
-        WHERE s.user_id = ?""";
+                SELECT
+                    u.password,
+                    s.first_name,
+                    s.last_name,
+                    s.store_title,
+                    s.national_code,
+                    s.phone_number,
+                    s.state,
+                    s.store_id,
+                    s.status,
+                    s.rejection_reason
+                FROM seller s
+                JOIN user u ON s.user_id = u.id
+                WHERE s.user_id = ?""";
 
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setInt(1, sellerId);
             ResultSet resultSet = statement.executeQuery();
-    
+
             if (resultSet.next()) {
                 Seller seller = new Seller(
-                    sellerId,
-                    resultSet.getString("password"),
-                    resultSet.getString("first_name"),
-                    resultSet.getString("last_name"),
-                    resultSet.getString("store_title"),
-                    resultSet.getString("national_code"),
-                    resultSet.getString("phone_number"),
-                    resultSet.getString("state"),
-                    resultSet.getString("store_id"),
-                    SellerStatus.valueOf(resultSet.getString("status").toUpperCase())
-                );
+                        sellerId,
+                        resultSet.getString("password"),
+                        resultSet.getString("first_name"),
+                        resultSet.getString("last_name"),
+                        resultSet.getString("store_title"),
+                        resultSet.getString("national_code"),
+                        resultSet.getString("phone_number"),
+                        resultSet.getString("state"),
+                        resultSet.getString("store_id"),
+                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()));
 
                 return seller;
             }
-    
+
         } catch (SQLException e) {
             Printer.printError("getById -> " + e.getMessage());
         }
-    
+
         return null;
     }
 
     public static boolean updateSellerStatus(int sellerId, String status, String rejectionReason) {
         String sql = """
-            UPDATE seller
-            SET status = ?,
-                rejection_reason = CASE WHEN ? IS NULL THEN rejection_reason ELSE ? END
-            WHERE user_id = ?""";
-    
+                UPDATE seller
+                SET status = ?,
+                    rejection_reason = CASE WHEN ? IS NULL THEN rejection_reason ELSE ? END
+                WHERE user_id = ?""";
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setString(1, status.toLowerCase());
             statement.setString(2, rejectionReason);
             statement.setString(3, rejectionReason);
             statement.setInt(4, sellerId);
-    
+
             return statement.executeUpdate() > 0;
-    
+
         } catch (SQLException e) {
             Printer.printError("updateSellerStatus -> " + e.getMessage());
         }

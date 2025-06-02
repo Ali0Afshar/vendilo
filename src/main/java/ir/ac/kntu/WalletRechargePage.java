@@ -4,7 +4,7 @@ public class WalletRechargePage extends ActionPage {
     private Customer customer;
     private double amount;
     private final int STEP_COUNT = 1;
-    
+
     public WalletRechargePage(Customer customer) {
         this.customer = customer;
     }
@@ -18,7 +18,8 @@ public class WalletRechargePage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter the amount you want to top up your wallet: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -31,7 +32,8 @@ public class WalletRechargePage extends ActionPage {
                     nextStep();
                 }
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

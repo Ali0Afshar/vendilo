@@ -3,8 +3,6 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.database.ProductDAO;
-
 public class CustomerAddressesPage extends MenuPage {
     private Customer customer;
     private int index = 0;
@@ -13,7 +11,7 @@ public class CustomerAddressesPage extends MenuPage {
     private List<String> options = new ArrayList<>();
 
     private final int MAX_ADDRESSES_COUNT_DISPLAY = 5;
-    
+
     public CustomerAddressesPage(Customer customer) {
         this.customer = customer;
         addresses = customer.getAddresses();
@@ -56,7 +54,7 @@ public class CustomerAddressesPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         options.clear();
 

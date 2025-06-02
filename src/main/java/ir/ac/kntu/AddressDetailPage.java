@@ -13,7 +13,7 @@ public class AddressDetailPage extends MenuPage {
     public void printMenu() {
         String title = "Edit address";
         String description = address.getDetail();
-        String[] options = {"Edit", "Delete", "Back", "Exit"};
+        String[] options = { "Edit", "Delete", "Back", "Exit" };
         String message = "Choice Option";
 
         Printer.printMenuWithDescription(title, description, options, message);
@@ -33,8 +33,10 @@ public class AddressDetailPage extends MenuPage {
             }
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
-        };
+            default -> {
+            }
+        }
+        ;
     }
 }
 

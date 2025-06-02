@@ -30,7 +30,8 @@ public class SellerSignUpPage extends ActionPage {
             case 4 -> Printer.typeText("Enter your phone number: ");
             case 5 -> Printer.typeText("Enter your store state: ");
             case 6 -> Printer.typeText("Enter your password: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -44,7 +45,8 @@ public class SellerSignUpPage extends ActionPage {
             case 4 -> handlePhoneNumber(input);
             case 5 -> handleStoreState(input);
             case 6 -> handlePassword(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -71,7 +73,7 @@ public class SellerSignUpPage extends ActionPage {
             Printer.printError("Invalid store title format.");
             return;
         }
-        
+
         storeTitle = input;
 
         if (SellerDAO.isExistStoreTitle(storeTitle)) {
@@ -145,8 +147,8 @@ public class SellerSignUpPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        seller = new Seller(-1, password, firstName, lastName, storeTitle, 
-        nationalCode, phoneNumber, state, SellerStatus.REGISTERED);
+        seller = new Seller(-1, password, firstName, lastName, storeTitle,
+                nationalCode, phoneNumber, state, SellerStatus.REGISTERED);
         seller.setId(SellerDAO.addSeller(seller));
         Printer.printColored("Your store id is: " + seller.getStoreId(), TextColor.GREEN);
 

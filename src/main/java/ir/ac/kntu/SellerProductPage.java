@@ -105,6 +105,6 @@ public class SellerProductPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    }    
+    }
 
 }

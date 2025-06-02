@@ -19,7 +19,8 @@ public class ChangeCustomerPasswordPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your new password: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -35,7 +36,8 @@ public class ChangeCustomerPasswordPage extends ActionPage {
                 password = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

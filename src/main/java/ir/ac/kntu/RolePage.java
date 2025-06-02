@@ -4,9 +4,9 @@ public class RolePage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Roles Menu";
-        String[] options = {"User", "Seller", "Admin", "Exit"};
+        String[] options = { "User", "Seller", "Admin", "Exit" };
         String message = "Choice your role";
-        
+
         Printer.printMenu(title, options, message);
     }
 
@@ -17,8 +17,9 @@ public class RolePage extends MenuPage {
             case SELLER -> new SellerLoginOrSignUpPage().handle();
             case ADMIN -> new SupporterLoginPage().handle();
             case EXIT -> System.exit(0);
-            default -> {}
-        };
+            default -> {
+            }
+        }
     }
 }
 

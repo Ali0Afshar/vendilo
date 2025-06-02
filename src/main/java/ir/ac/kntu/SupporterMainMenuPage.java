@@ -1,7 +1,7 @@
 package ir.ac.kntu;
 
 public class SupporterMainMenuPage extends MenuPage {
-    Supporter supporter;
+    private Supporter supporter;
 
     public SupporterMainMenuPage(Supporter supporter) {
         this.supporter = supporter;
@@ -10,9 +10,9 @@ public class SupporterMainMenuPage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Main Menu";
-        String[] options = {"Authentication", "Tickets", "Orders", "Back", "Exit"};
+        String[] options = { "Authentication", "Tickets", "Orders", "Back", "Exit" };
         String message = "Choice option";
-        
+
         Printer.printMenu(title, options, message);
     }
 
@@ -24,7 +24,8 @@ public class SupporterMainMenuPage extends MenuPage {
             case ORDERS -> new SupporterOrdersPage(supporter).handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
-            default -> {}
+            default -> {
+            }
         }
     }
 }

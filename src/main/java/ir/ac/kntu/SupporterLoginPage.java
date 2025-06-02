@@ -17,7 +17,8 @@ public class SupporterLoginPage extends ActionPage {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your username: ");
             case 1 -> Printer.typeText("Enter your password: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -26,7 +27,8 @@ public class SupporterLoginPage extends ActionPage {
         switch (getStep()) {
             case 0 -> handleUsername(input);
             case 1 -> handlePassword(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 

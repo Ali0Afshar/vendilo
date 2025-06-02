@@ -26,9 +26,10 @@ public class CustomerSearchPage extends ActionPage {
 
     @Override
     public String getMessage() {
-        return "Please enter the filter for searching products. You can filter by product type, name, and price range.\n" +
-                        "If you don't want to filter by a specific filter, just press Enter to skip it.\n" +
-                        "Use 'esc' to return to the previous page.";
+        return "Please enter the filter for searching products. You can filter by product type, name, and price range.\n"
+                +
+                "If you don't want to filter by a specific filter, just press Enter to skip it.\n" +
+                "Use 'esc' to return to the previous page.";
     }
 
     @Override
@@ -38,7 +39,8 @@ public class CustomerSearchPage extends ActionPage {
             case 1 -> Printer.typeText("Enter product name: ");
             case 2 -> Printer.typeText("Enter min price: ");
             case 3 -> Printer.typeText("Enter max price: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -49,7 +51,8 @@ public class CustomerSearchPage extends ActionPage {
             case 1 -> handleProductName(input);
             case 2 -> handleStartingPrice(input);
             case 3 -> handleEndingPrice(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 

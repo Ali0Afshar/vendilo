@@ -21,7 +21,8 @@ public class VoteProductPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your rating for the product (between 1 and 5): ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -41,7 +42,8 @@ public class VoteProductPage extends ActionPage {
                     Printer.printError("Rating must be a number");
                 }
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

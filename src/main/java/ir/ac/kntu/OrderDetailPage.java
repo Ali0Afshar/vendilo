@@ -12,7 +12,7 @@ public class OrderDetailPage extends MenuPage {
     private List<String> options = new ArrayList<>();
 
     private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
-    
+
     public OrderDetailPage(Customer customer, Order order) {
         this.customer = customer;
         this.order = order;
@@ -68,5 +68,5 @@ public class OrderDetailPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    } 
+    }
 }

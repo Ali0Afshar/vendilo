@@ -44,7 +44,7 @@ public class SellerOrdersPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         if (orders.size() == 0) {
             options.add("Back");
@@ -67,5 +67,5 @@ public class SellerOrdersPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    } 
+    }
 }

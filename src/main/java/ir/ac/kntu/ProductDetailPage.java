@@ -32,7 +32,7 @@ public class ProductDetailPage extends MenuPage {
     @Override
     public void handleOption() {
         int optionIndex = getIntOption(options.size()) - 1;
-        
+
         switch (options.get(optionIndex)) {
             case "Add one more" -> {
                 count++;
@@ -50,7 +50,7 @@ public class ProductDetailPage extends MenuPage {
             }
         }
     }
-    
+
     private void fillOptions() {
         options.clear();
 

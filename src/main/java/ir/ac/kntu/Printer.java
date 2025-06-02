@@ -24,7 +24,7 @@ public class Printer {
         System.out.println(BOLD + CYAN + "==== " + title + " ====" + RESET);
 
         printLine(description);
-        
+
         for (int i = 0; i < options.length; i++) {
             typeLine(YELLOW + (i + 1) + ". " + RESET + options[i]);
         }
@@ -52,7 +52,7 @@ public class Printer {
         for (char c : text.toCharArray()) {
             System.out.print(c);
             try {
-                Thread.sleep(30);
+                Thread.sleep(1);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }

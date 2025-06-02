@@ -106,5 +106,5 @@ public class ShowSearchResultPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    }    
+    }
 }

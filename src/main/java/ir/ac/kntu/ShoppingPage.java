@@ -31,15 +31,15 @@ public class ShoppingPage extends MenuPage {
             description = "Cart is empty";
         } else {
             for (Product product : products) {
-                description += product.displayProductWithCountInShoppingCart(customer.getId()) + 
-                "\n------------------------------\n";
+                description += product.displayProductWithCountInShoppingCart(customer.getId()) +
+                        "\n------------------------------\n";
             }
 
-            description += "cart price: " + cartPrice + 
-            "\nShipping cost: " + shippingPrice + 
-            "\nTotal price: " + (shippingPrice + cartPrice);
+            description += "cart price: " + cartPrice +
+                    "\nShipping cost: " + shippingPrice +
+                    "\nTotal price: " + (shippingPrice + cartPrice);
         }
-        
+
         Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
     }
 
@@ -69,7 +69,7 @@ public class ShoppingPage extends MenuPage {
 
         if (customer.getWallet().getBalance() < cartPrice + shippingPrice) {
             Printer.printError("Insufficient funds. You have $" + customer.getWallet().getBalance() +
-            " in your account, but your cart is $" + cartPrice + shippingPrice + ".");
+                    " in your account, but your cart is $" + cartPrice + shippingPrice + ".");
             canBuy = false;
         }
 

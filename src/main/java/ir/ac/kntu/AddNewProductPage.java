@@ -6,7 +6,7 @@ import java.util.Map;
 public class AddNewProductPage extends ActionPage {
     private Seller seller;
     private String productType;
-    
+
     private Map<String, Object> values = new HashMap<>();
 
     private final int BOOK_STEP_COUNT = 9;
@@ -33,7 +33,8 @@ public class AddNewProductPage extends ActionPage {
                 switch (productType) {
                     case "book" -> printBookPrompt();
                     case "laptop", "mobile" -> printDigitalProductPrompt();
-                    default -> {}
+                    default -> {
+                    }
                 }
             }
         }
@@ -46,7 +47,8 @@ public class AddNewProductPage extends ActionPage {
             case 6 -> Printer.typeText("Enter genre: ");
             case 7 -> Printer.typeText("Enter age category: ");
             case 8 -> Printer.typeText("Enter isbn: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -59,7 +61,8 @@ public class AddNewProductPage extends ActionPage {
                 switch (productType) {
                     case "laptop" -> printLaptopPrompt();
                     case "mobile" -> printMobilePrompt();
-                    default -> {}
+                    default -> {
+                    }
                 }
             }
         }
@@ -70,16 +73,18 @@ public class AddNewProductPage extends ActionPage {
             case 7 -> Printer.typeText("Enter GPU model: ");
             case 8 -> Printer.typeText("Enter bluetooth (y/n): ");
             case 9 -> Printer.typeText("Enter webcam (y/n): ");
-            default -> {}
+            default -> {
+            }
         }
     }
-    
+
     private void printMobilePrompt() {
         switch (getStep()) {
             case 7 -> Printer.typeText("Enter rear camera resolution: ");
             case 8 -> Printer.typeText("Enter front camera resolution: ");
             case 9 -> Printer.typeText("Enter network: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -136,7 +141,8 @@ public class AddNewProductPage extends ActionPage {
                 switch (productType) {
                     case "book" -> handleBookInput(input);
                     case "laptop", "mobile" -> handleDigitalProductInput(input);
-                    default -> {}
+                    default -> {
+                    }
                 }
             }
         }
@@ -165,7 +171,8 @@ public class AddNewProductPage extends ActionPage {
                 switch (productType) {
                     case "laptop" -> handleLaptopInput(input);
                     case "mobile" -> handleMobileInput(input);
-                    default -> {}
+                    default -> {
+                    }
                 }
             }
         }
@@ -181,7 +188,8 @@ public class AddNewProductPage extends ActionPage {
             case 7 -> values.put("rearCameraResolution", input);
             case 8 -> values.put("frontCameraResolution", input);
             case 9 -> values.put("network", input);
-            default -> {}
+            default -> {
+            }
         }
 
         nextStep();
@@ -215,7 +223,8 @@ public class AddNewProductPage extends ActionPage {
                     return;
                 }
             }
-            default -> {}
+            default -> {
+            }
         }
 
         nextStep();
@@ -251,7 +260,8 @@ public class AddNewProductPage extends ActionPage {
                 }
                 values.put("isbn", input);
             }
-            default -> {}
+            default -> {
+            }
         }
 
         nextStep();
@@ -281,21 +291,25 @@ public class AddNewProductPage extends ActionPage {
         switch (productType) {
             case "book" -> {
                 product = new Book(ProductType.BOOK, (String) values.get("name"), (double) values.get("price"),
-                (String) values.get("authorName"), (int) values.get("pageCount"), (String) values.get("genre"),
-                (String) values.get("ageCategory"), (String) values.get("isbn"),
-                (int) values.get("count"), seller.getId());
+                        (String) values.get("authorName"), (int) values.get("pageCount"), (String) values.get("genre"),
+                        (String) values.get("ageCategory"), (String) values.get("isbn"),
+                        (int) values.get("count"), seller.getId());
             }
             case "laptop" -> {
                 product = new Laptop(ProductType.DIGITAL, (String) values.get("name"), (double) values.get("price"),
-                DigitalProductType.LAPTOP, (String) values.get("brand"), (String) values.get("internalMemorySize"),
-                (String) values.get("ramSize"), (String) values.get("gpuModel"), (boolean) values.get("hasBluetooth"),
-                (boolean) values.get("hasWebcam"), (int) values.get("count"), seller.getId());
+                        DigitalProductType.LAPTOP, (String) values.get("brand"),
+                        (String) values.get("internalMemorySize"),
+                        (String) values.get("ramSize"), (String) values.get("gpuModel"),
+                        (boolean) values.get("hasBluetooth"),
+                        (boolean) values.get("hasWebcam"), (int) values.get("count"), seller.getId());
             }
             case "mobile" -> {
                 product = new Mobile(ProductType.DIGITAL, (String) values.get("name"), (double) values.get("price"),
-                DigitalProductType.MOBILE, (String) values.get("brand"), (String) values.get("internalMemorySize"),
-                (String) values.get("ramSize"), (String) values.get("rearCameraResolution"), (String) values.get("frontCameraResolution"),
-                (String) values.get("network"), (int) values.get("count"), seller.getId());
+                        DigitalProductType.MOBILE, (String) values.get("brand"),
+                        (String) values.get("internalMemorySize"),
+                        (String) values.get("ramSize"), (String) values.get("rearCameraResolution"),
+                        (String) values.get("frontCameraResolution"),
+                        (String) values.get("network"), (int) values.get("count"), seller.getId());
             }
             default -> {
                 Printer.printError("Unknown type: " + productType);
@@ -313,5 +327,5 @@ public class AddNewProductPage extends ActionPage {
     @Override
     public void nextPage() {
         stopRunning();
-    }   
+    }
 }

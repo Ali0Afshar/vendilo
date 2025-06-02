@@ -22,7 +22,7 @@ public class ViewTransactionPage extends MenuPage {
     public void printMenu() {
         String title = "Transactions";
         String message = "Choice option";
-        
+
         Printer.printMenu(title, options.toArray(new String[0]), message);
     }
 
@@ -34,7 +34,7 @@ public class ViewTransactionPage extends MenuPage {
             case "Filter by date" -> {
                 FilterTransactionPage filterPage = new FilterTransactionPage(customer);
                 filterPage.handle();
-                if (filterPage.getFilteredTransactions() != null ) {
+                if (filterPage.getFilteredTransactions() != null) {
                     transactions = filterPage.getFilteredTransactions();
                 }
             }
@@ -50,7 +50,7 @@ public class ViewTransactionPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         options.clear();
 

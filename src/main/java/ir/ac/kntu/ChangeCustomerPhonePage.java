@@ -21,7 +21,8 @@ public class ChangeCustomerPhonePage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your new phone number: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -41,7 +42,8 @@ public class ChangeCustomerPhonePage extends ActionPage {
                 phoneNumber = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

@@ -27,7 +27,8 @@ public class EditSellerInfoPage extends ActionPage {
             case 4 -> Printer.typeText("Enter your phone number: ");
             case 5 -> Printer.typeText("Enter your store state: ");
             case 6 -> Printer.typeText("Enter your password: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -41,7 +42,8 @@ public class EditSellerInfoPage extends ActionPage {
             case 4 -> handlePhoneNumber(input);
             case 5 -> handleStoreState(input);
             case 6 -> handlePassword(input);
-            default -> {}
+            default -> {
+            }
         }
     }
 

@@ -41,6 +41,10 @@ public class Order {
         this.products = products;
     }
 
+    public int getCustomerId() {
+        return customerId;
+    }
+
     public int getId() {
         return id;
     }

@@ -21,7 +21,8 @@ public class AnswerToTicketPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your response to this ticket: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -37,7 +38,8 @@ public class AnswerToTicketPage extends ActionPage {
                 replyMessage = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

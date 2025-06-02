@@ -47,7 +47,7 @@ public class CustomerSupportPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         options.clear();
 
@@ -73,5 +73,5 @@ public class CustomerSupportPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    } 
+    }
 }

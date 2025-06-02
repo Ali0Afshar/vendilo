@@ -19,7 +19,8 @@ public class ChangeCustomerNamePage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your new name: ");
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -35,7 +36,8 @@ public class ChangeCustomerNamePage extends ActionPage {
                 name = input;
                 nextStep();
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 

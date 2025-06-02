@@ -26,10 +26,11 @@ public class SellerMainMenuPage extends MenuPage {
             }
             case REGISTERED, IN_PROGRESS -> {
                 String description = "Your registration request has not yet been approved and is in stage " +
-                    seller.getStatus() + ".";
+                        seller.getStatus() + ".";
                 Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -44,7 +45,8 @@ public class SellerMainMenuPage extends MenuPage {
             case "Orders" -> new SellerOrdersPage(seller).handle();
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
-            default -> {}
+            default -> {
+            }
         }
 
         fillOptions();
@@ -60,9 +62,10 @@ public class SellerMainMenuPage extends MenuPage {
                 options.add("Orders");
             }
             case REJECTED -> options.add("Edit info");
-            default -> {}
+            default -> {
+            }
         }
-        
+
         options.add("Back");
         options.add("Exit");
     }

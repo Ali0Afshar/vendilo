@@ -11,7 +11,7 @@ public class SellerOrderDetailPage extends MenuPage {
     private List<String> options = new ArrayList<>();
 
     private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
-    
+
     public SellerOrderDetailPage(Order order) {
         this.order = order;
         products = order.getProducts();
@@ -66,5 +66,5 @@ public class SellerOrderDetailPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
-    }    
+    }
 }

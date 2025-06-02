@@ -46,10 +46,10 @@ public class SupporterAuthenticationPage extends MenuPage {
 
         fillOptions();
     }
-    
+
     private void fillOptions() {
         options.clear();
-        
+
         if (requests.size() == 0) {
             options.add("Back");
             options.add("Exit");

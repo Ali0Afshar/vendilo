@@ -25,8 +25,9 @@ public class FilterSupporterTicketsPage extends ActionPage {
         switch (getStep()) {
             case 0 -> Printer.typeText("Please enter the ticket status (Registered, In progress, Closed): ");
             case 1 -> Printer.typeText("Please enter the ticket title " +
-            "(Quality report، Order discrepancy, Order not received, Setting): ");
-            default -> {}
+                    "(Quality report، Order discrepancy, Order not received, Setting): ");
+            default -> {
+            }
         }
     }
 
@@ -60,14 +61,16 @@ public class FilterSupporterTicketsPage extends ActionPage {
 
                 for (OrderIssue orderIssue : OrderIssue.values()) {
                     if (input.equalsIgnoreCase(orderIssue.name())) {
-                        title = input;;
+                        title = input;
+                        ;
                         nextStep();
                         return;
                     }
                 }
                 Printer.printError("Invalid title.");
             }
-            default -> {}
+            default -> {
+            }
         }
     }
 
@@ -86,7 +89,7 @@ public class FilterSupporterTicketsPage extends ActionPage {
     public void nextPage() {
         stopRunning();
     }
-    
+
     public List<SupportTicket> getFilteredTickets() {
         return filteredTickets;
     }
