@@ -198,4 +198,19 @@ public class Seller extends User{
         "\nStore title: " + storeTitle + " | " +
         "Store code: " + storeId;
     }
+
+    public String displayDetails() {
+        return "Name: " + firstName + " " + lastName +
+        "\nStore title: " + storeTitle + " | " +
+        "Store code: " + storeId +
+        "\nNational code: " + nationalCode +
+        "\nPhone number: " + phoneNumber +
+        "\nState: " + state;
+    }
+
+    public void updateStatus(String status, String rejectedReason) {
+        this.status = SellerStatus.valueOf(status.toUpperCase());
+        this.rejectedReason = rejectedReason;
+        SellerDAO.updateSellerStatus(getId(), status, rejectedReason);
+    }
 }

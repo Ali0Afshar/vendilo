@@ -1,0 +1,82 @@
+package ir.ac.kntu;
+
+public class AuthenticationRequestDetailsPage extends ActionPage {
+    private Seller seller;
+    private String status = "";
+    private String rejectedReason;
+
+    private final int STEP_COUNT = 2;
+
+    public AuthenticationRequestDetailsPage(Seller seller) {
+        this.seller = seller;
+    }
+
+    @Override
+    public String getMessage() {
+        return seller.displayDetails();
+    }
+
+    @Override
+    public String getPageTitle() {
+        return "Authentication";
+    }
+
+    @Override
+    public void printPrompt() {
+        switch (getStep()) {
+            case 0 -> Printer.typeText("Please indicate whether the request was rejected or approved (r/a): ");
+            case 1 -> Printer.typeText("Please specify the reason for rejection: ");
+            default -> {}
+        }
+    }
+
+    @Override
+    public void handleInput(String input) {
+        input = input.toLowerCase();
+
+        switch (getStep()) {
+            case 0 -> {
+                if ("r".equalsIgnoreCase(input)) {
+                    status = SellerStatus.REJECTED.name().toLowerCase();
+                } else if ("a".equalsIgnoreCase(input)) {
+                    status = SellerStatus.APPROVED.name().toLowerCase();
+                } else {
+                    Printer.printError("Invalid input. Just r or a");
+                    return;
+                }
+
+                nextStep();
+            }
+            case 1 -> {
+                if (input.isEmpty()) {
+                    Printer.printError("Input can't be empty");
+                    return;
+                }
+
+                rejectedReason = input;
+                nextStep();
+            }
+            default -> {}
+        }
+    }
+
+    @Override
+    public boolean isComplete() {
+        if (status.equalsIgnoreCase(SellerStatus.APPROVED.name())) {
+            return true;
+        }
+
+        return getStep() >= STEP_COUNT;
+    }
+
+    @Override
+    public boolean onComplete() {
+        seller.updateStatus(status, rejectedReason);
+        return true;
+    }
+
+    @Override
+    public void nextPage() {
+        stopRunning();
+    }
+}

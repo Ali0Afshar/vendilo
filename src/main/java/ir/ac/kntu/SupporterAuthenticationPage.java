@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SupporterAuthenticationPage extends MenuPage {
-private Supporter supporter;
     private int index = 0;
 
     private List<Seller> requests;
@@ -13,14 +12,13 @@ private Supporter supporter;
     private final int MAX_REQUEST_COUNT_DISPLAY = 5;
 
     public SupporterAuthenticationPage(Supporter supporter) {
-        this.supporter = supporter;
         requests = supporter.getAuthenticationRequests();
         fillOptions();
     }
 
     @Override
     public void printMenu() {
-        String title = "Search";
+        String title = "Authentication";
         String message = "Choice Option";
 
         if (requests.size() == 0) {
@@ -42,7 +40,7 @@ private Supporter supporter;
             case "Exit" -> System.exit(0);
             default -> {
                 Seller selectedRequest = requests.get(index + optionIndex);
-                new AuthenticationRequestDetailsPage(supporter, selectedRequest).handle();
+                new AuthenticationRequestDetailsPage(selectedRequest).handle();
             }
         }
 

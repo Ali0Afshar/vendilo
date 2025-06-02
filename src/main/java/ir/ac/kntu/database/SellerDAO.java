@@ -335,4 +335,28 @@ public class SellerDAO {
     
         return null;
     }
+
+    public static boolean updateSellerStatus(int sellerId, String status, String rejectionReason) {
+        String sql = """
+            UPDATE seller
+            SET status = ?,
+                rejection_reason = CASE WHEN ? IS NULL THEN rejection_reason ELSE ? END
+            WHERE user_id = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, status.toLowerCase());
+            statement.setString(2, rejectionReason);
+            statement.setString(3, rejectionReason);
+            statement.setInt(4, sellerId);
+    
+            return statement.executeUpdate() > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("updateSellerStatus -> " + e.getMessage());
+        }
+
+        return false;
+    }
 }

@@ -3,7 +3,7 @@ package ir.ac.kntu;
 public abstract class ActionPage implements Page{
     private int step = 0;
     private boolean running = true;
-    private String message = getMessage();
+    private String message;
     
     @Override
     public final void handle() {
@@ -56,6 +56,7 @@ public abstract class ActionPage implements Page{
     }
 
     public void startPage() {
+        message = getMessage();
         Printer.printTitle(getPageTitle());
         if (!message.isEmpty()) {
             Printer.printLine(message);
