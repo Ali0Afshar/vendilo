@@ -173,4 +173,23 @@ public class SupporterDAO {
         return false;
     }
     
+    public static boolean updateTicketStatus(int ticketId, String status) {
+        String sql = """
+            UPDATE support_ticket SET status = ? WHERE id = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, status.toLowerCase());
+            statement.setInt(2, ticketId);
+    
+            return statement.executeUpdate() > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("updateTicketStatus -> " + e.getMessage());
+        }
+
+        return false;
+    }
+    
 }

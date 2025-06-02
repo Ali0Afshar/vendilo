@@ -100,4 +100,9 @@ public class SupportTicket {
         answerAt = Calendar.now();
         SupporterDAO.answerTicket(id, supporterId, replayMessage, answerAt);
     }
+
+    public void updateTicketStatus(String status) {
+        this.status = RequestStatus.valueOf(status.toUpperCase());
+        System.out.println(SupporterDAO.updateTicketStatus(id, status));
+    }
 }
