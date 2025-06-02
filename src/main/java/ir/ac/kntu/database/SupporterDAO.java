@@ -5,11 +5,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.Order;
 import ir.ac.kntu.OrderIssue;
 import ir.ac.kntu.Printer;
+import ir.ac.kntu.Product;
 import ir.ac.kntu.RequestStatus;
 import ir.ac.kntu.Seller;
-import ir.ac.kntu.SellerStatus;
 import ir.ac.kntu.SupportTicket;
 import ir.ac.kntu.Supporter;
 
@@ -235,5 +236,43 @@ public class SupporterDAO {
             }
         
         return null;
+    }
+
+    public static List<Order> getAllOrders() {
+        List<Order> orders = new ArrayList<>();
+
+        String sql = """
+            SELECT * FROM "order"
+            ORDER BY created_at DESC""";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int customerId = rs.getInt("customer_id");
+                double totalPrice = rs.getDouble("total_price");
+                double shippingCost = rs.getDouble("shipping_cost");
+                Instant createdAt = Instant.parse(rs.getString("created_at"));
+
+                String title = rs.getString("address_title");
+                String state = rs.getString("address_state");
+                String city = rs.getString("address_city");
+                String desc = rs.getString("address_description");
+
+                Order order = new Order(id, customerId, totalPrice, shippingCost, createdAt, title, state, city, desc);
+
+                List<Product> products = ProductDAO.fetchOrderProducts(conn, id);
+                order.setProducts(products);
+
+                orders.add(order);
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("getAllOrders -> " + e.getMessage());
+        }
+
+        return orders;
     }
 }

@@ -26,4 +26,8 @@ public class Supporter extends User{
     public List<Seller> getAuthenticationRequests() {
         return  SupporterDAO.getAuthenticationRequests();
     }
+
+    public List<Order> getOrders() {
+        return SupporterDAO.getAllOrders();
+    }
 }
