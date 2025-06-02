@@ -29,12 +29,14 @@ public class SupporterTicketDetailPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
         
         switch (options.get(optionIndex)) {
-            // case "Answer to ticket" -> new AnswerToTicketPage().handle();
-            // case "Change ticket status" -> new ChangeTicketStatusPage().handle();
+            case "Answer to ticket" -> new AnswerToTicketPage(ticket, supporter.getId()).handle();
+            case "Change ticket status" -> new ChangeTicketStatusPage(ticket).handle();
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {}
         }
+        
+        fillOptions();
     }
     
     private void fillOptions() {
