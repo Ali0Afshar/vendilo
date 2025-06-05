@@ -274,4 +274,52 @@ public class SupporterDAO {
 
         return orders;
     }
+
+    public static List<Order> getFilteredOrders(Instant startDate, Instant endDate, String email) {
+        List<Order> orders = new ArrayList<>();
+    
+        String sql = """
+            SELECT o.* FROM "order" o
+            JOIN customer c ON o.customer_id = c.user_id
+            WHERE
+                (? IS NULL OR c.email = ?) AND
+                (? IS NULL OR o.created_at >= ?) AND
+                (? IS NULL OR o.created_at <= ?)
+            ORDER BY o.created_at DESC""";
+    
+        try (Connection connection = Database.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, email);
+            statement.setString(2, email);
+            statement.setString(3, startDate != null ? startDate.toString() : null);
+            statement.setString(4, startDate != null ? startDate.toString() : null);
+            statement.setString(5, endDate != null ? endDate.toString() : null);
+            statement.setString(6, endDate != null ? endDate.toString() : null);
+    
+            ResultSet resultSet = statement.executeQuery();
+            while (resultSet.next()) {
+                int id = resultSet.getInt("id");
+                int customerId = resultSet.getInt("customer_id");
+                double totalPrice = resultSet.getDouble("total_price");
+                double shippingCost = resultSet.getDouble("shipping_cost");
+                Instant createdAt = Instant.parse(resultSet.getString("created_at"));
+
+                String title = resultSet.getString("address_title");
+                String state = resultSet.getString("address_state");
+                String city = resultSet.getString("address_city");
+                String desc = resultSet.getString("address_description");
+
+                Order order = new Order(id, customerId, totalPrice, shippingCost, createdAt, title, state, city, desc);
+    
+                List<Product> products = ProductDAO.fetchOrderProducts(connection, id);
+                order.setProducts(products);
+
+                orders.add(order);
+            }
+        } catch (SQLException e) {
+            Printer.printError("getFilteredOrders -> " + e.getMessage());
+        }
+    
+        return orders;
+    }
 }

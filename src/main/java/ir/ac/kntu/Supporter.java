@@ -1,5 +1,6 @@
 package ir.ac.kntu;
 
+import java.time.Instant;
 import java.util.List;
 
 import ir.ac.kntu.database.SupporterDAO;
@@ -37,5 +38,9 @@ public class Supporter extends User {
 
     public List<Order> getOrders() {
         return SupporterDAO.getAllOrders();
+    }
+
+    public List<Order> getFilteredOrders(Instant startDate, Instant endDate, String customerEmail) {
+        return SupporterDAO.getFilteredOrders(startDate, endDate, customerEmail);
     }
 }

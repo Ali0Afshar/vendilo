@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SupporterOrdersPage extends MenuPage {
+    private Supporter supporter;
     private int index = 0;
 
     private List<Order> orders;
@@ -12,6 +13,7 @@ public class SupporterOrdersPage extends MenuPage {
     private final int MAX_ORDER_COUNT_DISPLAY = 5;
 
     public SupporterOrdersPage(Supporter supporter) {
+        this.supporter = supporter;
         orders = supporter.getOrders();
         fillOptions();
     }
@@ -35,10 +37,10 @@ public class SupporterOrdersPage extends MenuPage {
 
         switch (options.get(optionIndex)) {
             case "Filter orders" -> {
-                FilterSupporterOrdersPage filterPage = new FilterSupporterOrdersPage();
+                FilterSupporterOrdersPage filterPage = new FilterSupporterOrdersPage(supporter);
                 filterPage.handle();
-                if (filterPage.getFilteredTickets() != null) {
-                    // orders = filterPage.getFilteredOrders();
+                if (filterPage.getFilteredOrders() != null) {
+                    orders = filterPage.getFilteredOrders();
                 }
             }
             case "Previous" -> index -= MAX_ORDER_COUNT_DISPLAY;
