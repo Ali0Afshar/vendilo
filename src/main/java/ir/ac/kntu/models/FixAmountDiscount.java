@@ -1,0 +1,30 @@
+package ir.ac.kntu.models;
+
+import java.util.List;
+
+public class FixAmountDiscount extends DiscountCode {
+    private double discountAmount;
+
+    public FixAmountDiscount(String code, int count, boolean isGlobal, List<Integer> eligiblesCustomers,
+            double discountAmount) {
+        super(code, count, isGlobal, eligiblesCustomers);
+        setDiscountAmount(discountAmount);
+    }
+
+    public void setDiscountAmount(double discountAmount) {
+        if (discountAmount < 0) {
+            throw new IllegalArgumentException("Discount must be positive");
+        }
+
+        this.discountAmount = discountAmount;
+    }
+    
+    @Override
+    public double calculateAmount(double amount) {
+        if (amount >= discountAmount * 10) {
+            return amount - discountAmount;
+        }
+
+        return amount;
+    }
+}
