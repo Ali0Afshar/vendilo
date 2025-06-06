@@ -6,7 +6,7 @@ import java.util.List;
 public class ShowSearchResultPage extends MenuPage {
     private Customer customer;
     private int index = 0;
-    private boolean ascending = true;
+    private SortOrder sortOrder = SortOrder.UNKNOWN;
     private final int MAX_PRODUCT_COUNT_DISPLAY = 5;
 
     private List<Product> products;
@@ -37,45 +37,33 @@ public class ShowSearchResultPage extends MenuPage {
 
         switch (options.get(optionIndex)) {
             case "Sort by price" -> {
-                ProductUtils.sortProduct(products, "price");
+                sortOrder = ProductUtils.sortProduct(products, "price");
                 index = 0;
-                fillOptions();
             }
             case "Sort by rating" -> {
-                ProductUtils.sortProduct(products, "averageRating");
+                sortOrder = ProductUtils.sortProduct(products, "averageRating");
                 index = 0;
-                fillOptions();
             }
-            case "Ascending" -> {
-                index = 0;
-                if (!ascending) {
-                    products = products.reversed();
-                    ascending = false;
-                    fillOptions();
-                }
-            }
-            case "Descending" -> {
-                index = 0;
-                if (ascending) {
-                    products = products.reversed();
-                    ascending = true;
-                    fillOptions();
-                }
-            }
-            case "Previous" -> {
-                index -= MAX_PRODUCT_COUNT_DISPLAY;
-                fillOptions();
-            }
-            case "Next" -> {
-                index += MAX_PRODUCT_COUNT_DISPLAY;
-                fillOptions();
-            }
+            case "Ascending" -> handleSortOrder(sortOrder, SortOrder.ASCENDING);
+            case "Descending" -> handleSortOrder(sortOrder, SortOrder.DESCENDING);
+            case "Previous" -> index -= MAX_PRODUCT_COUNT_DISPLAY;
+            case "Next" -> index += MAX_PRODUCT_COUNT_DISPLAY;
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
                 Product selectedProduct = products.get(index + optionIndex);
                 new ProductDetailPage(customer, selectedProduct).handle();
             }
+        }
+
+        fillOptions();
+    }
+
+    private void handleSortOrder(SortOrder lastStatus, SortOrder newStatus) {
+        if (lastStatus != newStatus) {
+            products = products.reversed();
+            sortOrder = newStatus;
+            index = 0;
         }
     }
 
