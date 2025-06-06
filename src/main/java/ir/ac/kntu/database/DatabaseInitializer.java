@@ -356,4 +356,41 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createDiscountCodeTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE discount_code (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                code TEXT UNIQUE NOT NULL,
+                                count INTEGER DEFAULT 0,
+                                is_global BOOLEAN NOT NULL DEFAULT 0,
+                                type TEXT CHECK(type IN ('PERCENTAGE', 'FIXED_AMOUNT')) NOT NULL,
+                                amount REAL NOT NULL);""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
+    public static void createEligibleCustomersTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE eligible_customer (
+                                discount_id INTEGER,
+                                customer_id INTEGER,
+                                FOREIGN KEY (discount_id) REFERENCES discount_code(id),
+                                FOREIGN KEY (customer_id) REFERENCES customer(user_id),
+                                PRIMARY KEY (discount_id, customer_id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
