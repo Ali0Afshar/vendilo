@@ -2,6 +2,12 @@ package ir.ac.kntu;
 
 import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.SellerDAO;
+import ir.ac.kntu.enums.SellerStatus;
+import ir.ac.kntu.enums.TextColor;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.util.Printer;
+import ir.ac.kntu.util.UserValidator;
 
 public class SellerSignUpPage extends ActionPage {
     private Seller seller;

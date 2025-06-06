@@ -5,14 +5,14 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.Address;
-import ir.ac.kntu.Customer;
-import ir.ac.kntu.HelperCustomer;
-import ir.ac.kntu.Order;
-import ir.ac.kntu.Printer;
-import ir.ac.kntu.Product;
-import ir.ac.kntu.ShoppingCart;
+import ir.ac.kntu.models.Address;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.HelperCustomer;
+import ir.ac.kntu.models.Order;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.ShoppingCart;
 import ir.ac.kntu.util.Calendar;
+import ir.ac.kntu.util.Printer;
 
 public class CustomerDAO {
     public static boolean isExistEmail(String email) {

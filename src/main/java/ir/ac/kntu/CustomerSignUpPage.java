@@ -1,6 +1,11 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.HelperCustomer;
+import ir.ac.kntu.util.Printer;
+import ir.ac.kntu.util.UserValidator;
 
 public class CustomerSignUpPage extends ActionPage {
     private Customer customer;

@@ -1,5 +1,8 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.util.Printer;
+
 public class CustomerLoginOrSignUpPage extends MenuPage {
     @Override
     public void printMenu() {

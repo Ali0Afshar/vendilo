@@ -1,4 +1,7 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
+
+import ir.ac.kntu.util.InputScanner;
+import ir.ac.kntu.util.Printer;
 
 public abstract class ActionPage implements Page {
     private int step = 0;

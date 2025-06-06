@@ -5,14 +5,14 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.Order;
-import ir.ac.kntu.OrderIssue;
-import ir.ac.kntu.Printer;
-import ir.ac.kntu.Product;
-import ir.ac.kntu.RequestStatus;
-import ir.ac.kntu.Seller;
-import ir.ac.kntu.SupportTicket;
-import ir.ac.kntu.Supporter;
+import ir.ac.kntu.enums.OrderIssue;
+import ir.ac.kntu.enums.RequestStatus;
+import ir.ac.kntu.models.Order;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.models.Supporter;
+import ir.ac.kntu.util.Printer;
 
 public class SupporterDAO {
     public static boolean isExistUsername(String username) {

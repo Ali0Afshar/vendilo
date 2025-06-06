@@ -6,6 +6,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.Transaction;
+import ir.ac.kntu.util.Printer;
+
 public class FilterTransactionPage extends ActionPage {
     private Customer customer;
     private Instant startDate;

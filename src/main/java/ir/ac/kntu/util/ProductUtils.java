@@ -1,7 +1,10 @@
-package ir.ac.kntu;
+package ir.ac.kntu.util;
 
 import java.util.Comparator;
 import java.util.List;
+
+import ir.ac.kntu.enums.SortOrder;
+import ir.ac.kntu.models.Product;
 
 public class ProductUtils {
     public static SortOrder sortProduct(List<Product> products, String sortBy) {

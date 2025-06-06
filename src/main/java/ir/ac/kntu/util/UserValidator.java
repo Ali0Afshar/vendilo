@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package ir.ac.kntu.util;
 
 public class UserValidator {
     public static boolean isValidName(String name) {

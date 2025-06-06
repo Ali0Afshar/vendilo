@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
 
 public abstract class User {
     private int id;

@@ -5,10 +5,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.Printer;
-import ir.ac.kntu.Transaction;
-import ir.ac.kntu.Wallet;
+import ir.ac.kntu.models.Transaction;
+import ir.ac.kntu.models.Wallet;
 import ir.ac.kntu.util.Calendar;
+import ir.ac.kntu.util.Printer;
 
 public class UserDAO {
     public static int addUser(String type, String password) {

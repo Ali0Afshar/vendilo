@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.util.Printer;
+
 public class SellerWalletPage extends MenuPage {
     private Seller seller;
 

@@ -1,6 +1,9 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.database.SupporterDAO;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Supporter;
+import ir.ac.kntu.util.Printer;
 
 public class SupporterLoginPage extends ActionPage {
     private Supporter supporter;

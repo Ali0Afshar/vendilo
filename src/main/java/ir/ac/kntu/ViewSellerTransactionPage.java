@@ -3,6 +3,11 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.models.Transaction;
+import ir.ac.kntu.util.Printer;
+
 public class ViewSellerTransactionPage extends MenuPage {
     private Seller seller;
     private int index = 0;

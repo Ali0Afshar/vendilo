@@ -1,4 +1,6 @@
-package ir.ac.kntu;
+package ir.ac.kntu.util;
+
+import ir.ac.kntu.enums.TextColor;
 
 public class Printer {
     private static final String RESET = "\u001B[0m";

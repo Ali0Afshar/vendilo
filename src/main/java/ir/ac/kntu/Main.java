@@ -1,19 +1,22 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.Page;
+
 public class Main {
 
     public static void main(String[] args) {
         // clear terminal
 
-        Page roleMenuPage = new RolePage();
-        roleMenuPage.handle();
+        // Page roleMenuPage = new RolePage();
+        // roleMenuPage.handle();
 
-        // clear terminal
-        InputScanner.closeScanner();
+        // // clear terminal
+        // InputScanner.closeScanner();
 
-        // Customer customer = new Customer(9, "Fatemeh", "Ebrahimi", "fatemeh.ebrahimi@example.com", "09136669911", "M@rket#C");
-        // Page customerMainMenuPage = new CustomerMainMenuPage(customer);
-        // customerMainMenuPage.handle();
+        Customer customer = new Customer(9, "Fatemeh", "Ebrahimi", "fatemeh.ebrahimi@example.com", "09136669911", "M@rket#C");
+        Page customerMainMenuPage = new CustomerMainMenuPage(customer);
+        customerMainMenuPage.handle();
 
         // Seller seller = new Seller(2, "S3ll#r2024", "Sara", "Mohammadi", "SaraStore",
         // "2345678901", "09129876543", "Isfahan", "D4E5F6", SellerStatus.APPROVED);

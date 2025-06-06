@@ -3,6 +3,16 @@ package ir.ac.kntu;
 import java.util.HashMap;
 import java.util.Map;
 
+import ir.ac.kntu.enums.DigitalProductType;
+import ir.ac.kntu.enums.ProductType;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Book;
+import ir.ac.kntu.models.Laptop;
+import ir.ac.kntu.models.Mobile;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.util.Printer;
+
 public class AddNewProductPage extends ActionPage {
     private Seller seller;
     private String productType;

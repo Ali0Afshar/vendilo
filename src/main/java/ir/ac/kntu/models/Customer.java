@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
 
 import java.util.HashMap;
 import java.util.List;

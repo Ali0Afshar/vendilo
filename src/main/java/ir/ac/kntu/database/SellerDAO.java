@@ -5,11 +5,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.Order;
-import ir.ac.kntu.Printer;
-import ir.ac.kntu.Product;
-import ir.ac.kntu.Seller;
-import ir.ac.kntu.SellerStatus;
+import ir.ac.kntu.enums.SellerStatus;
+import ir.ac.kntu.models.Order;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.util.Printer;
 
 public class SellerDAO {
     public static String getStoreTitleById(int sellerId) {

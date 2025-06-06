@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package ir.ac.kntu.enums;
 
 public enum TextColor {
     RESET("\u001B[0m"),

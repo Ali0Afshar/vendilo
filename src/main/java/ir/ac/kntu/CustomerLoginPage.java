@@ -1,6 +1,9 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.util.Printer;
 
 public class CustomerLoginPage extends ActionPage {
     private Customer customer;

@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.util.Printer;
+
 public class TicketDetailPage extends MenuPage {
     private SupportTicket ticket;
 

@@ -1,4 +1,4 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
 
 import java.security.SecureRandom;
 import java.util.List;
@@ -7,6 +7,7 @@ import java.util.Random;
 import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
+import ir.ac.kntu.enums.SellerStatus;
 
 public class Seller extends User {
     private String firstName;

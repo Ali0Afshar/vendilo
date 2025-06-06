@@ -1,5 +1,12 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.enums.OrderIssue;
+import ir.ac.kntu.enums.TextColor;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.util.Printer;
+
 public class NewTicketPage extends ActionPage {
     private Customer customer;
     private OrderIssue title;

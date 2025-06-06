@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Map;
 
 import ir.ac.kntu.database.ProductDAO;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.Printer;
 
 public class CustomerSearchPage extends ActionPage {
     private Customer customer;

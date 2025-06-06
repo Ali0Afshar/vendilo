@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.util.Printer;
+
 public class CustomerMainMenuPage extends MenuPage {
     private Customer customer;
 

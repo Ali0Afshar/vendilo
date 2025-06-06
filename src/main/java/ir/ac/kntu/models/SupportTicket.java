@@ -1,8 +1,10 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
 
 import java.time.Instant;
 
 import ir.ac.kntu.database.SupporterDAO;
+import ir.ac.kntu.enums.OrderIssue;
+import ir.ac.kntu.enums.RequestStatus;
 import ir.ac.kntu.util.Calendar;
 
 public class SupportTicket {

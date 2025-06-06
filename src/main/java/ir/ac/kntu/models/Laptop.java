@@ -1,4 +1,7 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
+
+import ir.ac.kntu.enums.DigitalProductType;
+import ir.ac.kntu.enums.ProductType;
 
 public class Laptop extends DigitalProduct {
     private String gpuModel;

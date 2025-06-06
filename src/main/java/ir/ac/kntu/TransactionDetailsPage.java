@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Transaction;
+import ir.ac.kntu.util.Printer;
+
 public class TransactionDetailsPage extends MenuPage {
     private Transaction transaction;
 

@@ -3,6 +3,12 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Order;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.Printer;
+
 public class OrderDetailPage extends MenuPage {
     private Customer customer;
     private Order order;

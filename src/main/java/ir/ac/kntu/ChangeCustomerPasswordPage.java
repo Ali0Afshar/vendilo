@@ -1,5 +1,11 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.enums.TextColor;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.util.Printer;
+import ir.ac.kntu.util.UserValidator;
+
 public class ChangeCustomerPasswordPage extends ActionPage {
     private Customer customer;
     private String password;

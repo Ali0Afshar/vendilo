@@ -5,14 +5,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import ir.ac.kntu.Book;
-import ir.ac.kntu.DigitalProduct;
-import ir.ac.kntu.DigitalProductType;
-import ir.ac.kntu.Laptop;
-import ir.ac.kntu.Mobile;
-import ir.ac.kntu.Printer;
-import ir.ac.kntu.Product;
-import ir.ac.kntu.ProductType;
+import ir.ac.kntu.enums.DigitalProductType;
+import ir.ac.kntu.enums.ProductType;
+import ir.ac.kntu.models.Book;
+import ir.ac.kntu.models.DigitalProduct;
+import ir.ac.kntu.models.Laptop;
+import ir.ac.kntu.models.Mobile;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.Printer;
 
 public class ProductDAO {
     public static List<Product> searchProducts(Map<String, Object> params) {

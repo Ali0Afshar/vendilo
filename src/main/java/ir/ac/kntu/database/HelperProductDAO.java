@@ -5,8 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import ir.ac.kntu.Printer;
-import ir.ac.kntu.Product;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.Printer;
 
 public class HelperProductDAO {
     

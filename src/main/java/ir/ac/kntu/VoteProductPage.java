@@ -1,5 +1,11 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.enums.TextColor;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.Printer;
+
 public class VoteProductPage extends ActionPage {
     private Customer customer;
     private Product product;

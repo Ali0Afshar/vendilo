@@ -3,6 +3,12 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.enums.TextColor;
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.Printer;
+
 public class ProductDetailPage extends MenuPage {
     private Customer customer;
     private Product product;

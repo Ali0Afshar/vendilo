@@ -1,4 +1,7 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
+
+import ir.ac.kntu.util.InputScanner;
+import ir.ac.kntu.util.Printer;
 
 public abstract class MenuPage implements Page {
     private boolean running = true;

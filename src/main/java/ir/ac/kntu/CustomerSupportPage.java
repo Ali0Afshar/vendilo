@@ -3,6 +3,11 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.util.Printer;
+
 public class CustomerSupportPage extends MenuPage {
     private Customer customer;
     private int index = 0;

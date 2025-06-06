@@ -3,6 +3,12 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.enums.RequestStatus;
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.models.Supporter;
+import ir.ac.kntu.util.Printer;
+
 public class SupporterTicketDetailPage extends MenuPage {
     private Supporter supporter;
     private SupportTicket ticket;

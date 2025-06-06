@@ -1,5 +1,10 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.enums.TextColor;
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.util.Printer;
+
 public class WalletWithdrawalPage extends ActionPage {
     private Seller seller;
     private double amount;

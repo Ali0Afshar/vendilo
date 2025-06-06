@@ -1,8 +1,9 @@
-package ir.ac.kntu;
+package ir.ac.kntu.models;
 
 import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.HelperProductDAO;
 import ir.ac.kntu.database.SellerDAO;
+import ir.ac.kntu.enums.ProductType;
 
 public abstract class Product {
     private int id;

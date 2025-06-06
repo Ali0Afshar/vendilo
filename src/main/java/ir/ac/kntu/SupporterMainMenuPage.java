@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Supporter;
+import ir.ac.kntu.util.Printer;
+
 public class SupporterMainMenuPage extends MenuPage {
     private Supporter supporter;
 

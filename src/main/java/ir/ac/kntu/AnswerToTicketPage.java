@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.models.ActionPage;
+import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.util.Printer;
+
 public class AnswerToTicketPage extends ActionPage {
     private SupportTicket ticket;
     private int supporterId;
