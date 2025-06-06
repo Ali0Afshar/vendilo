@@ -3,6 +3,7 @@ package ir.ac.kntu.database;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import ir.ac.kntu.Book;
 import ir.ac.kntu.DigitalProduct;
@@ -14,7 +15,7 @@ import ir.ac.kntu.Product;
 import ir.ac.kntu.ProductType;
 
 public class ProductDAO {
-    public static List<Product> searchProducts(String type, String name, double minPrice, double maxPrice) {
+    public static List<Product> searchProducts(Map<String, Object> params) {
         List<Product> results = new ArrayList<>();
 
         String sql = """
@@ -23,12 +24,19 @@ public class ProductDAO {
                     AND (? IS NULL OR name LIKE ?)
                     AND price >= ?
                     AND (? = -1 OR price <= ?)
+                    AND average_rating >= ?
+                    AND (? = -1 OR average_rating <= ?)
                 """;
 
         try (Connection connection = Database.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
 
-            type = findType(type);
+            String type = findType((String) params.get("type"));
+            String name = (String) params.get("type");
+            double minPrice = (double) params.get("minPrice");
+            double maxPrice = (double) params.get("maxPrice");
+            double minAverageRating = (double) params.get("minAverageRating");
+            double maxAverageRating = (double) params.get("maxAverageRating");
             statement.setString(1, type);
             statement.setString(2, type);
             statement.setString(3, name);
@@ -36,6 +44,9 @@ public class ProductDAO {
             statement.setDouble(5, minPrice);
             statement.setDouble(6, maxPrice);
             statement.setDouble(7, maxPrice);
+            statement.setDouble(8, minAverageRating);
+            statement.setDouble(9, maxAverageRating);
+            statement.setDouble(10, maxAverageRating);
 
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {

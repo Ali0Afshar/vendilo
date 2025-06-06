@@ -1,19 +1,18 @@
 package ir.ac.kntu;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import ir.ac.kntu.database.ProductDAO;
 
 public class CustomerSearchPage extends ActionPage {
     private Customer customer;
-    private String productType;
-    private String productName;
-    private double minPrice;
-    private double maxPrice;
+    private Map<String, Object> params = new HashMap<>();
 
     private List<Product> products;
 
-    private final int STEP_COUNT = 4;
+    private final int STEP_COUNT = 6;
 
     public CustomerSearchPage(Customer customer) {
         this.customer = customer;
@@ -39,6 +38,8 @@ public class CustomerSearchPage extends ActionPage {
             case 1 -> Printer.typeText("Enter product name: ");
             case 2 -> Printer.typeText("Enter min price: ");
             case 3 -> Printer.typeText("Enter max price: ");
+            case 4 -> Printer.typeText("Enter min average rating: ");
+            case 5 -> Printer.typeText("Enter max average rating: ");
             default -> {
             }
         }
@@ -51,6 +52,8 @@ public class CustomerSearchPage extends ActionPage {
             case 1 -> handleProductName(input);
             case 2 -> handleStartingPrice(input);
             case 3 -> handleEndingPrice(input);
+            case 4 -> handleMinRating(input);
+            case 5 -> handleMaxRating(input);
             default -> {
             }
         }
@@ -58,14 +61,14 @@ public class CustomerSearchPage extends ActionPage {
 
     private void handleProductType(String input) {
         if (input.isEmpty()) {
-            productType = null;
+            params.put("type", null);
             nextStep();
             return;
         }
 
         for (AllProductType allProductTypeValue : AllProductType.values()) {
             if (input.equalsIgnoreCase(allProductTypeValue.name())) {
-                productType = input;
+                params.put("type", input);
                 nextStep();
                 return;
             }
@@ -76,30 +79,31 @@ public class CustomerSearchPage extends ActionPage {
 
     private void handleProductName(String input) {
         if (input.isEmpty()) {
-            productName = null;
+            params.put("name", null);
             nextStep();
             return;
         }
 
-        productName = input;
+        params.put("name", input);
         nextStep();
     }
 
     private void handleStartingPrice(String input) {
         if (input.isEmpty()) {
-            minPrice = 0;
+            params.put("minPrice", 0.0);
             nextStep();
             return;
         }
 
         try {
-            minPrice = Double.parseDouble(input);
+            double minPrice = Double.parseDouble(input);
 
             if (minPrice < 0) {
                 Printer.printError("The price can't be less than zero.");
                 return;
             }
 
+            params.put("minPrice", minPrice);
             nextStep();
         } catch (NumberFormatException e) {
             Printer.printError("The price must be number.");
@@ -108,22 +112,75 @@ public class CustomerSearchPage extends ActionPage {
 
     private void handleEndingPrice(String input) {
         if (input.isEmpty()) {
-            maxPrice = -1;
+            params.put("maxPrice", -1.0);
             nextStep();
             return;
         }
 
         try {
-            maxPrice = Double.parseDouble(input);
+            double maxPrice = Double.parseDouble(input);
 
-            if (maxPrice < minPrice) {
+            if (maxPrice < (double) params.get("minPrice")) {
                 Printer.printError("The max price can't be less than min price.");
                 return;
             }
 
+            params.put("maxPrice", maxPrice);
             nextStep();
         } catch (NumberFormatException e) {
             Printer.printError("The price must be number.");
+        }
+    }
+
+    private void handleMinRating(String input) {
+        if (input.isEmpty()) {
+            params.put("minAverageRating", 0.0);
+            nextStep();
+            return;
+        }
+
+        try {
+            double minAverageRating = Double.parseDouble(input);
+
+            if (minAverageRating < 0) {
+                Printer.printError("The average rating can't be less than zero.");
+                return;
+            }
+            if (minAverageRating > 5) {
+                Printer.printError("The average rating can't be more than 5.");
+                return;
+            }
+
+            params.put("minAverageRating", minAverageRating);
+            nextStep();
+        } catch (NumberFormatException e) {
+            Printer.printError("The average rating must be number.");
+        }
+    }
+
+    private void handleMaxRating(String input) {
+        if (input.isEmpty()) {
+            params.put("maxAverageRating", -1.0);
+            nextStep();
+            return;
+        }
+
+        try {
+            double maxAverageRating = Double.parseDouble(input);
+
+            if (maxAverageRating < (double) params.get("minAverageRating")) {
+                Printer.printError("The max average rating can't be less than min average rating.");
+                return;
+            }
+            if (maxAverageRating > 5) {
+                Printer.printError("The average rating can't be more than 5.");
+                return;
+            }
+
+            params.put("maxAverageRating", maxAverageRating);
+            nextStep();
+        } catch (NumberFormatException e) {
+            Printer.printError("The average rating must be number.");
         }
     }
 
@@ -134,7 +191,7 @@ public class CustomerSearchPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        products = ProductDAO.searchProducts(productType, productName, minPrice, maxPrice);
+        products = ProductDAO.searchProducts(params);
         return true;
     }
 
