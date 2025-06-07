@@ -41,6 +41,8 @@ public class CustomerOrdersPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
+            case "Previous" -> index -= MAX_ORDER_COUNT_DISPLAY;
+            case "Next" -> index += MAX_ORDER_COUNT_DISPLAY;
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
