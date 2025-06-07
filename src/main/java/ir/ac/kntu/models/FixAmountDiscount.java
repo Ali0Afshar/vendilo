@@ -33,4 +33,10 @@ public class FixAmountDiscount extends DiscountCode {
         return super.display() +
                 "\nAmount: " + discountAmount + " dollars";
     }
+
+    @Override
+    public String getDetail() {
+        return super.getDetail() +
+        "\nAmount: " + discountAmount + " dollars"  ;
+    }
 }

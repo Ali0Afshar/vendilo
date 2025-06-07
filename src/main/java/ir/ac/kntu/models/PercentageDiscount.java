@@ -33,4 +33,10 @@ public class PercentageDiscount extends DiscountCode {
         return super.display() +
                 "\nAmount: " + discountPercentage + " percent";
     }
+
+    @Override
+    public String getDetail() {
+        return super.getDetail() +
+        "\nAmount: " + discountPercentage + " percent";
+    }
 }

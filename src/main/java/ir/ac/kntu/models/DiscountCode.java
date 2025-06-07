@@ -56,5 +56,17 @@ public abstract class DiscountCode {
         return "Code: " + code;
     }
 
+    public String getDetail() {
+        String detail = "";
+
+        if (!isUnlimited && count == 0) {
+            detail += "This discount code is not available\n";
+        }
+
+        detail += "Code: " + code;
+
+        return detail;
+    }
+
     public abstract double calculateAmount(double amount);
 }
