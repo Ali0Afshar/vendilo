@@ -55,12 +55,19 @@ public class ShoppingPage extends MenuPage {
         int optionsIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionsIndex)) {
+            case "Add discount code" -> {
+                ApplyDiscountPage applyDiscountPage = new ApplyDiscountPage(customer, cartPrice);
+                applyDiscountPage.handle();
+                cartPrice = applyDiscountPage.getAmount();
+                customer.getShoppingCart().setTotalPrice(cartPrice);
+            }
             case "Buy" -> {
                 handleBuyOption();
                 fillOptions();
             }
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
+            default -> {}
         }
     }
 
@@ -91,6 +98,7 @@ public class ShoppingPage extends MenuPage {
         options.clear();
 
         if (!products.isEmpty()) {
+            options.add("Add discount code");
             options.add("Buy");
         }
 
