@@ -115,13 +115,13 @@ public class Customer extends User {
             CustomerDAO.reduceProductCount(productId, productCount);
         }
 
-        addSellerTransactions();
+        sellerBuy();
 
         shoppingCart.clear();
         orders = null;
     }
 
-    private void addSellerTransactions() {
+    private void sellerBuy() {
         Map<Integer, Double> sellersAmount = new HashMap<>();
         for (Product product : shoppingCart.getProducts()) {
             int sellerId = product.getSellerId();
@@ -137,7 +137,9 @@ public class Customer extends User {
 
         for (int sellerId : sellersAmount.keySet()) {
             Seller seller = SellerDAO.getSellerById(sellerId);
-            seller.getWallet().addTransaction(sellersAmount.get(sellerId) * seller.getSellerShare());
+            double amount = sellersAmount.get(sellerId) * seller.getSellerShare();
+            seller.getWallet().addTransaction(amount);
+            seller.getWallet().increaseBalance(amount);
         }
     }
 
