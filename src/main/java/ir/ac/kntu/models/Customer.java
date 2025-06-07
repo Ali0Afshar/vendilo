@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import ir.ac.kntu.database.CustomerDAO;
+import ir.ac.kntu.database.DiscountCodeDAO;
 import ir.ac.kntu.database.HelperCustomerDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
@@ -43,6 +44,10 @@ public class Customer extends User {
         }
 
         return addresses;
+    }
+
+    public List<DiscountCode> getDiscountCodes() {
+        return DiscountCodeDAO.getDiscountCodeByCustomerId(getId());
     }
 
     public List<Order> getOrders() {
