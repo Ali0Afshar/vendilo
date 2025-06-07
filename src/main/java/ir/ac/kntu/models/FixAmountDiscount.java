@@ -21,11 +21,11 @@ public class FixAmountDiscount extends DiscountCode {
 
     @Override
     public double calculateAmount(double amount) {
-        if (amount >= discountAmount * 10) {
-            return amount - discountAmount;
+        if (amount < discountAmount * 10) {
+            throw new IllegalArgumentException("The amount must be greater than ten times the discount amount");
         }
 
-        return amount;
+        return amount - discountAmount;
     }
 
     @Override

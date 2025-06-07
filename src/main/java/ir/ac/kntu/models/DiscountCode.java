@@ -31,7 +31,7 @@ public abstract class DiscountCode {
 
     public double applyDiscount(int customerId, double amount) throws IllegalArgumentException {
         if (!isEligible(customerId)) {
-            throw new IllegalArgumentException("The customer does not have access to this code");
+            throw new IllegalArgumentException("You does not have access to this code");
         }
 
         if (!isAvailable()) {
