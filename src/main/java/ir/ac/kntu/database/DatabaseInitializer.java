@@ -367,6 +367,7 @@ public class DatabaseInitializer {
                                 code TEXT UNIQUE NOT NULL,
                                 count INTEGER DEFAULT 0,
                                 is_global BOOLEAN NOT NULL DEFAULT 0,
+                                is_unlimited BOOLEAN NOT NULL DEFAULT 0,
                                 type TEXT CHECK(type IN ('PERCENTAGE', 'FIXED_AMOUNT')) NOT NULL,
                                 amount REAL NOT NULL);""");
                 }
