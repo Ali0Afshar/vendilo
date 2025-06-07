@@ -5,9 +5,9 @@ import java.util.List;
 public class PercentageDiscount extends DiscountCode {
     private double discountPercentage;
 
-    public PercentageDiscount(String code, int count, boolean isGlobal, List<Integer> eligiblesCustomers,
-            double discountPercentage) {
-        super(code, count, isGlobal, eligiblesCustomers);
+    public PercentageDiscount(String code, int count, boolean isGlobal, boolean isUnlimited,
+            List<Integer> eligiblesCustomers, double discountPercentage) {
+        super(code, count, isGlobal, isUnlimited, eligiblesCustomers);
         setDiscountPercentage(discountPercentage);
     }
 
@@ -26,5 +26,11 @@ public class PercentageDiscount extends DiscountCode {
     @Override
     public double calculateAmount(double amount) {
         return amount - (amount * discountPercentage / 100);
+    }
+
+    @Override
+    public String display() {
+        return super.display() +
+                "\nAmount: " + discountPercentage + " percent";
     }
 }

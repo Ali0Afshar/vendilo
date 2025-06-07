@@ -5,9 +5,9 @@ import java.util.List;
 public class FixAmountDiscount extends DiscountCode {
     private double discountAmount;
 
-    public FixAmountDiscount(String code, int count, boolean isGlobal, List<Integer> eligiblesCustomers,
-            double discountAmount) {
-        super(code, count, isGlobal, eligiblesCustomers);
+    public FixAmountDiscount(String code, int count, boolean isGlobal, boolean isUnlimited,
+            List<Integer> eligiblesCustomers, double discountAmount) {
+        super(code, count, isGlobal, isUnlimited, eligiblesCustomers);
         setDiscountAmount(discountAmount);
     }
 
@@ -18,7 +18,7 @@ public class FixAmountDiscount extends DiscountCode {
 
         this.discountAmount = discountAmount;
     }
-    
+
     @Override
     public double calculateAmount(double amount) {
         if (amount >= discountAmount * 10) {
@@ -26,5 +26,11 @@ public class FixAmountDiscount extends DiscountCode {
         }
 
         return amount;
+    }
+
+    @Override
+    public String display() {
+        return super.display() +
+                "\nAmount: " + discountAmount + " dollars";
     }
 }
