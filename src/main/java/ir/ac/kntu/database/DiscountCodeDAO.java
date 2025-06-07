@@ -65,4 +65,15 @@ public class DiscountCodeDAO {
 
         return customers;
     }
+
+    public static void reduceCount(int id) {
+        String sql = "UPDATE discount_code SET count = count - 1 WHERE id = ? AND count > 0";
+        try (Connection connection = Database.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            Printer.printError("reduceCount -> " + e.getMessage());
+        }
+    }
 }
