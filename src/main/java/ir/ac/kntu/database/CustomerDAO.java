@@ -343,7 +343,7 @@ public class CustomerDAO {
 
         try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setInt(1, customer.getId());
-            stmt.setDouble(2, customer.getShoppingCart().getTotalPrice());
+            stmt.setDouble(2, customer.getShoppingCart().getTotalPrice(customer.isSubscription()));
             stmt.setDouble(3, customer.getShoppingCart().getShippingCost(address, customer.isSubscription()));
             stmt.setString(4, Calendar.now().toString());
 

@@ -26,7 +26,13 @@ public class ProductDetailPage extends MenuPage {
     public void printMenu() {
         String title = "Product";
         String message = "Choice Option";
-        String description = product.getProductDetail();
+        String description;
+
+        if (customer.isSubscription()) {
+            description = product.getDetailForSubscribers();
+        } else {
+            description = product.getProductDetail();
+        }
 
         if (product.getCount() < 1) {
             description += "\nOut of stock";

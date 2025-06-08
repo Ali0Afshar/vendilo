@@ -23,7 +23,7 @@ public class ShoppingPage extends MenuPage {
         this.customer = customer;
         this.selectedAddress = selectedAddress;
         products = customer.getShoppingCart().getProducts();
-        cartPrice = customer.getShoppingCart().getTotalPrice();
+        cartPrice = customer.getShoppingCart().getTotalPrice(customer.isSubscription());
         shippingPrice = customer.getShoppingCart().getShippingCost(selectedAddress, customer.isSubscription());
         fillOptions();
     }

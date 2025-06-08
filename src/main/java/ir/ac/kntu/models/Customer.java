@@ -116,7 +116,7 @@ public class Customer extends User {
     }
 
     public void buy(Address address) {
-        double totalAmount = shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address, isSubscription());
+        double totalAmount = shoppingCart.getTotalPrice(isSubscription()) + shoppingCart.getShippingCost(address, isSubscription());
         wallet.reduceAmount(totalAmount);
 
         CustomerDAO.addOrder(this, address);

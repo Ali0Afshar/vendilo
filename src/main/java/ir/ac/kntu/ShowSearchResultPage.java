@@ -84,7 +84,11 @@ public class ShowSearchResultPage extends MenuPage {
         options.clear();
 
         for (int i = index; i < products.size() && i < index + MAX_PRODUCT_COUNT_DISPLAY; i++) {
-            options.add(products.get(i).displayProduct());
+            if (customer.isSubscription()) {
+                options.add(products.get(i).displayForSubscribers());
+            } else {
+                options.add(products.get(i).displayProduct());
+            }
         }
 
         options.add("Sort by price");

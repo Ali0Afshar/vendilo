@@ -22,7 +22,7 @@ public class CustomerShoppingCartPage extends MenuPage {
     public CustomerShoppingCartPage(Customer customer) {
         this.customer = customer;
         products = customer.getShoppingCart().getProducts();
-        totalPrice = customer.getShoppingCart().getTotalPrice();
+        totalPrice = customer.getShoppingCart().getTotalPrice(customer.isSubscription());
         fillOptions();
     }
 
@@ -56,7 +56,7 @@ public class CustomerShoppingCartPage extends MenuPage {
                 Product selectedProduct = products.get(index + optionIndex);
                 new ProductDetailPageInShoppingCart(customer, selectedProduct).handle();
                 products = ProductDAO.getShoppingCartProduct(customer.getId());
-                totalPrice = customer.getShoppingCart().getTotalPrice();
+                totalPrice = customer.getShoppingCart().getTotalPrice(customer.isSubscription());
             }
         }
 

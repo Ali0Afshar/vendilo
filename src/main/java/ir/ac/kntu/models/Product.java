@@ -87,8 +87,22 @@ public abstract class Product {
     public String displayProduct() {
         String info = "Name: " + name +
                 "\nProduct type: " + type.name() +
-                "\nPrice: " + price +
-                " | Average rating out of " + voteCount + " votes: " + averageRating;
+                "\nAverage rating out of " + voteCount + " votes: " + averageRating +
+                "\nPrice: " + price;
+
+        if (count == 0) {
+            info += "\nOut of stock";
+        }
+
+        return info;
+    }
+
+    public String displayForSubscribers() {
+        String info = "Name: " + name +
+        "\nProduct type: " + type.name() +
+        "\nAverage rating out of " + voteCount + " votes: " + averageRating +
+        "\nPrice: " + price + 
+        "\nVendilo plus discount price: " + price * (1 - (VendiloPlus.getPRODUCT_DISCOUNTS_PERCENTAGE() / 100));
 
         if (count == 0) {
             info += "\nOut of stock";
@@ -107,16 +121,30 @@ public abstract class Product {
 
         return "Product type: " + type.name() +
                 "\nname: " + name +
+                "\nAverage rating out of " + voteCount + " votes: " + averageRating +
+                "\nstore name: " + storeName +
+                "\nstore state: " + storeState +
+                "\nPrice: " + price;
+    }
+
+    public String getDetailForSubscribers() {
+        String storeName = SellerDAO.getStoreTitleById(sellerId);
+        String storeState = SellerDAO.getStoreStateById(sellerId);
+
+        return "Product type: " + type.name() +
+                "\nname: " + name +
+                "\nAverage rating out of " + voteCount + " votes: " + averageRating +
+                "\nstore name: " + storeName +
+                "\nstore state: " + storeState +
                 "\nPrice: " + price +
-                " | Average rating out of " + voteCount + " votes: " + averageRating +
-                "\nstore name: " + storeName + " | store state: " + storeState;
+                "\nVendilo plus discount price: " + price * (1 - (VendiloPlus.getPRODUCT_DISCOUNTS_PERCENTAGE() / 100));
     }
 
     public String getProductDetailForSeller() {
         return "Product type: " + type.name() +
                 "\nname: " + name +
                 "\nPrice: " + price +
-                " | Average rating out of " + voteCount + " votes: " + averageRating +
+                "\nAverage rating out of " + voteCount + " votes: " + averageRating +
                 "\nCount: " + count;
     }
 
