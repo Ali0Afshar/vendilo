@@ -10,6 +10,8 @@ import ir.ac.kntu.database.HelperCustomerDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
 import ir.ac.kntu.database.VendiloPlusDAO;
+import ir.ac.kntu.enums.SubscriptionPlan;
+import ir.ac.kntu.util.Calendar;
 
 public class Customer extends User {
     private String firstName;
@@ -217,5 +219,14 @@ public class Customer extends User {
     public void newTicket(SupportTicket ticket) {
         HelperCustomerDAO.addSupportTicket(getId(), ticket);
         tickets = null;
+    }
+
+    public void buySubscription(SubscriptionPlan plan) {
+        wallet.reduceAmount(plan.getPrice());
+
+        subscription = new VendiloPlus(Calendar.now(), plan);
+        VendiloPlusDAO.addOrUpdateVendiloPlus(getId(), subscription);
+
+        wallet.addTransaction(plan.getPrice());
     }
 }
