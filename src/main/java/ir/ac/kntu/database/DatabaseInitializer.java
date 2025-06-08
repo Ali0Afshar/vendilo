@@ -394,4 +394,23 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createVendiloPlusTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE vendilo_plus (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                customer_id INTEGER NOT NULL,
+                                start_date TEXT NOT NULL,
+                                end_date TEXT NOT NULL,
+                                subscription_plan TEXT NOT NULL,
+                                FOREIGN KEY (customer_id) REFERENCES customer(user_id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
