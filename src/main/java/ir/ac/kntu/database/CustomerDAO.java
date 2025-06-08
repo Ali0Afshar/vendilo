@@ -306,19 +306,19 @@ public class CustomerDAO {
         return false;
     }
 
-    public static void addOrder(int customerId, ShoppingCart cart, Address address) {
+    public static void addOrder(Customer customer, Address address) {
         Connection conn = null;
         try {
             conn = Database.getConnection();
             conn.setAutoCommit(false);
 
-            int orderId = insertOrder(conn, customerId, cart, address);
+            int orderId = insertOrder(conn, customer, address);
             if (orderId == -1) {
                 conn.rollback();
                 return;
             }
 
-            insertOrderItems(conn, orderId, cart);
+            insertOrderItems(conn, orderId, customer.getShoppingCart());
 
             conn.commit();
         } catch (SQLException e) {
@@ -332,7 +332,7 @@ public class CustomerDAO {
         }
     }
 
-    private static int insertOrder(Connection conn, int customerId, ShoppingCart cart, Address address)
+    private static int insertOrder(Connection conn, Customer customer, Address address)
             throws SQLException {
         String sql = """
                 INSERT INTO `order` (
@@ -342,9 +342,9 @@ public class CustomerDAO {
                 """;
 
         try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            stmt.setInt(1, customerId);
-            stmt.setDouble(2, cart.getTotalPrice());
-            stmt.setDouble(3, cart.getShippingCost(address));
+            stmt.setInt(1, customer.getId());
+            stmt.setDouble(2, customer.getShoppingCart().getTotalPrice());
+            stmt.setDouble(3, customer.getShoppingCart().getShippingCost(address, customer.isSubscription()));
             stmt.setString(4, Calendar.now().toString());
 
             stmt.setString(5, address.getTitle());

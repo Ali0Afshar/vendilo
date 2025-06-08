@@ -42,17 +42,26 @@ public class ShoppingCart {
         this.totalPrice = totalPrice;
     }
 
-    public double getShippingCost(Address address) {
+    public double getShippingCost(Address address, boolean isSubscription) {
         if (shippingCost == -1) {
             for (Product product : products) {
                 String sellerState = product.getSellerState();
                 if (!sellerState.equalsIgnoreCase(address.getState())) {
-                    shippingCost = NORMAL_SHIPPING_COST;
+                    if (isSubscription) {
+                        shippingCost = VendiloPlus.getNORMAL_SHIPPING_COST_FACTOR() * NORMAL_SHIPPING_COST;
+                    } else {
+                        shippingCost = NORMAL_SHIPPING_COST;
+                    }
+
                     return shippingCost;
                 }
             }
 
-            shippingCost = NORMAL_SHIPPING_COST / 3;
+            if (isSubscription) {
+                shippingCost = 0;
+            } else {
+                shippingCost = NORMAL_SHIPPING_COST / 3;
+            }
         }
 
         return shippingCost;

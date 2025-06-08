@@ -114,10 +114,11 @@ public class Customer extends User {
     }
 
     public void buy(Address address) {
-        wallet.reduceAmount(shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
+        double totalAmount = shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address, isSubscription());
+        wallet.reduceAmount(totalAmount);
 
-        CustomerDAO.addOrder(getId(), shoppingCart, address);
-        double amount = -1 * (shoppingCart.getTotalPrice() + shoppingCart.getShippingCost(address));
+        CustomerDAO.addOrder(this, address);
+        double amount = -1 * totalAmount;
         wallet.addTransaction(amount);
 
         for (Product product : shoppingCart.getProducts()) {
