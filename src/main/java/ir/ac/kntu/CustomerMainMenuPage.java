@@ -14,8 +14,8 @@ public class CustomerMainMenuPage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Main Menu";
-        String[] options = { "Search", "Shopping cart", "Addresses", "Wallet", "Orders", "Discount code", "Setting", "Support", "Back",
-                "Exit" };
+        String[] options = { "Search", "Shopping cart", "Addresses", "Wallet", "Orders", "Vendilo plus",
+                "Discount code", "Setting", "Support", "Back", "Exit" };
         String message = "Choice option";
 
         Printer.printMenu(title, options, message);
@@ -29,6 +29,7 @@ public class CustomerMainMenuPage extends MenuPage {
             case ADDRESSES -> new CustomerAddressesPage(customer).handle();
             case WALLET -> new CustomerWalletPage(customer).handle();
             case ORDERS -> new CustomerOrdersPage(customer).handle();
+            case VENDILO_PLUS -> new VendiloPlusPage(customer).handle();
             case DISCOUNT_CODE -> new CustomerDiscountCodePage(customer).handle();
             case SETTING -> new CustomerSettingPage(customer).handle();
             case SUPPORT -> new CustomerSupportPage(customer).handle();
@@ -41,5 +42,5 @@ public class CustomerMainMenuPage extends MenuPage {
 }
 
 enum MainMenuOption {
-    SEARCH, SHOPPING_CART, ADDRESSES, WALLET, ORDERS, DISCOUNT_CODE, SETTING, SUPPORT, BACK, EXIT
+    SEARCH, SHOPPING_CART, ADDRESSES, WALLET, ORDERS, VENDILO_PLUS, DISCOUNT_CODE, SETTING, SUPPORT, BACK, EXIT
 }
