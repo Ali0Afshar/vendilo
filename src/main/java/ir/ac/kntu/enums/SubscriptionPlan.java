@@ -1,5 +1,7 @@
 package ir.ac.kntu.enums;
 
+import ir.ac.kntu.models.VendiloPlus;
+
 public enum SubscriptionPlan {
     ONE_MONTH(10, 1, "1 Month"),
     THREE_MONTHS(28, 3, "3 Months"),
@@ -25,5 +27,15 @@ public enum SubscriptionPlan {
 
     public String getFormattedDuration() {
         return formattedDuration;
+    }
+
+    public String getDetails() {
+        return "Plan: " + formattedDuration +
+        "\nPrice: " + price +
+        "\n----------------------------------" +
+        "\n" + VendiloPlus.getPRODUCT_DISCOUNTS_PERCENTAGE() + "% discount on all products" +
+        "\n" + String.format("%.2f", 100 * (1 - VendiloPlus.getNORMAL_SHIPPING_COST_FACTOR())) +
+        "% discount on regular shipping costs" +
+        "\n" + "Free shipping for orders in the same state";
     }
 }
