@@ -38,6 +38,18 @@ public class VendiloPlus {
         return NORMAL_SHIPPING_COST_FACTOR;
     }
 
+    public Instant getStartDate() {
+        return startDate;
+    }
+
+    public Instant getEndDate() {
+        return endDate;
+    }
+
+    public SubscriptionPlan getPlan() {
+        return plan;
+    }
+
     public boolean isActive() {
         return Calendar.now().isBefore(endDate);
     }

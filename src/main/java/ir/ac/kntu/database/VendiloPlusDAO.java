@@ -14,13 +14,13 @@ public class VendiloPlusDAO {
 
         try (Connection connection = Database.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
-            
+
             statement.setInt(1, customerId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
                 String end = resultSet.getString("end_date");
                 Instant endDate = Instant.parse(end);
-                
+
                 if (Calendar.now().isAfter(endDate)) {
                     return null;
                 }
@@ -36,5 +36,55 @@ public class VendiloPlusDAO {
         }
 
         return null;
+    }
+
+    public static boolean addOrUpdateVendiloPlus(int customerId, VendiloPlus vendiloPlus) {
+        String selectSql = "SELECT COUNT(*) FROM vendilo_plus WHERE customer_id = ?";
+
+        try (Connection connection = Database.getConnection();
+                PreparedStatement selectStmt = connection.prepareStatement(selectSql)) {
+
+            selectStmt.setInt(1, customerId);
+            try (ResultSet rs = selectStmt.executeQuery()) {
+                rs.next();
+                int count = rs.getInt(1);
+
+                if (count > 0) {
+                    return updateSubscription(connection, customerId, vendiloPlus);
+                } else {
+                    return insertSubscription(connection, customerId, vendiloPlus);
+                }
+            }
+        } catch (SQLException e) {
+            Printer.printError("addOrUpdateVendiloPlus -> " + e.getMessage());
+        }
+
+        return false;
+    }
+
+    private static boolean updateSubscription(Connection connection, int customerId, VendiloPlus vendiloPlus)
+            throws SQLException {
+        String updateSql = "UPDATE vendilo_plus SET start_date = ?, end_date = ?, subscription_plan = ? WHERE customer_id = ?";
+
+        try (PreparedStatement updateStmt = connection.prepareStatement(updateSql)) {
+            updateStmt.setString(1, vendiloPlus.getStartDate().toString());
+            updateStmt.setString(2, vendiloPlus.getEndDate().toString());
+            updateStmt.setString(3, vendiloPlus.getPlan().name().toLowerCase());
+            updateStmt.setInt(4, customerId);
+            return updateStmt.executeUpdate() > 0;
+        }
+    }
+
+    private static boolean insertSubscription(Connection connection, int customerId, VendiloPlus vendiloPlus)
+            throws SQLException {
+        String insertSql = "INSERT INTO vendilo_plus (customer_id, start_date, end_date, subscription_plan) VALUES (?, ?, ?, ?)";
+
+        try (PreparedStatement insertStmt = connection.prepareStatement(insertSql)) {
+            insertStmt.setInt(1, customerId);
+            insertStmt.setString(2, vendiloPlus.getStartDate().toString());
+            insertStmt.setString(3, vendiloPlus.getEndDate().toString());
+            insertStmt.setString(4, vendiloPlus.getPlan().name().toLowerCase());
+            return insertStmt.executeUpdate() > 0;
+        }
     }
 }
