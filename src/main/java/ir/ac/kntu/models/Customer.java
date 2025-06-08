@@ -9,6 +9,7 @@ import ir.ac.kntu.database.DiscountCodeDAO;
 import ir.ac.kntu.database.HelperCustomerDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
+import ir.ac.kntu.database.VendiloPlusDAO;
 
 public class Customer extends User {
     private String firstName;
@@ -18,6 +19,7 @@ public class Customer extends User {
 
     private ShoppingCart shoppingCart;
     private Wallet wallet;
+    private VendiloPlus subscription;
 
     private List<Address> addresses;
     private List<Order> orders;
@@ -30,8 +32,17 @@ public class Customer extends User {
         this.email = email;
         this.phoneNumber = phoneNumber;
 
-        shoppingCart = new ShoppingCart(getId());
-        wallet = UserDAO.createWalletIfNotExists(getId());
+        shoppingCart = new ShoppingCart(id);
+        wallet = UserDAO.createWalletIfNotExists(id);
+        subscription = VendiloPlusDAO.getSubscriptionById(id);
+    }
+
+    public boolean isSubscription() {
+        return subscription != null && subscription.isActive();
+    }
+
+    public VendiloPlus getSubscription() {
+        return subscription;
     }
 
     public Wallet getWallet() {
