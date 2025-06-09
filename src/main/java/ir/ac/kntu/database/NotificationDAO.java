@@ -1,0 +1,69 @@
+package ir.ac.kntu.database;
+
+import java.sql.*;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+import ir.ac.kntu.enums.NotificationType;
+import ir.ac.kntu.models.Notification;
+import ir.ac.kntu.util.Printer;
+
+public class NotificationDAO {
+    public static List<Notification> getAllByCustomer(int customerId) {
+        List<Notification> notifications = new ArrayList<>();
+        
+        String sql = """
+            SELECT id, customer_id, type, title, body, target_id, created_at, is_read
+            FROM notification
+            WHERE customer_id = ?
+            ORDER BY created_at DESC""";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, customerId);
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                Notification notification = new Notification(
+                    rs.getInt("id"),
+                    rs.getInt("customer_id"),
+                    NotificationType.valueOf(rs.getString("type").toUpperCase()),
+                    rs.getString("title"),
+                    rs.getString("body"),
+                    rs.wasNull() ? null : rs.getInt("target_id"),
+                    Instant.parse(rs.getString("created_at")),
+                    rs.getBoolean("is_read"));
+
+                notifications.add(notification);
+            }
+        } catch (SQLException e) {
+            Printer.printError("getAllByCustomer -> " + e.getMessage());
+        }
+
+        return notifications;
+    }
+
+    public static int countUnread(int customerId) {
+        String sql = """
+            SELECT COUNT(*) AS unread_count
+            FROM notification
+            WHERE customer_id = ? AND is_read = 0""";
+    
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    
+            stmt.setInt(1, customerId);
+    
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("unread_count");
+            }
+        } catch (SQLException e) {
+            Printer.printError("countUnread -> " + e.getMessage());
+        }
+    
+        return 0;
+    }    
+}
