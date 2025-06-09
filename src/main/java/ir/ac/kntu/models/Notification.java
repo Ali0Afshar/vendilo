@@ -3,6 +3,7 @@ package ir.ac.kntu.models;
 import java.time.Instant;
 
 import ir.ac.kntu.enums.NotificationType;
+import ir.ac.kntu.enums.TextColor;
 
 public class Notification {
     private int id;
@@ -24,5 +25,16 @@ public class Notification {
         this.targetId = targetId;
         this.createdAt = createdAt;
         this.read = read;
+    }
+
+    public String display() {
+        String info = "";
+
+        if (!read) {
+            info += TextColor.RED.getCode() + "Unread " + TextColor.RESET.getCode();
+        }
+
+        info += title;
+        return info;
     }
 }
