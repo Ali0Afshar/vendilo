@@ -66,4 +66,19 @@ public class NotificationDAO {
     
         return 0;
     }    
+
+    public static void updateReadStatus(int notificationId, boolean isRead) {
+        String sql = "UPDATE notification SET is_read = ? WHERE id = ?";
+    
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    
+            stmt.setBoolean(1, isRead);
+            stmt.setInt(2, notificationId);
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            Printer.printError("updateReadStatus -> " + e.getMessage());
+        }
+    }    
 }
