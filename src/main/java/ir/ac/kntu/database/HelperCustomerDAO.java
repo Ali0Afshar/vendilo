@@ -86,6 +86,44 @@ public class HelperCustomerDAO {
         return tickets;
     }
 
+    public static SupportTicket getTicketById(int id) {
+        String query = "SELECT * FROM support_ticket WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                int supporterId = resultSet.getInt("supporter_id");
+                int customerId = resultSet.getInt("customer_id");
+                boolean supporterIdIsNull = resultSet.wasNull();
+                String statusStr = resultSet.getString("status");
+                RequestStatus status = RequestStatus.valueOf(statusStr.toUpperCase());
+                String titleStr = resultSet.getString("title");
+                OrderIssue title = OrderIssue.valueOf(titleStr.toUpperCase());
+                String userMessage = resultSet.getString("user_message");
+                String supportMessage = resultSet.getString("support_message");
+                Instant createAt = Instant.parse(resultSet.getString("create_at"));
+
+                String answerAtStr = resultSet.getString("answer_at");
+                Instant answerAt = null;
+                if (answerAtStr != null) {
+                    answerAt = Instant.parse(answerAtStr);
+                }
+
+                return new SupportTicket(id, customerId, supporterIdIsNull ? -1 : supporterId,
+                        title, userMessage, status, createAt, answerAt, supportMessage);
+            }
+
+        } catch (SQLException | IllegalArgumentException e) {
+            Printer.printError("getTicketById -> " + e.getMessage());
+        }
+
+        return null;
+    }
+
     public static void addSupportTicket(int customerId, SupportTicket ticket) {
         String sql = "INSERT INTO support_ticket " +
                 "(customer_id, supporter_id, status, create_at, answer_at, title, user_message, support_message) " +
