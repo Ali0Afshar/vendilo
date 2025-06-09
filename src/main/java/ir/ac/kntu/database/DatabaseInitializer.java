@@ -413,4 +413,26 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createNotificationTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE IF NOT EXISTS notification (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                customer_id INTEGER NOT NULL,
+                                type TEXT NOT NULL,
+                                title TEXT NOT NULL,
+                                body TEXT,
+                                target_id INTEGER,
+                                created_at TEXT NOT NULL,
+                                is_read BOOLEAN NOT NULL DEFAULT 0,
+                                FOREIGN KEY (customer_id) REFERENCES customer(user_id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
