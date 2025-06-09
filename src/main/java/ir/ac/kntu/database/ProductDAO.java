@@ -115,6 +115,43 @@ public class ProductDAO {
         return results;
     }
 
+    public static Product getProductByProductId(int productId) {
+        String sql = "SELECT * FROM product WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, productId);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                String productType = resultSet.getString("type");
+
+                Product product = null;
+
+                if ("book".equalsIgnoreCase(productType)) {
+                    product = fetchBook(connection, productId, resultSet);
+                } else if ("digital".equalsIgnoreCase(productType)) {
+                    product = fetchDigital(connection, productId, resultSet);
+                }
+
+                if (product != null) {
+                    product.setId(productId);
+                    product.setAverageRating(resultSet.getDouble("average_rating"));
+                    product.setVoteCount(resultSet.getInt("vote_count"));
+
+                    return product;
+                }
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("getProductByProductId -> " + e.getMessage());
+        }
+
+        return null;
+    }
+
     public static List<Product> getShoppingCartProduct(int customerId) {
         List<Product> results = new ArrayList<>();
 
