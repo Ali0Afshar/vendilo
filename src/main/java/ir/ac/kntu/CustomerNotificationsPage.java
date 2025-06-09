@@ -25,7 +25,7 @@ public class CustomerNotificationsPage extends MenuPage {
 
     @Override
     public void printMenu() {
-        String title = "Orders";
+        String title = "Notifications";
         String message = "Choice Option";
 
         if (notifications.size() == 0) {
