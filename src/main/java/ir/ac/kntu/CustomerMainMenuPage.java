@@ -13,11 +13,19 @@ public class CustomerMainMenuPage extends MenuPage {
 
     @Override
     public void printMenu() {
-        String title = "Main Menu";
-        String[] options = { "Search", "Shopping cart", "Addresses", "Wallet", "Orders", "Vendilo plus",
-                "Discount code", "Setting", "Support", "Back", "Exit" };
+        String title = "Main Menu";        
         String message = "Choice option";
 
+        String notificationsOptions = "Notifications";
+        int countUnreadNotifications = customer.countUnreadNotifications();
+
+        if (countUnreadNotifications > 0) {
+            notificationsOptions += " (" + countUnreadNotifications + " Unread)";
+        }
+
+        String[] options = { "Search", "Shopping cart", "Addresses", "Wallet", "Orders", "Vendilo plus",
+                "Discount code", "Support", notificationsOptions, "Setting", "Back", "Exit" };
+                
         Printer.printMenu(title, options, message);
     }
 
@@ -31,8 +39,9 @@ public class CustomerMainMenuPage extends MenuPage {
             case ORDERS -> new CustomerOrdersPage(customer).handle();
             case VENDILO_PLUS -> new VendiloPlusPage(customer).handle();
             case DISCOUNT_CODE -> new CustomerDiscountCodePage(customer).handle();
-            case SETTING -> new CustomerSettingPage(customer).handle();
             case SUPPORT -> new CustomerSupportPage(customer).handle();
+            case NOTIFICATIONS -> new CustomerNotificationsPage(customer).handle();
+            case SETTING -> new CustomerSettingPage(customer).handle();
             case BACK -> stopRunning();
             case EXIT -> System.exit(0);
             default -> {
@@ -42,5 +51,5 @@ public class CustomerMainMenuPage extends MenuPage {
 }
 
 enum MainMenuOption {
-    SEARCH, SHOPPING_CART, ADDRESSES, WALLET, ORDERS, VENDILO_PLUS, DISCOUNT_CODE, SETTING, SUPPORT, BACK, EXIT
+    SEARCH, SHOPPING_CART, ADDRESSES, WALLET, ORDERS, VENDILO_PLUS, DISCOUNT_CODE, SUPPORT, NOTIFICATIONS, SETTING, BACK, EXIT
 }

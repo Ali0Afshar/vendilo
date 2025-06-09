@@ -7,6 +7,7 @@ import java.util.Map;
 import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.DiscountCodeDAO;
 import ir.ac.kntu.database.HelperCustomerDAO;
+import ir.ac.kntu.database.NotificationDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
 import ir.ac.kntu.database.VendiloPlusDAO;
@@ -37,6 +38,10 @@ public class Customer extends User {
         shoppingCart = new ShoppingCart(id);
         wallet = UserDAO.createWalletIfNotExists(id);
         subscription = VendiloPlusDAO.getSubscriptionById(id);
+    }
+
+    public List<Notification> getNotifications() {
+        return NotificationDAO.getAllByCustomer(getId());
     }
 
     public boolean isSubscription() {
@@ -228,5 +233,9 @@ public class Customer extends User {
         VendiloPlusDAO.addOrUpdateVendiloPlus(getId(), subscription);
 
         wallet.addTransaction(plan.getPrice());
+    }
+
+    public int countUnreadNotifications() {
+        return NotificationDAO.countUnread(getId());
     }
 }
