@@ -7,6 +7,7 @@ import java.util.List;
 
 import ir.ac.kntu.enums.NotificationType;
 import ir.ac.kntu.models.Notification;
+import ir.ac.kntu.util.Calendar;
 import ir.ac.kntu.util.Printer;
 
 public class NotificationDAO {
@@ -80,5 +81,45 @@ public class NotificationDAO {
         } catch (SQLException e) {
             Printer.printError("updateReadStatus -> " + e.getMessage());
         }
-    }    
+    }
+
+    public static void addRestockNotification(int customerId, int productId) {
+        String sql = """
+            INSERT OR IGNORE INTO restock_notification
+            (customer_id, product_id, created_at)
+            VALUES (?, ?, ?)""";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, customerId);
+            stmt.setInt(2, productId);
+            stmt.setString(3, Calendar.now().toString());
+
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            Printer.printError("addRestockNotification -> " + e.getMessage());
+        }
+    }
+
+    public static boolean hasRestockRequest(int customerId, int productId) {
+        String sql = """
+            SELECT 1 FROM restock_notification
+            WHERE customer_id = ? AND product_id = ? AND notified = 0 LIMIT 1""";
+    
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    
+            stmt.setInt(1, customerId);
+            stmt.setInt(2, productId);
+    
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            Printer.printError("hasRestockRequest -> " + e.getMessage());
+        }
+
+        return false;
+    }
 }

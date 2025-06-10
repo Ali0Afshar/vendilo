@@ -38,6 +38,11 @@ public class ProductDetailPage extends MenuPage {
             description += "\nOut of stock";
         }
 
+        if (customer.hasRestockRequest(product.getId())) {
+            description += TextColor.YELLOW.getCode() +
+                    "\nYou have already submitted a notification request for this product" + TextColor.RESET.getCode();
+        }
+
         Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
     }
 
@@ -46,14 +51,12 @@ public class ProductDetailPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Add one more" -> {
-                count++;
-                fillOptions();
+            case "Notify me when restock" -> {
+                customer.addRestockNotification(product.getId());
+                Printer.printColored("You will be notified when the product is back in stock", TextColor.GREEN);
             }
-            case "Remove one item" -> {
-                count--;
-                fillOptions();
-            }
+            case "Add one more" -> count++;
+            case "Remove one item" -> count--;
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> { /* handle add to cart option */
@@ -61,6 +64,8 @@ public class ProductDetailPage extends MenuPage {
                 Printer.printColored("Successfully add to shopping cart", TextColor.GREEN);
             }
         }
+
+        fillOptions();
     }
 
     private void fillOptions() {
@@ -75,6 +80,8 @@ public class ProductDetailPage extends MenuPage {
             if (count >= 2) {
                 options.add("Remove one item");
             }
+        } else if (!customer.hasRestockRequest(product.getId())) {
+            options.add("Notify me when restock");
         }
 
         options.add("Back");

@@ -238,4 +238,12 @@ public class Customer extends User {
     public int countUnreadNotifications() {
         return NotificationDAO.countUnread(getId());
     }
+
+    public boolean hasRestockRequest(int productId) {
+        return NotificationDAO.hasRestockRequest(getId(), productId);
+    }
+
+    public void addRestockNotification(int productId) {
+        NotificationDAO.addRestockNotification(getId(), productId);
+    }
 }
