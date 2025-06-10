@@ -435,4 +435,25 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createRestockNotificationTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE IF NOT EXISTS restock_notification (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                customer_id INTEGER NOT NULL,
+                                product_id INTEGER NOT NULL,
+                                created_at TEXT NOT NULL,
+                                notified BOOLEAN NOT NULL DEFAULT 0,
+
+                                FOREIGN KEY (customer_id) REFERENCES customer(user_id),
+                                FOREIGN KEY (product_id) REFERENCES product(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
