@@ -5,6 +5,7 @@ import java.util.List;
 
 import ir.ac.kntu.models.MenuPage;
 import ir.ac.kntu.models.Product;
+import ir.ac.kntu.util.NotifySender;
 import ir.ac.kntu.util.Printer;
 
 public class SellerProductDetailPage extends MenuPage {
@@ -31,8 +32,14 @@ public class SellerProductDetailPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Add one more" -> product.addCount(1);
-            case "Add 10 more" -> product.addCount(10);
+            case "Add one more" -> {
+                product.addCount(1);
+                NotifySender.notifyRestockProduct(product);
+            }
+            case "Add 10 more" -> {
+                product.addCount(10);
+                NotifySender.notifyRestockProduct(product);
+            }
             case "Remove one item" -> product.addCount(-1);
             case "Remove 10 item" -> product.addCount(-10);
             case "Back" -> stopRunning();
