@@ -29,6 +29,14 @@ public class Notification {
         this.isRead = isRead;
     }
 
+    public Notification(int customerId, NotificationType type, String title, String body, int targetId) {
+        this.customerId = customerId;
+        this.type = type;
+        this.title = title;
+        this.body = body;
+        this.targetId = targetId;
+    }
+
     public String display() {
         String info = "";
 
