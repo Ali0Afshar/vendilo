@@ -1,0 +1,38 @@
+package ir.ac.kntu.database;
+
+import java.sql.*;
+
+import ir.ac.kntu.models.Manager;
+import ir.ac.kntu.util.Printer;
+
+public class ManagerDAO {
+    public static Manager isValidLogin(String username, String password) {
+        String sql = """
+                SELECT u.id
+                FROM user u
+                JOIN Manager s ON u.id = m.user_id
+                WHERE m.username = ? AND u.password = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setString(1, username);
+            statement.setString(2, password);
+    
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                int managerId = resultSet.getInt("id");
+    
+                Manager manager = new Manager(managerId, username, password);
+    
+                return manager;
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("isValidLogin -> " + e.getMessage());
+        }
+    
+        return null;
+    }
+}
