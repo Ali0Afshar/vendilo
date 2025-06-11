@@ -1,5 +1,9 @@
 package ir.ac.kntu.models;
 
+import java.util.List;
+
+import ir.ac.kntu.database.ManagerDAO;
+
 public class Manager extends User {
     private String username;
     private Integer createdBy;
@@ -24,5 +28,9 @@ public class Manager extends User {
 
     public void setCreatedBy(Integer createdBy) {
         this.createdBy = createdBy;
+    }
+
+    public List<User> getUsers() {
+        return ManagerDAO.getAllUsers();
     }
 }
