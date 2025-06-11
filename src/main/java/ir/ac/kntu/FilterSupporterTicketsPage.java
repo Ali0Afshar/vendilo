@@ -2,8 +2,8 @@ package ir.ac.kntu;
 
 import java.util.List;
 
-import ir.ac.kntu.enums.OrderIssue;
 import ir.ac.kntu.enums.RequestStatus;
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.SupportTicket;
 import ir.ac.kntu.models.Supporter;
@@ -66,7 +66,7 @@ public class FilterSupporterTicketsPage extends ActionPage {
                     return;
                 }
 
-                for (OrderIssue orderIssue : OrderIssue.values()) {
+                for (SupportTicketType orderIssue : SupportTicketType.values()) {
                     if (input.equalsIgnoreCase(orderIssue.name())) {
                         title = input;
                         ;

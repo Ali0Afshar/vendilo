@@ -1,6 +1,7 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.enums.OrderIssue;
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.enums.TextColor;
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.Customer;
@@ -73,7 +74,8 @@ public class NewTicketPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        SupportTicket ticket = new SupportTicket(customer.getId(), title, description);
+        SupportTicketType ticketTitle = SupportTicketType.valueOf(title.name());
+        SupportTicket ticket = new SupportTicket(customer.getId(), ticketTitle, description);
         customer.newTicket(ticket);
         Printer.printColored("New ticket added successfully.", TextColor.GREEN);
         return true;

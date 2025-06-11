@@ -8,8 +8,8 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.ac.kntu.enums.OrderIssue;
 import ir.ac.kntu.enums.RequestStatus;
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.SupportTicket;
 import ir.ac.kntu.util.Printer;
 
@@ -62,7 +62,7 @@ public class HelperCustomerDAO {
                 String statusStr = resultSet.getString("status");
                 RequestStatus status = RequestStatus.valueOf(statusStr.toUpperCase());
                 String titleStr = resultSet.getString("title");
-                OrderIssue title = OrderIssue.valueOf(titleStr.toUpperCase());
+                SupportTicketType title = SupportTicketType.valueOf(titleStr.toUpperCase());
                 String userMessage = resultSet.getString("user_message");
                 String supportMessage = resultSet.getString("support_message");
                 Instant createAt = Instant.parse(resultSet.getString("create_at"));
@@ -102,7 +102,7 @@ public class HelperCustomerDAO {
                 String statusStr = resultSet.getString("status");
                 RequestStatus status = RequestStatus.valueOf(statusStr.toUpperCase());
                 String titleStr = resultSet.getString("title");
-                OrderIssue title = OrderIssue.valueOf(titleStr.toUpperCase());
+                SupportTicketType title = SupportTicketType.valueOf(titleStr.toUpperCase());
                 String userMessage = resultSet.getString("user_message");
                 String supportMessage = resultSet.getString("support_message");
                 Instant createAt = Instant.parse(resultSet.getString("create_at"));
