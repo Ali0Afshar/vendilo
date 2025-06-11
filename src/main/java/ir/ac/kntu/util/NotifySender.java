@@ -6,6 +6,7 @@ import ir.ac.kntu.database.NotificationDAO;
 import ir.ac.kntu.enums.NotificationType;
 import ir.ac.kntu.models.Notification;
 import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.SupportTicket;
 
 public class NotifySender {
     public static void notifyRestockProduct(Product product) {
@@ -22,5 +23,14 @@ public class NotifySender {
         }
 
         NotificationDAO.markProductRestockNotified(product.getId());
+    }
+
+    public static void notifyTicketReply(SupportTicket ticket) {
+        NotificationDAO.addNotification(new Notification(
+            ticket.getCustomerId(),
+            NotificationType.TICKET_REPLY,
+            "Support replied to your ticket",
+            "Ticket '" + ticket.getTitle().name().toLowerCase() + "' has been answered by support",
+            ticket.getId()));
     }
 }

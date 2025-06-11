@@ -2,6 +2,7 @@ package ir.ac.kntu;
 
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.SupportTicket;
+import ir.ac.kntu.util.NotifySender;
 import ir.ac.kntu.util.Printer;
 
 public class AnswerToTicketPage extends ActionPage {
@@ -55,6 +56,7 @@ public class AnswerToTicketPage extends ActionPage {
     @Override
     public boolean onComplete() {
         ticket.answerTicket(supporterId, replyMessage);
+        NotifySender.notifyTicketReply(ticket);
         return true;
     }
 
