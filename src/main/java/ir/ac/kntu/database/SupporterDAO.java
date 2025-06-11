@@ -4,9 +4,11 @@ import java.sql.*;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import ir.ac.kntu.enums.OrderIssue;
 import ir.ac.kntu.enums.RequestStatus;
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.Order;
 import ir.ac.kntu.models.Product;
 import ir.ac.kntu.models.Seller;
@@ -39,37 +41,80 @@ public class SupporterDAO {
                 FROM user u
                 JOIN supporter s ON u.id = s.user_id
                 WHERE s.username = ? AND u.password = ?""";
-
+    
         try (Connection connection = Database.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
             statement.setString(1, username);
             statement.setString(2, password);
-
+    
             ResultSet resultSet = statement.executeQuery();
-
+    
             if (resultSet.next()) {
-                Supporter supporter = new Supporter(resultSet.getInt("id"), resultSet.getString("name"), username,
-                        password);
-
+                int supporterId = resultSet.getInt("id");
+                String name = resultSet.getString("name");
+                String pwd = resultSet.getString("password");
+    
+                Supporter supporter = new Supporter(supporterId, name, username, pwd);
+    
+                List<SupportTicketType> allowedRequests = getAllowedRequestsForSupporter(supporterId);
+                supporter.setAllowedTicket(allowedRequests);
+    
                 return supporter;
             }
-
+    
         } catch (SQLException e) {
             Printer.printError("Supporter isValidLogin -> " + e.getMessage());
         }
-
+    
         return null;
     }
 
-    public static List<SupportTicket> getAllTickets() {
+    private static List<SupportTicketType> getAllowedRequestsForSupporter(int supporterId) {
+        List<SupportTicketType> allowedRequests = new ArrayList<>();
+    
+        String sql = """
+            SELECT request_type
+            FROM supporter_allowed_request
+            WHERE supporter_id = ?""";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, supporterId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            while (resultSet.next()) {
+                String typeStr = resultSet.getString("request_type").toUpperCase();
+                allowedRequests.add(SupportTicketType.valueOf(typeStr));
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getAllowedRequestsForSupporter -> " + e.getMessage());
+        }
+    
+        return allowedRequests;
+    }    
+
+    public static List<SupportTicket> getAllTickets(List<SupportTicketType> allowedTickets) {
         List<SupportTicket> tickets = new ArrayList<>();
 
-        String sql = "SELECT * FROM support_ticket ORDER BY create_at DESC";
+        if (allowedTickets == null || allowedTickets.isEmpty()) {
+            return tickets;
+        }
+
+        String placeholders = allowedTickets.stream().map(t -> "?")
+                .collect(Collectors.joining(", "));
+        String sql = "SELECT * FROM support_ticket WHERE title IN (" + placeholders + ") ORDER BY create_at DESC";
 
         try (Connection connection = Database.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql);
-                ResultSet resultSet = statement.executeQuery()) {
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            for (int i = 0; i < allowedTickets.size(); i++) {
+                statement.setString(i + 1, allowedTickets.get(i).name().toLowerCase());
+            }
+
+            ResultSet resultSet = statement.executeQuery();
 
             while (resultSet.next()) {
                 int id = resultSet.getInt("id");
@@ -81,17 +126,15 @@ public class SupporterDAO {
                 String statusStr = resultSet.getString("status");
                 String createdAtStr = resultSet.getString("create_at");
                 String answeredAtStr = resultSet.getString("answer_at");
-
                 OrderIssue title = OrderIssue.valueOf(titleStr.toUpperCase());
                 RequestStatus status = RequestStatus.valueOf(statusStr.toUpperCase());
-
                 Instant createAt = Instant.parse(createdAtStr);
                 Instant answerAt = (answeredAtStr != null) ? Instant.parse(answeredAtStr) : null;
 
                 SupportTicket ticket = new SupportTicket(id, customerId, supporterId, title,
                         userMessage, status, createAt, answerAt, supportMessage);
-
                 tickets.add(ticket);
+
             }
 
         } catch (SQLException e) {
@@ -101,24 +144,30 @@ public class SupporterDAO {
         return tickets;
     }
 
-    public static List<SupportTicket> getTicketsByFilters(String status, String title) {
+
+    public static List<SupportTicket> getTicketsByFilters(List<SupportTicketType> allowedTickets, String status, String title) {
         List<SupportTicket> tickets = new ArrayList<>();
 
+        if (allowedTickets == null || allowedTickets.isEmpty()) {
+            return tickets;
+        }
+
+        String placeholders = allowedTickets.stream().map(t -> "?").collect(Collectors.joining(", "));
         String sql = """
                 SELECT * FROM support_ticket
-                WHERE (? IS NULL OR status = ?) AND (? IS NULL OR title = ?)
-                ORDER BY create_at DESC""";
+                WHERE (? IS NULL OR status = ?) AND (? IS NULL OR title = ?) AND (title IN (""" + placeholders + """
+                )) ORDER BY create_at DESC""";
 
         try (Connection connection = Database.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setString(1, status);
             statement.setString(2, status);
             statement.setString(3, title);
             statement.setString(4, title);
-
+            for (int i = 0; i < allowedTickets.size(); i++) {
+                statement.setString(i + 5, allowedTickets.get(i).name().toLowerCase());
+            }
             ResultSet resultSet = statement.executeQuery();
-
             while (resultSet.next()) {
                 int id = resultSet.getInt("id");
                 int customerId = resultSet.getInt("customer_id");
@@ -132,12 +181,10 @@ public class SupporterDAO {
 
                 SupportTicket ticket = new SupportTicket(
                         id, customerId, supporterId,
-                        OrderIssue.valueOf(titleStr.toUpperCase()),
-                        userMessage,
+                        OrderIssue.valueOf(titleStr.toUpperCase()), userMessage,
                         RequestStatus.valueOf(statusStr.toUpperCase()),
                         Instant.parse(createAtStr),
-                        answerAtStr != null ? Instant.parse(answerAtStr) : null,
-                        supportMessage);
+                        answerAtStr != null ? Instant.parse(answerAtStr) : null, supportMessage);
 
                 tickets.add(ticket);
             }

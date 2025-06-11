@@ -4,16 +4,27 @@ import java.time.Instant;
 import java.util.List;
 
 import ir.ac.kntu.database.SupporterDAO;
+import ir.ac.kntu.enums.SupportTicketType;
 
 public class Supporter extends User {
     private String name;
     private String username;
+
+    private List<SupportTicketType> allowedTicket;
 
     public Supporter(int id, String name, String username, String password) {
         super(id, password);
 
         this.name = name;
         this.username = username;
+    }
+
+    public List<SupportTicketType> getAllowedTicket() {
+        return allowedTicket;
+    }
+
+    public void setAllowedTicket(List<SupportTicketType> allowedTicket) {
+        this.allowedTicket = allowedTicket;
     }
 
     public String getName() {
@@ -25,11 +36,12 @@ public class Supporter extends User {
     }
 
     public List<SupportTicket> getTickets() {
-        return SupporterDAO.getAllTickets();
+        System.out.println(allowedTicket);
+        return SupporterDAO.getAllTickets(allowedTicket);
     }
 
     public List<SupportTicket> getFilteredTickets(String status, String title) {
-        return SupporterDAO.getTicketsByFilters(status, title);
+        return SupporterDAO.getTicketsByFilters(allowedTicket, status, title);
     }
 
     public List<Seller> getAuthenticationRequests() {
