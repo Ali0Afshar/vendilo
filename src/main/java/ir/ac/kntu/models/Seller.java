@@ -37,12 +37,10 @@ public class Seller extends User {
         this.state = state;
         this.status = status;
         storeId = generateStoreId();
-
-        wallet = UserDAO.createWalletIfNotExists(id);
     }
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
-            String phoneNumber, String state, String storeId, SellerStatus status) {
+            String phoneNumber, String state, String storeId, SellerStatus status, String rejectedReason) {
         super(id, password);
         this.firstName = firstName;
         this.lastName = lastName;
@@ -52,8 +50,7 @@ public class Seller extends User {
         this.state = state;
         this.storeId = storeId;
         this.status = status;
-
-        wallet = UserDAO.createWalletIfNotExists(id);
+        this.rejectedReason = rejectedReason;
     }
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
@@ -105,6 +102,10 @@ public class Seller extends User {
     }
 
     public Wallet getWallet() {
+        if (wallet == null) {
+            wallet = UserDAO.createWalletIfNotExists(getId());
+        }
+
         return wallet;
     }
 
@@ -195,7 +196,8 @@ public class Seller extends User {
     }
 
     public String display() {
-        return "Name: " + firstName + " " + lastName +
+        return "Role: Seller" + 
+                "\nName: " + firstName + " " + lastName +
                 "\nStore title: " + storeTitle + " | " +
                 "Store code: " + storeId;
     }

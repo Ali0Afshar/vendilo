@@ -36,8 +36,6 @@ public class Customer extends User {
         this.phoneNumber = phoneNumber;
 
         shoppingCart = new ShoppingCart(id);
-        wallet = UserDAO.createWalletIfNotExists(id);
-        subscription = VendiloPlusDAO.getSubscriptionById(id);
     }
 
     public List<Notification> getNotifications() {
@@ -45,14 +43,22 @@ public class Customer extends User {
     }
 
     public boolean isSubscription() {
-        return subscription != null && subscription.isActive();
+        return getSubscription() != null && getSubscription().isActive();
     }
 
     public VendiloPlus getSubscription() {
+        if (subscription == null) {
+            subscription = VendiloPlusDAO.getSubscriptionById(getId());
+        }
+
         return subscription;
     }
 
     public Wallet getWallet() {
+        if (wallet == null) {
+            wallet = UserDAO.createWalletIfNotExists(getId());
+        }
+
         return wallet;
     }
 
@@ -122,11 +128,11 @@ public class Customer extends User {
 
     public void buy(Address address) {
         double totalAmount = shoppingCart.getTotalPrice(isSubscription()) + shoppingCart.getShippingCost(address, isSubscription());
-        wallet.reduceAmount(totalAmount);
+        getWallet().reduceAmount(totalAmount);
 
         CustomerDAO.addOrder(this, address);
         double amount = -1 * totalAmount;
-        wallet.addTransaction(amount);
+        getWallet().addTransaction(amount);
 
         for (Product product : shoppingCart.getProducts()) {
             int productId = product.getId();
@@ -189,10 +195,15 @@ public class Customer extends User {
     }
 
     public String display() {
-        return "firstName: " + firstName +
-                "\nlastName: " + lastName +
-                "\nemail: " + email +
-                "\nphoneNumber: " + phoneNumber +
+        return "Role: Customer" +
+                "\nEmail: " + email;
+    }
+
+    public String displayDetails() {
+        return "First name: " + firstName +
+                "\nLast name: " + lastName +
+                "\nEmail: " + email +
+                "\nPhone number: " + phoneNumber +
                 "\nPassword: " + getPassword();
     }
 
@@ -227,12 +238,12 @@ public class Customer extends User {
     }
 
     public void buySubscription(SubscriptionPlan plan) {
-        wallet.reduceAmount(plan.getPrice());
+        getWallet().reduceAmount(plan.getPrice());
 
         subscription = new VendiloPlus(Calendar.now(), plan);
         VendiloPlusDAO.addOrUpdateVendiloPlus(getId(), subscription);
 
-        wallet.addTransaction(plan.getPrice());
+        getWallet().addTransaction(plan.getPrice());
     }
 
     public int countUnreadNotifications() {

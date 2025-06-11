@@ -50,4 +50,10 @@ public class Supporter extends User {
     public List<Order> getFilteredOrders(Instant startDate, Instant endDate, String customerEmail) {
         return SupporterDAO.getFilteredOrders(startDate, endDate, customerEmail);
     }
+
+    @Override
+    public String display() {
+        return "Role: Supporter" +
+                "\nUsername: " + username;
+    }
 }

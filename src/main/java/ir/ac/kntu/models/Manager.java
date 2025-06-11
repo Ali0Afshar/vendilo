@@ -33,4 +33,10 @@ public class Manager extends User {
     public List<User> getUsers() {
         return ManagerDAO.getAllUsers();
     }
+
+    @Override
+    public String display() {
+        return "Role: Manager" +
+                "\nUsername: " + username;
+    }
 }

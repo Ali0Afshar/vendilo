@@ -160,7 +160,7 @@ public class SellerDAO {
     public static Seller isValidSellerLogin(String storeId, String password) {
         String sql = """
                 SELECT u.id, u.password, s.first_name, s.last_name, s.store_title,
-                    s.national_code, s.phone_number, s.state, s.store_id, s.status
+                    s.national_code, s.phone_number, s.state, s.store_id, s.status, s.rejection_reason
                 FROM user u
                 JOIN seller s ON u.id = s.user_id
                 WHERE s.store_id = ? AND u.password = ?""";
@@ -178,7 +178,7 @@ public class SellerDAO {
                         resultSet.getString("last_name"), resultSet.getString("store_title"),
                         resultSet.getString("national_code"),
                         resultSet.getString("phone_number"), resultSet.getString("state"), storeId,
-                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()));
+                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()), resultSet.getString("rejection_reason"));
 
                 return seller;
             }
@@ -324,7 +324,8 @@ public class SellerDAO {
                         resultSet.getString("phone_number"),
                         resultSet.getString("state"),
                         resultSet.getString("store_id"),
-                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()));
+                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()),
+                        resultSet.getString("rejection_reason"));
 
                 return seller;
             }
