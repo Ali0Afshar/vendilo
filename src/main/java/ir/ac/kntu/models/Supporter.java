@@ -36,16 +36,11 @@ public class Supporter extends User {
     }
 
     public List<SupportTicket> getTickets() {
-        System.out.println(allowedTicket);
         return SupporterDAO.getAllTickets(allowedTicket);
     }
 
     public List<SupportTicket> getFilteredTickets(String status, String title) {
         return SupporterDAO.getTicketsByFilters(allowedTicket, status, title);
-    }
-
-    public List<Seller> getAuthenticationRequests() {
-        return SupporterDAO.getAuthenticationRequests();
     }
 
     public List<Order> getOrders() {

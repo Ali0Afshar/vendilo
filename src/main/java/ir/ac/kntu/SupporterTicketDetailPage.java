@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.enums.RequestStatus;
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.MenuPage;
 import ir.ac.kntu.models.SupportTicket;
 import ir.ac.kntu.models.Supporter;
@@ -35,7 +36,13 @@ public class SupporterTicketDetailPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Answer to ticket" -> new AnswerToTicketPage(ticket, supporter.getId()).handle();
+            case "Answer to ticket" -> {
+                if (ticket.getTitle().equals(SupportTicketType.AUTHENTICATION)) {
+                    new AuthenticationRequestDetailsPage(ticket).handle();
+                } else {
+                    new AnswerToTicketPage(ticket, supporter.getId()).handle();
+                }
+            }
             case "Change ticket status" -> new ChangeTicketStatusPage(ticket).handle();
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
@@ -49,11 +56,13 @@ public class SupporterTicketDetailPage extends MenuPage {
     private void fillOptions() {
         options.clear();
 
-        if (!ticket.getStatus().equals(RequestStatus.CLOSED)) {
+        if (ticket.getStatus().equals(RequestStatus.IN_PROGRESS) || ticket.getStatus().equals(RequestStatus.REGISTERED)) {
             options.add("Answer to ticket");
         }
+        if (!ticket.getTitle().equals(SupportTicketType.AUTHENTICATION)) {
+            options.add("Change ticket status");
+        }
 
-        options.add("Change ticket status");
         options.add("Back");
         options.add("Exit");
     }

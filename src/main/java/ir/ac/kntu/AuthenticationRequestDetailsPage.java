@@ -1,24 +1,21 @@
 package ir.ac.kntu;
 
+import ir.ac.kntu.database.SellerDAO;
+import ir.ac.kntu.enums.RequestStatus;
 import ir.ac.kntu.enums.SellerStatus;
 import ir.ac.kntu.models.ActionPage;
-import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.models.SupportTicket;
 import ir.ac.kntu.util.Printer;
 
 public class AuthenticationRequestDetailsPage extends ActionPage {
-    private Seller seller;
+    private SupportTicket ticket;
     private String status = "";
     private String rejectedReason;
 
     private final int STEP_COUNT = 2;
 
-    public AuthenticationRequestDetailsPage(Seller seller) {
-        this.seller = seller;
-    }
-
-    @Override
-    public String getMessage() {
-        return seller.displayDetails();
+    public AuthenticationRequestDetailsPage(SupportTicket ticket) {
+        this.ticket = ticket;
     }
 
     @Override
@@ -78,7 +75,8 @@ public class AuthenticationRequestDetailsPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        seller.updateStatus(status, rejectedReason);
+        ticket.setState(RequestStatus.valueOf(status.toUpperCase()));
+        SellerDAO.updateSellerStatus(ticket.getCustomerId(), status, rejectedReason);
         return true;
     }
 

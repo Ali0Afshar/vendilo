@@ -6,12 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ir.ac.kntu.enums.OrderIssue;
 import ir.ac.kntu.enums.RequestStatus;
 import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.Order;
 import ir.ac.kntu.models.Product;
-import ir.ac.kntu.models.Seller;
 import ir.ac.kntu.models.SupportTicket;
 import ir.ac.kntu.models.Supporter;
 import ir.ac.kntu.util.Printer;
@@ -98,6 +96,7 @@ public class SupporterDAO {
 
     public static List<SupportTicket> getAllTickets(List<SupportTicketType> allowedTickets) {
         List<SupportTicket> tickets = new ArrayList<>();
+        getAuthenticationRequests(tickets);
 
         if (allowedTickets == null || allowedTickets.isEmpty()) {
             return tickets;
@@ -126,7 +125,7 @@ public class SupporterDAO {
                 String statusStr = resultSet.getString("status");
                 String createdAtStr = resultSet.getString("create_at");
                 String answeredAtStr = resultSet.getString("answer_at");
-                OrderIssue title = OrderIssue.valueOf(titleStr.toUpperCase());
+                SupportTicketType title = SupportTicketType.valueOf(titleStr.toUpperCase());
                 RequestStatus status = RequestStatus.valueOf(statusStr.toUpperCase());
                 Instant createAt = Instant.parse(createdAtStr);
                 Instant answerAt = (answeredAtStr != null) ? Instant.parse(answeredAtStr) : null;
@@ -134,7 +133,6 @@ public class SupporterDAO {
                 SupportTicket ticket = new SupportTicket(id, customerId, supporterId, title,
                         userMessage, status, createAt, answerAt, supportMessage);
                 tickets.add(ticket);
-
             }
 
         } catch (SQLException e) {
@@ -144,9 +142,9 @@ public class SupporterDAO {
         return tickets;
     }
 
-
     public static List<SupportTicket> getTicketsByFilters(List<SupportTicketType> allowedTickets, String status, String title) {
         List<SupportTicket> tickets = new ArrayList<>();
+        getAuthenticationRequests(tickets);
 
         if (allowedTickets == null || allowedTickets.isEmpty()) {
             return tickets;
@@ -181,7 +179,7 @@ public class SupporterDAO {
 
                 SupportTicket ticket = new SupportTicket(
                         id, customerId, supporterId,
-                        OrderIssue.valueOf(titleStr.toUpperCase()), userMessage,
+                        SupportTicketType.valueOf(titleStr.toUpperCase()), userMessage,
                         RequestStatus.valueOf(statusStr.toUpperCase()),
                         Instant.parse(createAtStr),
                         answerAtStr != null ? Instant.parse(answerAtStr) : null, supportMessage);
@@ -242,24 +240,8 @@ public class SupporterDAO {
         return false;
     }
 
-    public static List<Seller> getAuthenticationRequests() {
-        List<Seller> sellers = new ArrayList<>();
-
-        String sql = """
-                SELECT
-                    u.password,
-                    s.user_id,
-                    s.first_name,
-                    s.last_name,
-                    s.store_title,
-                    s.national_code,
-                    s.phone_number,
-                    s.state,
-                    s.store_id,
-                    s.rejection_reason
-                FROM seller s
-                JOIN user u ON s.user_id = u.id
-                WHERE s.status = 'registered'""";
+    private static void getAuthenticationRequests(List<SupportTicket> tickets) {
+        String sql = "SELECT * FROM seller WHERE status = 'registered'";
 
         try (Connection connection = Database.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -267,21 +249,21 @@ public class SupporterDAO {
             ResultSet resultSet = statement.executeQuery();
 
             while (resultSet.next()) {
-                Seller seller = new Seller(resultSet.getInt("user_id"), resultSet.getString("password"),
-                        resultSet.getString("first_name"), resultSet.getString("last_name"),
-                        resultSet.getString("store_title"), resultSet.getString("national_code"),
-                        resultSet.getString("phone_number"), resultSet.getString("state"),
-                        resultSet.getString("store_id"));
+                int id = resultSet.getInt("user_id");
+                String description = "First name: " + resultSet.getString("first_name") +
+                "\nLast name: " + resultSet.getString("last_name") +
+                "\nStore name: " + resultSet.getString("store_title") +
+                "\nNational code" + resultSet.getString("national_code") +
+                "\nPhone number: " + resultSet.getString("phone_number") +
+                "\nState: " + resultSet.getString("state") +
+                "\nStore id: " + resultSet.getString("store_id");
+                SupportTicket ticket = new SupportTicket(id, SupportTicketType.AUTHENTICATION, description);
 
-                sellers.add(seller);
+                tickets.add(ticket);
             }
-
-            return sellers;
         } catch (SQLException e) {
             Printer.printError("getAuthenticationRequests -> " + e.getMessage());
         }
-
-        return null;
     }
 
     public static List<Order> getAllOrders() {
