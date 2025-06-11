@@ -2,10 +2,12 @@ package ir.ac.kntu.models;
 
 public class Manager extends User {
     private String username;
+    private Integer createdBy;
 
-    public Manager(int id, String password, String username) {
+    public Manager(int id, String password, String username, int createdBy) {
         super(id, password);
         this.username = username;
+        this.createdBy = createdBy;
     }
 
     public String getUsername() {
@@ -14,5 +16,13 @@ public class Manager extends User {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public Integer getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(Integer createdBy) {
+        this.createdBy = createdBy;
     }
 }

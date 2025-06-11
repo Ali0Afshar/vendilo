@@ -26,7 +26,7 @@ public class ManagerDAO {
 
     public static Manager isValidLogin(String username, String password) {
         String sql = """
-                SELECT u.id
+                SELECT u.id, m.created_by
                 FROM user u
                 JOIN manager m ON u.id = m.user_id
                 WHERE m.username = ? AND u.password = ?""";
@@ -41,8 +41,9 @@ public class ManagerDAO {
     
             if (resultSet.next()) {
                 int managerId = resultSet.getInt("id");
+                int createBy = resultSet.getInt("created_by");
     
-                Manager manager = new Manager(managerId, username, password);
+                Manager manager = new Manager(managerId, username, password, createBy);
     
                 return manager;
             }

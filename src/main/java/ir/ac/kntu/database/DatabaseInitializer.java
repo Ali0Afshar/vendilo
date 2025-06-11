@@ -107,7 +107,9 @@ public class DatabaseInitializer {
                             CREATE TABLE IF NOT EXISTS manager (
                             user_id INTEGER PRIMARY KEY,
                             username TEXT NOT NULL UNIQUE,
-                            FOREIGN KEY (user_id) REFERENCES user(id));""");
+                            created_by INTEGER,
+                            FOREIGN KEY (user_id) REFERENCES user(id)),
+                            FOREIGN KEY (created_by) REFERENCES manager(user_id);""");
                 }
             }
         } catch (SQLException e) {
