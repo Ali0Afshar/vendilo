@@ -99,6 +99,22 @@ public class DatabaseInitializer {
         }
     }
 
+    public static void createManagerTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                            CREATE TABLE IF NOT EXISTS manager (
+                            user_id INTEGER PRIMARY KEY,
+                            username TEXT NOT NULL UNIQUE,
+                            FOREIGN KEY (user_id) REFERENCES user(id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
+
     public static void createProductTable() {
         try (Connection conn = DriverManager.getConnection(DB_URL)) {
             if (conn != null) {
