@@ -1,7 +1,6 @@
 package ir.ac.kntu;
 
 import ir.ac.kntu.database.ManagerDAO;
-import ir.ac.kntu.database.SupporterDAO;
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.util.Printer;
@@ -37,7 +36,7 @@ public class ManagerLoginPage extends ActionPage {
     }
 
     private void handleUsername(String input) {
-        if (!SupporterDAO.isExistUsername(input)) {
+        if (!ManagerDAO.isExistUsername(input)) {
             Printer.printError("This username does not exist.");
             return;
         }
