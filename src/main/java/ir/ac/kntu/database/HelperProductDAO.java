@@ -34,6 +34,7 @@ public class HelperProductDAO {
             }
 
             connection.commit();
+            connection.setAutoCommit(true);
         } catch (SQLException e) {
             Printer.printError("Rating failed -> " + e.getMessage());
             try {

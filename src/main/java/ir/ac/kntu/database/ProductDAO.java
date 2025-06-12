@@ -482,11 +482,12 @@ public class ProductDAO {
             }
 
             connection.commit();
+            connection.setAutoCommit(true);
             return true;
-
         } catch (SQLException e) {
             Printer.printError("Insert laptop failed: " + e.getMessage());
         }
+        
         return false;
     }
 
@@ -508,6 +509,7 @@ public class ProductDAO {
             }
 
             connection.commit();
+            connection.setAutoCommit(true);
             return true;
 
         } catch (SQLException e) {
@@ -535,6 +537,7 @@ public class ProductDAO {
             }
 
             connection.commit();
+            connection.setAutoCommit(true);
             return true;
 
         } catch (SQLException e) {
