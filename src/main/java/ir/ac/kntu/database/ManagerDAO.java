@@ -127,7 +127,7 @@ public class ManagerDAO {
         String sql = """
                 SELECT c.email, c.first_name, c.last_name, c.phone_number, u.is_blocked
                 FROM customer c
-                JOIN user u ON c.user_id = u.user_id
+                JOIN user u ON c.user_id = u.id
                 WHERE c.user_id = ?;""";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -145,7 +145,7 @@ public class ManagerDAO {
         String sql = """
                 SELECT s.*, u.is_blocked
                 FROM seller s
-                JOIN user u ON s.user_id = u.user_id
+                JOIN user u ON s.user_id = u.id
                 WHERE s.user_id = ?;""";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -167,7 +167,7 @@ public class ManagerDAO {
         String sql = """
                 SELECT s.name, s.username, u.is_blocked
                 FROM supporter s
-                JOIN user u ON s.user_id = u.user_id
+                JOIN user u ON s.user_id = u.id
                 WHERE s.user_id = ?;""";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
