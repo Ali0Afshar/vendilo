@@ -1,5 +1,8 @@
 package ir.ac.kntu;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.models.MenuPage;
 import ir.ac.kntu.util.Printer;
@@ -7,37 +10,55 @@ import ir.ac.kntu.util.Printer;
 public class ManagerMainMenuPage extends MenuPage {
     private Manager manager;
 
+    private List<String> options = new ArrayList<>();
+
     public ManagerMainMenuPage(Manager manager) {
         this.manager = manager;
+        fillOptions();
     }
 
     @Override
     public void printMenu() {
         String title = "Main Menu";
-        String[] options = {"User management", "Customer management", "Seller management",
-                "Global discount code", "Global message", "Back", "Exit"};
         String message = "Choice option";
 
-        Printer.printMenu(title, options, message);
+        Printer.printMenu(title, options.toArray(new String[0]), message);
     }
 
     @Override
     public void handleOption() {
-        switch (getOption(ManagerMainMenuOption.class)) {
-            case USER_MANAGEMENT -> new ManagerUserManagementPage(manager).handle();
-            case CUSTOMER_MANAGEMENT -> new ManagerCustomerManagementPage(manager).handle();
-            case SELLER_MANAGEMENT -> new ManagerSellerManagementPage(manager).handle();
-            case GLOBAL_DISCOUNT_CODE -> new ManagerGlobalDiscountCode(manager).handle();
-            case GLOBAL_MESSAGE -> new ManagerGlobalMessage(manager).handle();
-            case BACK -> stopRunning();
-            case EXIT -> System.exit(0);
+        int optionIndex = getIntOption(options.size()) - 1;
+
+        switch (options.get(optionIndex)) {
+            case "User management" -> new ManagerUserManagementPage(manager).handle();
+            case "Customer management" -> new ManagerCustomerManagementPage(manager).handle();
+            case "Seller management" -> new ManagerSellerManagementPage(manager).handle();
+            case "Global discount code" -> new ManagerGlobalDiscountCode(manager).handle();
+            case "Global message" -> new ManagerGlobalMessage(manager).handle();
+            case "Back" -> stopRunning();
+            case "Exit" -> System.exit(0);
             default -> {
             }
         }
-    }
-}
 
-enum ManagerMainMenuOption {
-    USER_MANAGEMENT, CUSTOMER_MANAGEMENT, SELLER_MANAGEMENT, 
-    GLOBAL_DISCOUNT_CODE, GLOBAL_MESSAGE, BACK, EXIT
+        fillOptions();
+    }
+
+    private void fillOptions() {
+        options.clear();
+
+        if (manager.isBlocked()) {
+            options.add("Back");
+            options.add("Exit");
+            return;
+        }
+
+        options.add("User management");
+        options.add("Customer management");
+        options.add("Seller management");
+        options.add("Global discount code");
+        options.add("Global message");
+        options.add("Back");
+        options.add("Exit");
+    }
 }
