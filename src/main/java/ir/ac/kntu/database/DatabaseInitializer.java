@@ -474,4 +474,27 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createSupporterAllowedRequestTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE "supporter_allowed_request" (
+                                supporter_id INTEGER NOT NULL,
+                                request_type TEXT NOT NULL CHECK (
+                                request_type IN (
+                                    'authentication', 
+                                    'quality_report', 
+                                    'order_discrepancy', 
+                                    'order_not_received', 
+                                    'setting')),
+                                PRIMARY KEY (supporter_id, request_type),
+                                FOREIGN KEY (supporter_id) REFERENCES supporter(user_id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
