@@ -313,5 +313,26 @@ public class ManagerDAO {
         } catch (SQLException e) {
             Printer.printError("updateManager: " + e.getMessage());
         }
+    }
+
+    public static Integer getCreatorOfManager(int managerId) {
+        String sql = "SELECT created_by FROM manager WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, managerId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            if (resultSet.next()) {
+                int createdBy = resultSet.getInt("created_by");
+                return resultSet.wasNull() ? null : createdBy;
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getCreatorOfManager -> " + e.getMessage());
+        }
+    
+        return null;
     }    
 }

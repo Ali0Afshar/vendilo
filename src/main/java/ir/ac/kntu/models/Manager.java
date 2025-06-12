@@ -57,4 +57,18 @@ public class Manager extends User {
     public void update() {
         ManagerDAO.updateManager(this);
     }
+
+
+    public boolean isManagerAbove(int managerId) {
+        Integer createdBy = ManagerDAO.getCreatorOfManager(managerId);
+    
+        while (createdBy != null) {
+            if (createdBy == getId()) {
+                return true;
+            }
+            createdBy = ManagerDAO.getCreatorOfManager(createdBy);
+        }
+    
+        return false;
+    }
 }

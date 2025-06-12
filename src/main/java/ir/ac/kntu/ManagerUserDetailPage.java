@@ -59,7 +59,10 @@ public class ManagerUserDetailPage extends MenuPage {
     private void fillOptions() {
         options.clear();
 
-        options.add("Edit user");
+        if (!(user instanceof Manager managerUser) || manager.isManagerAbove(managerUser.getId())) {
+            options.add("Edit user");
+        }
+
         options.add("Back");
         options.add("Exit");
     }
