@@ -53,4 +53,8 @@ public class Manager extends User {
         return "Username: " + username +
                 "\nPassword: " + getPassword();
     }
+
+    public void update() {
+        ManagerDAO.updateManager(this);
+    }
 }

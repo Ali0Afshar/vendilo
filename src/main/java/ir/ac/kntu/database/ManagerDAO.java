@@ -289,4 +289,29 @@ public class ManagerDAO {
             }
         }
     }    
+
+    public static void updateManager(Manager manager) {
+        String updateUserSql = "UPDATE user SET password = ? WHERE id = ?";
+        String updateManagerSql = "UPDATE manager SET username = ? WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement updateUserStmt = connection.prepareStatement(updateUserSql);
+             PreparedStatement updateManagerStmt = connection.prepareStatement(updateManagerSql)) {
+
+            connection.setAutoCommit(false);
+    
+            updateUserStmt.setString(1, manager.getPassword());
+            updateUserStmt.setInt(2, manager.getId());
+            updateUserStmt.executeUpdate();
+    
+            updateManagerStmt.setString(1, manager.getUsername());
+            updateManagerStmt.setInt(2, manager.getId());
+            updateManagerStmt.executeUpdate();
+    
+            connection.commit();
+            connection.setAutoCommit(true);
+        } catch (SQLException e) {
+            Printer.printError("updateManager: " + e.getMessage());
+        }
+    }    
 }

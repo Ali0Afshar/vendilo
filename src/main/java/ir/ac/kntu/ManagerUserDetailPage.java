@@ -45,7 +45,7 @@ public class ManagerUserDetailPage extends MenuPage {
                 } else if (user instanceof Supporter supporter) {
                     new ManagerEditSupporterPage(supporter).handle();
                 } else if (user instanceof Manager managerUser) {
-                    new ManagerEditManagerPage(manager, managerUser).handle();
+                    new ManagerEditManagerPage(managerUser).handle();
                 }
             }
             case "Back" -> stopRunning();
