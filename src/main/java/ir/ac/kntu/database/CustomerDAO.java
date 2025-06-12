@@ -129,7 +129,8 @@ public class CustomerDAO {
                     c.phone_number,
                     c.first_name,
                     c.last_name,
-                    u.password
+                    u.password,
+                    u.is_blocked
                 FROM customer c
                 JOIN user u ON c.user_id = u.id
                 WHERE c.email = ? OR c.phone_number = ?""";
@@ -149,8 +150,9 @@ public class CustomerDAO {
                 String firstName = resultSet.getString("first_name");
                 String lastName = resultSet.getString("last_name");
                 String password = resultSet.getString("password");
+                boolean isBlocked = resultSet.getBoolean("is_blocked");
 
-                return new Customer(userId, firstName, lastName, email, phoneNumber, password);
+                return new Customer(userId, firstName, lastName, email, phoneNumber, password, isBlocked);
             }
 
         } catch (SQLException e) {

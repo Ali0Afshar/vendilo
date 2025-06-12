@@ -8,8 +8,8 @@ public class Manager extends User {
     private String username;
     private Integer createdBy;
 
-    public Manager(int id, String password, String username, int createdBy) {
-        super(id, password);
+    public Manager(int id, String password, String username, int createdBy, boolean isBlocked) {
+        super(id, password, isBlocked);
         this.username = username;
         this.createdBy = createdBy;
     }

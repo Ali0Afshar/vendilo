@@ -28,8 +28,9 @@ public class Customer extends User {
     private List<Order> orders;
     private List<SupportTicket> tickets;
 
-    public Customer(int id, String firstName, String lastName, String email, String phoneNumber, String password) {
-        super(id, password);
+    public Customer(int id, String firstName, String lastName, String email,
+            String phoneNumber, String password, boolean isBlocked) {
+        super(id, password, isBlocked);
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;

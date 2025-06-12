@@ -154,7 +154,7 @@ public class SellerSignUpPage extends ActionPage {
     @Override
     public boolean onComplete() {
         seller = new Seller(-1, password, firstName, lastName, storeTitle,
-                nationalCode, phoneNumber, state, SellerStatus.REGISTERED);
+                nationalCode, phoneNumber, state, SellerStatus.REGISTERED, false);
         seller.setId(SellerDAO.addSeller(seller));
         Printer.printColored("Your store id is: " + seller.getStoreId(), TextColor.GREEN);
 

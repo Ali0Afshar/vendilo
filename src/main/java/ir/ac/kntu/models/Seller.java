@@ -27,8 +27,8 @@ public class Seller extends User {
     private final double SELLER_SHARE = 0.9;
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
-            String phoneNumber, String state, SellerStatus status) {
-        super(id, password);
+            String phoneNumber, String state, SellerStatus status, boolean isBlocked) {
+        super(id, password, isBlocked);
         this.firstName = firstName;
         this.lastName = lastName;
         this.storeTitle = storeTitle;
@@ -40,8 +40,8 @@ public class Seller extends User {
     }
 
     public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
-            String phoneNumber, String state, String storeId, SellerStatus status, String rejectedReason) {
-        super(id, password);
+            String phoneNumber, String state, String storeId, SellerStatus status, String rejectedReason, boolean isBlocked) {
+        super(id, password, isBlocked);
         this.firstName = firstName;
         this.lastName = lastName;
         this.storeTitle = storeTitle;
@@ -51,19 +51,6 @@ public class Seller extends User {
         this.storeId = storeId;
         this.status = status;
         this.rejectedReason = rejectedReason;
-    }
-
-    public Seller(int id, String password, String firstName, String lastName, String storeTitle, String nationalCode,
-            String phoneNumber, String state, String storeId) {
-        super(id, password);
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.storeTitle = storeTitle;
-        this.nationalCode = nationalCode;
-        this.phoneNumber = phoneNumber;
-        this.state = state;
-        this.storeId = storeId;
-        this.status = SellerStatus.REGISTERED;
     }
 
     public double getSellerShare() {

@@ -64,7 +64,7 @@ public class ManagerDAO {
 
     public static Manager isValidLogin(String username, String password) {
         String sql = """
-                SELECT u.id, m.created_by
+                SELECT u.id, u.is_blocked, m.created_by
                 FROM user u
                 JOIN manager m ON u.id = m.user_id
                 WHERE m.username = ? AND u.password = ?""";
@@ -80,8 +80,9 @@ public class ManagerDAO {
             if (resultSet.next()) {
                 int managerId = resultSet.getInt("id");
                 int createBy = resultSet.getInt("created_by");
+                boolean isBlocked = resultSet.getBoolean("is_blocked");
     
-                Manager manager = new Manager(managerId, username, password, createBy);
+                Manager manager = new Manager(managerId, username, password, createBy, isBlocked);
     
                 return manager;
             }
@@ -123,20 +124,30 @@ public class ManagerDAO {
     }
 
     private static Customer loadCustomer(Connection connection, int userId, String password) throws SQLException {
-        String sql = "SELECT email, first_name, last_name, phone_number FROM customer WHERE user_id = ?";
+        String sql = """
+                SELECT c.email, c.first_name, c.last_name, c.phone_number, u.is_blocked
+                FROM customer c
+                JOIN user u ON c.user_id = u.user_id
+                WHERE c.user_id = ?;""";
+
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 return new Customer(userId, rs.getString("first_name"), rs.getString("last_name"),
-                        rs.getString("email"), rs.getString("phone_number"), password);
+                        rs.getString("email"), rs.getString("phone_number"), password, rs.getBoolean("is_blocked"));
             }
         }
         return null;
     }
 
     private static Seller loadSeller(Connection connection, int userId, String password) throws SQLException {
-        String sql = "SELECT * FROM seller WHERE user_id = ?";
+        String sql = """
+                SELECT s.*, u.is_blocked
+                FROM seller s
+                JOIN user u ON s.user_id = u.user_id
+                WHERE s.user_id = ?;""";
+
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             ResultSet rs = stmt.executeQuery();
@@ -146,33 +157,44 @@ public class ManagerDAO {
                         rs.getString("store_title"), rs.getString("national_code"),
                         rs.getString("phone_number"), rs.getString("state"),
                         rs.getString("store_id"), SellerStatus.valueOf(rs.getString("status").toUpperCase()),
-                        rs.getString("rejection_reason"));
+                        rs.getString("rejection_reason"), rs.getBoolean("is_blocked"));
             }
         }
         return null;
     }
 
     private static Supporter loadSupporter(Connection connection, int userId, String password) throws SQLException {
-        String sql = "SELECT name, username FROM supporter WHERE user_id = ?";
+        String sql = """
+                SELECT s.name, s.username, u.is_blocked
+                FROM supporter s
+                JOIN user u ON s.user_id = u.user_id
+                WHERE s.user_id = ?;""";
+
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 List<SupportTicketType> allowedTicket = SupporterDAO.getAllowedTicketsForSupporter(connection, userId);
-                return new Supporter(userId, rs.getString("name"), rs.getString("username"), password, allowedTicket);
+                return new Supporter(userId, rs.getString("name"), rs.getString("username"),
+                        password, allowedTicket, rs.getBoolean("is_blocked"));
             }
         }
         return null;
     }
 
     private static Manager loadManager(Connection connection, int userId, String password) throws SQLException {
-        String sql = "SELECT username, created_by FROM manager WHERE user_id = ?";
+        String sql = """
+                SELECT u.is_blocked, m.created_by, m.username
+                FROM user u
+                JOIN manager m ON u.id = m.user_id
+                WHERE m.user_id = ?""";
+        
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 return new Manager(userId, password,
-                        rs.getString("username"), rs.getInt("created_by"));
+                        rs.getString("username"), rs.getInt("created_by"), rs.getBoolean("is_blocked"));
             }
         }
         return null;
@@ -210,7 +232,7 @@ public class ManagerDAO {
     
     private static void queryCustomers(Connection conn, List<User> users, String emailFilter) throws SQLException {
         String sql = """
-            SELECT u.id, u.password, c.email, c.first_name, c.last_name, c.phone_number
+            SELECT u.id, u.password, u.is_blocked, c.email, c.first_name, c.last_name, c.phone_number
             FROM user u
             JOIN customer c ON u.id = c.user_id
             """ + (emailFilter != null ? "WHERE c.email = ?" : "");
@@ -222,15 +244,17 @@ public class ManagerDAO {
 
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                users.add(new Customer(rs.getInt("id"), rs.getString("first_name"), rs.getString("last_name"),
-                        rs.getString("email"), rs.getString("phone_number"), rs.getString("password")));
+                users.add(new Customer(rs.getInt("id"),
+                        rs.getString("first_name"), rs.getString("last_name"),
+                        rs.getString("email"), rs.getString("phone_number"),
+                        rs.getString("password"), rs.getBoolean("is_blocked")));
             }
         }
     }
 
     private static void querySellers(Connection conn, List<User> users, String storeIdFilter) throws SQLException {
         String sql = """
-            SELECT u.id, u.password, s.*
+            SELECT u.id, u.password, u.is_blocked, s.*
             FROM user u
             JOIN seller s ON u.id = s.user_id
             """ + (storeIdFilter != null ? "WHERE s.store_id = ?" : "");
@@ -244,14 +268,14 @@ public class ManagerDAO {
                 rs.getString("store_title"), rs.getString("national_code"),
                 rs.getString("phone_number"), rs.getString("state"),
                 rs.getString("store_id"), SellerStatus.valueOf(rs.getString("status").toUpperCase()),
-                rs.getString("rejection_reason")));
+                rs.getString("rejection_reason"), rs.getBoolean("is_blocked")));
             }
         }
     }
     
     private static void querySupporters(Connection conn, List<User> users, String usernameFilter) throws SQLException {
         String sql = """
-            SELECT u.id, u.password, s.name, s.username
+            SELECT u.id, u.password, u.is_blocked, s.name, s.username
             FROM user u
             JOIN supporter s ON u.id = s.user_id
             """ + (usernameFilter != null ? "WHERE s.username = ?" : "");
@@ -264,14 +288,14 @@ public class ManagerDAO {
                 List<SupportTicketType> allowedTicket = SupporterDAO.getAllowedTicketsForSupporter(conn, supportId);
                 users.add(new Supporter(
                     supportId, rs.getString("name"), rs.getString("username"),
-                    rs.getString("password"), allowedTicket));
+                    rs.getString("password"), allowedTicket, rs.getBoolean("is_blocked")));
             }
         }
     }
     
     private static void queryManagers(Connection conn, List<User> users, String usernameFilter) throws SQLException {
         String sql = """
-            SELECT u.id, u.password, m.username, m.created_by
+            SELECT u.id, u.password, u.is_blocked m.username, m.created_by
             FROM user u
             JOIN manager m ON u.id = m.user_id
             """ + (usernameFilter != null ? "WHERE m.username = ?" : "");
@@ -280,12 +304,9 @@ public class ManagerDAO {
             if (usernameFilter != null) stmt.setString(1, usernameFilter);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                users.add(new Manager(
-                    rs.getInt("id"),
-                    rs.getString("password"),
-                    rs.getString("username"),
-                    rs.getInt("created_by")
-                ));
+                users.add(new Manager(rs.getInt("id"),
+                    rs.getString("password"),rs.getString("username"),
+                    rs.getInt("created_by"), rs.getBoolean("is_blocked")));
             }
         }
     }    

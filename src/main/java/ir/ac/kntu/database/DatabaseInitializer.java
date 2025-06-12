@@ -30,7 +30,8 @@ public class DatabaseInitializer {
                             CREATE TABLE IF NOT EXISTS user (
                             id INTEGER PRIMARY KEY AUTOINCREMENT,
                             type TEXT NOT NULL CHECK (type IN ('customer', 'seller', 'supporter')),
-                            password TEXT NOT NULL);""");
+                            password TEXT NOT NULL,
+                            is_blocked BOOLEAN NOT NULL DEFAULT FALSE);""");
                 }
             }
         } catch (SQLException e) {

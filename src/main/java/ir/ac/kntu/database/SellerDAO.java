@@ -159,7 +159,7 @@ public class SellerDAO {
 
     public static Seller isValidSellerLogin(String storeId, String password) {
         String sql = """
-                SELECT u.id, u.password, s.first_name, s.last_name, s.store_title,
+                SELECT u.id, u.password, u.is_blocked, s.first_name, s.last_name, s.store_title,
                     s.national_code, s.phone_number, s.state, s.store_id, s.status, s.rejection_reason
                 FROM user u
                 JOIN seller s ON u.id = s.user_id
@@ -176,9 +176,10 @@ public class SellerDAO {
             if (resultSet.next()) {
                 Seller seller = new Seller(resultSet.getInt("id"), password, resultSet.getString("first_name"),
                         resultSet.getString("last_name"), resultSet.getString("store_title"),
-                        resultSet.getString("national_code"),
-                        resultSet.getString("phone_number"), resultSet.getString("state"), storeId,
-                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()), resultSet.getString("rejection_reason"));
+                        resultSet.getString("national_code"), resultSet.getString("phone_number"),
+                        resultSet.getString("state"), storeId,
+                        SellerStatus.valueOf(resultSet.getString("status").toUpperCase()),
+                        resultSet.getString("rejection_reason"), resultSet.getBoolean("is_blocked"));
 
                 return seller;
             }
@@ -294,6 +295,7 @@ public class SellerDAO {
         String sql = """
                 SELECT
                     u.password,
+                    u.is_blocked.
                     s.first_name,
                     s.last_name,
                     s.store_title,
@@ -325,7 +327,8 @@ public class SellerDAO {
                         resultSet.getString("state"),
                         resultSet.getString("store_id"),
                         SellerStatus.valueOf(resultSet.getString("status").toUpperCase()),
-                        resultSet.getString("rejection_reason"));
+                        resultSet.getString("rejection_reason"),
+                        resultSet.getBoolean("is_blocked"));
 
                 return seller;
             }

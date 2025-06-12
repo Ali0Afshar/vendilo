@@ -61,7 +61,7 @@ public class SupporterDAO {
 
     public static Supporter isValidLogin(String username, String password) {
         String sql = """
-                SELECT u.id, u.password, s.name, s.username
+                SELECT u.id, u.password, u.is_blocked, s.name, s.username
                 FROM user u
                 JOIN supporter s ON u.id = s.user_id
                 WHERE s.username = ? AND u.password = ?""";
@@ -78,9 +78,10 @@ public class SupporterDAO {
                 int supporterId = resultSet.getInt("id");
                 String name = resultSet.getString("name");
                 String pwd = resultSet.getString("password");
+                boolean isBlocked = resultSet.getBoolean("is_blocked");
                 List<SupportTicketType> allowedTicket = getAllowedTicketsForSupporter(connection, supporterId);
     
-                Supporter supporter = new Supporter(supporterId, name, username, pwd, allowedTicket);
+                Supporter supporter = new Supporter(supporterId, name, username, pwd, allowedTicket, isBlocked);
     
                 return supporter;
             }

@@ -170,8 +170,8 @@ public class ManagerAddUsersPage extends ActionPage {
     @Override
     public boolean onComplete() {
         boolean result = switch (type) {
-            case "manager" -> new Manager(-1, password, username, manager.getId()).addToDatabase();
-            case "supporter" -> new Supporter(-1, supporterName, username, password, allowedTypes).addToDatabase();
+            case "manager" -> new Manager(-1, password, username, manager.getId(), false).addToDatabase();
+            case "supporter" -> new Supporter(-1, supporterName, username, password, allowedTypes, false).addToDatabase();
             default -> false;
         };
 

@@ -12,8 +12,9 @@ public class Supporter extends User {
 
     private List<SupportTicketType> allowedTicket;
 
-    public Supporter(int id, String name, String username, String password, List<SupportTicketType> allowedTicket) {
-        super(id, password);
+    public Supporter(int id, String name, String username, String password,
+            List<SupportTicketType> allowedTicket, boolean isBlocked) {
+        super(id, password, isBlocked);
 
         this.name = name;
         this.username = username;
