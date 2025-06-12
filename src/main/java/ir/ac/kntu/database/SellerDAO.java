@@ -360,4 +360,35 @@ public class SellerDAO {
 
         return false;
     }
+
+    public static void updateSeller(Seller seller) {
+        String updateUserSql = "UPDATE user SET password = ? WHERE id = ?";
+        String updateSellerSql = "UPDATE seller SET first_name = ?, last_name = ?, store_title = ?, national_code = ?, phone_number = ?, state = ?, store_id = ? WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement updateUserStmt = connection.prepareStatement(updateUserSql);
+             PreparedStatement updateSellerStmt = connection.prepareStatement(updateSellerSql)) {
+    
+            connection.setAutoCommit(false);
+    
+            updateUserStmt.setString(1, seller.getPassword());
+            updateUserStmt.setInt(2, seller.getId());
+            updateUserStmt.executeUpdate();
+    
+            updateSellerStmt.setString(1, seller.getFirstName());
+            updateSellerStmt.setString(2, seller.getLastName());
+            updateSellerStmt.setString(3, seller.getStoreTitle());
+            updateSellerStmt.setString(4, seller.getNationalCode());
+            updateSellerStmt.setString(5, seller.getPhoneNumber());
+            updateSellerStmt.setString(6, seller.getState());
+            updateSellerStmt.setString(7, seller.getStoreId());
+            updateSellerStmt.setInt(8, seller.getId());
+            updateSellerStmt.executeUpdate();
+    
+            connection.commit();
+            connection.setAutoCommit(true);
+        } catch (SQLException e) {
+            Printer.printError("updateSeller: " + e.getMessage());
+        }
+    }    
 }

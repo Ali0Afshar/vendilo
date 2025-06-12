@@ -219,4 +219,8 @@ public class Seller extends User {
 
         return details;
     }
+
+    public void update() {
+        SellerDAO.updateSeller(this);
+    }
 }
