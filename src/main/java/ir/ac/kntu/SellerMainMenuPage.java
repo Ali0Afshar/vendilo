@@ -21,15 +21,22 @@ public class SellerMainMenuPage extends MenuPage {
     public void printMenu() {
         String title = "Main Menu";
         String message = "Choice option";
+        String description;
+
+        if (seller.isBlocked()) {
+            description = "You blocked by manager";
+            Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
+            return;
+        }
 
         switch (seller.getStatus()) {
             case APPROVED -> Printer.printMenu(title, options.toArray(new String[0]), message);
             case REJECTED -> {
-                String description = "Your registration request rejected because:\n" + seller.getRejectedReason();
+                description = "Your registration request rejected because:\n" + seller.getRejectedReason();
                 Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
             }
             case REGISTERED, IN_PROGRESS -> {
-                String description = "Your registration request has not yet been approved and is in stage " +
+                description = "Your registration request has not yet been approved and is in stage " +
                         seller.getStatus() + ".";
                 Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
             }
@@ -58,6 +65,12 @@ public class SellerMainMenuPage extends MenuPage {
 
     private void fillOptions() {
         options.clear();
+
+        if (seller.isBlocked()) {
+            options.add("Back");
+            options.add("Exit");
+            return;    
+        }
 
         switch (seller.getStatus()) {
             case APPROVED -> {
