@@ -239,6 +239,10 @@ public class Customer extends User {
         setPassword(newPassword);
     }
 
+    public void update() {
+        CustomerDAO.updateCustomer(this);
+    }
+
     public void newTicket(SupportTicket ticket) {
         HelperCustomerDAO.addSupportTicket(getId(), ticket);
         tickets = null;

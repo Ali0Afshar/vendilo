@@ -481,4 +481,31 @@ public class CustomerDAO {
             Printer.printError("Error updating address: " + e.getMessage());
         }
     }
+
+    public static void updateCustomer(Customer customer) {
+        String updateUserSql = "UPDATE user SET password = ? WHERE id = ?";
+        String updateCustomerSql = "UPDATE customer SET first_name = ?, last_name = ?, email = ?, phone_number = ? WHERE user_id = ?";
+    
+        try (Connection connection = Database.getConnection();
+            PreparedStatement updateUserStmt = connection.prepareStatement(updateUserSql);
+            PreparedStatement updateCustomerStmt = connection.prepareStatement(updateCustomerSql)) {
+                connection.setAutoCommit(false);
+    
+            updateUserStmt.setString(1, customer.getPassword());
+            updateUserStmt.setInt(2, customer.getId());
+            updateUserStmt.executeUpdate();
+    
+            updateCustomerStmt.setString(1, customer.getFirstName());
+            updateCustomerStmt.setString(2, customer.getLastName());
+            updateCustomerStmt.setString(3, customer.getEmail());
+            updateCustomerStmt.setString(4, customer.getPhoneNumber());
+            updateCustomerStmt.setInt(5, customer.getId());
+            updateCustomerStmt.executeUpdate();
+    
+            connection.commit();
+            connection.setAutoCommit(true);
+        } catch (SQLException e) {
+            Printer.printError("updateCustomer: " + e.getMessage());
+        }
+    }    
 }
