@@ -373,4 +373,43 @@ public class SupporterDAO {
     
         return orders;
     }
+
+    public static void updateSupporter(Supporter supporter) {
+        String updateUserSql = "UPDATE user SET password = ? WHERE id = ?";
+        String updateSupporterSql = "UPDATE supporter SET name = ?, username = ? WHERE user_id = ?";
+        String deleteOldRequestsSql = "DELETE FROM supporter_allowed_request WHERE supporter_id = ?";
+        String insertRequestSql = "INSERT INTO supporter_allowed_request (supporter_id, request_type) VALUES (?, ?)";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement updateUserStmt = connection.prepareStatement(updateUserSql);
+             PreparedStatement updateSupporterStmt = connection.prepareStatement(updateSupporterSql);
+             PreparedStatement deleteOldRequestsStmt = connection.prepareStatement(deleteOldRequestsSql);
+             PreparedStatement insertRequestStmt = connection.prepareStatement(insertRequestSql)) {
+    
+            connection.setAutoCommit(false);
+    
+            updateUserStmt.setString(1, supporter.getPassword());
+            updateUserStmt.setInt(2, supporter.getId());
+            updateUserStmt.executeUpdate();
+    
+            updateSupporterStmt.setString(1, supporter.getName());
+            updateSupporterStmt.setString(2, supporter.getUsername());
+            updateSupporterStmt.setInt(3, supporter.getId());
+            updateSupporterStmt.executeUpdate();
+    
+            deleteOldRequestsStmt.setInt(1, supporter.getId());
+            deleteOldRequestsStmt.executeUpdate();
+    
+            for (SupportTicketType type : supporter.getAllowedTicket()) {
+                insertRequestStmt.setInt(1, supporter.getId());
+                insertRequestStmt.setString(2, type.name().toLowerCase());
+                insertRequestStmt.executeUpdate();
+            }
+    
+            connection.commit();
+            connection.setAutoCommit(true);
+        } catch (SQLException e) {
+            Printer.printError("updateSupporter: " + e.getMessage());
+        }
+    }    
 }
