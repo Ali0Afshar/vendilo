@@ -15,6 +15,32 @@ import ir.ac.kntu.models.Supporter;
 import ir.ac.kntu.util.Printer;
 
 public class SupporterDAO {
+    public static boolean addSupporter(Supporter supporter) {
+        int userId = UserDAO.addUser("supporter", supporter.getPassword());
+        if (userId == -1) {
+            Printer.printError("Failed to insert user.");
+            return false;
+        }
+    
+        String sql = "INSERT INTO supporter (user_id, name, username) VALUES (?, ?, ?)";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, userId);
+            statement.setString(2, supporter.getName());
+            statement.setString(3, supporter.getUsername());
+    
+            int rows = statement.executeUpdate();
+            return rows > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("addSupporter -> " + e.getMessage());
+        }
+        
+        return false;
+    }
+    
     public static boolean isExistUsername(String username) {
         String sql = "SELECT * FROM supporter WHERE username = ?";
         try (Connection connection = Database.getConnection();

@@ -19,6 +19,10 @@ public class Supporter extends User {
         this.username = username;
     }
 
+    public boolean addToDatabase() {
+        return SupporterDAO.addSupporter(this);
+    }
+
     public List<SupportTicketType> getAllowedTicket() {
         return allowedTicket;
     }
