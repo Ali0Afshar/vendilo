@@ -47,4 +47,10 @@ public class Manager extends User {
         return "Role: Manager" +
                 "\nUsername: " + username;
     }
+
+    @Override
+    public String getDetails() {
+        return "Username: " + username +
+                "\nPassword: " + getPassword();
+    }
 }

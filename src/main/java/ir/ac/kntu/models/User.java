@@ -26,4 +26,6 @@ public abstract class User {
     }
 
     public abstract String display();
+    
+    public abstract String getDetails();
 }

@@ -194,17 +194,24 @@ public class Customer extends User {
         return null;
     }
 
+    @Override
     public String display() {
         return "Role: Customer" +
                 "\nEmail: " + email;
     }
 
-    public String displayDetails() {
-        return "First name: " + firstName +
+    @Override
+    public String getDetails() {
+        String details = "First name: " + firstName +
                 "\nLast name: " + lastName +
                 "\nEmail: " + email +
                 "\nPhone number: " + phoneNumber +
                 "\nPassword: " + getPassword();
+
+        if (isSubscription()) {
+            details += "\n" + subscription.display();
+        }
+        return details;
     }
 
     public void updateEmail(String newEmail) {

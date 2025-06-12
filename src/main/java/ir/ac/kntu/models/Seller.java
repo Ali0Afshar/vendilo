@@ -195,6 +195,7 @@ public class Seller extends User {
         return result;
     }
 
+    @Override
     public String display() {
         return "Role: Seller" + 
                 "\nName: " + firstName + " " + lastName +
@@ -202,12 +203,20 @@ public class Seller extends User {
                 "Store code: " + storeId;
     }
 
-    public String displayDetails() {
-        return "Name: " + firstName + " " + lastName +
+    @Override
+    public String getDetails() {
+        String details = "Name: " + firstName + " " + lastName +
                 "\nStore title: " + storeTitle + " | " +
                 "Store code: " + storeId +
                 "\nNational code: " + nationalCode +
                 "\nPhone number: " + phoneNumber +
-                "\nState: " + state;
+                "\nState: " + state +
+                "\nStatus: " + status.name().toLowerCase();
+
+        if (status.equals(SellerStatus.REJECTED)) {
+            details += "\nRejected reason: " + rejectedReason;
+        }
+
+        return details;
     }
 }

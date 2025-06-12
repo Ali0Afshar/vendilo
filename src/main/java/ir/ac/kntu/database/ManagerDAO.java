@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.enums.SellerStatus;
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.models.Seller;
@@ -157,7 +158,8 @@ public class ManagerDAO {
             stmt.setInt(1, userId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                return new Supporter(userId, rs.getString("name"), rs.getString("username"), password);
+                List<SupportTicketType> allowedTicket = SupporterDAO.getAllowedTicketsForSupporter(connection, userId);
+                return new Supporter(userId, rs.getString("name"), rs.getString("username"), password, allowedTicket);
             }
         }
         return null;
@@ -258,12 +260,11 @@ public class ManagerDAO {
             if (usernameFilter != null) stmt.setString(1, usernameFilter);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
+                int supportId = rs.getInt("id");
+                List<SupportTicketType> allowedTicket = SupporterDAO.getAllowedTicketsForSupporter(conn, supportId);
                 users.add(new Supporter(
-                    rs.getInt("id"),
-                    rs.getString("name"),
-                    rs.getString("username"),
-                    rs.getString("password")
-                ));
+                    supportId, rs.getString("name"), rs.getString("username"),
+                    rs.getString("password"), allowedTicket));
             }
         }
     }

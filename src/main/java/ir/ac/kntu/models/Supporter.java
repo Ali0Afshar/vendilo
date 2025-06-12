@@ -12,11 +12,12 @@ public class Supporter extends User {
 
     private List<SupportTicketType> allowedTicket;
 
-    public Supporter(int id, String name, String username, String password) {
+    public Supporter(int id, String name, String username, String password, List<SupportTicketType> allowedTicket) {
         super(id, password);
 
         this.name = name;
         this.username = username;
+        this.allowedTicket = allowedTicket;
     }
 
     public boolean addToDatabase() {
@@ -59,5 +60,23 @@ public class Supporter extends User {
     public String display() {
         return "Role: Supporter" +
                 "\nUsername: " + username;
+    }
+
+    @Override
+    public String getDetails() {
+        String details = "Name: " + name +
+                "\nUsername: " + username +
+                "\nPassword: " + getPassword();
+
+        if (!allowedTicket.isEmpty()) {
+            details += "\nAllowed type: ";
+            int index = 1;
+
+            for (SupportTicketType type : allowedTicket) {
+                details += index++ + "." + type.name().toLowerCase() + " ";
+            }
+        }
+
+        return details;
     }
 }

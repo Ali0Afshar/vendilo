@@ -14,7 +14,7 @@ public class CustomerSettingPage extends MenuPage {
     @Override
     public void printMenu() {
         String title = "Setting";
-        String description = customer.displayDetails();
+        String description = customer.getDetails();
         String[] options = {"Change email", "Change phone number", "Change name", "Change last name", "Change password", "Back", "Exit"};
         String message = "Choice option";
         

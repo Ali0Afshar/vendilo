@@ -78,11 +78,9 @@ public class SupporterDAO {
                 int supporterId = resultSet.getInt("id");
                 String name = resultSet.getString("name");
                 String pwd = resultSet.getString("password");
+                List<SupportTicketType> allowedTicket = getAllowedTicketsForSupporter(connection, supporterId);
     
-                Supporter supporter = new Supporter(supporterId, name, username, pwd);
-    
-                List<SupportTicketType> allowedRequests = getAllowedRequestsForSupporter(supporterId);
-                supporter.setAllowedTicket(allowedRequests);
+                Supporter supporter = new Supporter(supporterId, name, username, pwd, allowedTicket);
     
                 return supporter;
             }
@@ -94,7 +92,7 @@ public class SupporterDAO {
         return null;
     }
 
-    private static List<SupportTicketType> getAllowedRequestsForSupporter(int supporterId) {
+    public static List<SupportTicketType> getAllowedTicketsForSupporter(Connection connection, int supporterId) {
         List<SupportTicketType> allowedRequests = new ArrayList<>();
     
         String sql = """
@@ -102,9 +100,7 @@ public class SupporterDAO {
             FROM supporter_allowed_request
             WHERE supporter_id = ?""";
     
-        try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-    
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, supporterId);
             ResultSet resultSet = statement.executeQuery();
     
