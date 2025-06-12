@@ -145,4 +145,117 @@ public class ManagerDAO {
         }
         return null;
     }
+
+    public static List<User> getFilteredUsers(List<String> types, String username) {
+        List<User> users = new ArrayList<>();
+    
+        boolean filterByType = types != null && !types.isEmpty();
+        boolean filterByUsername = username != null && !username.isEmpty();
+    
+        if (!filterByType && !filterByUsername) {
+            return getAllUsers();
+        }
+    
+        try (Connection connection = Database.getConnection()) {
+            if (!filterByType || types.contains("customer")) {
+                queryCustomers(connection, users, filterByUsername ? username : null);
+            }
+            if (!filterByType || types.contains("seller")) {
+                querySellers(connection, users, filterByUsername ? username : null);
+            }
+            if (!filterByType || types.contains("supporter")) {
+                querySupporters(connection, users, filterByUsername ? username : null);
+            }
+            if (!filterByType || types.contains("manager")) {
+                queryManagers(connection, users, filterByUsername ? username : null);
+            }
+        } catch (SQLException e) {
+            Printer.printError("getFilteredUsers -> " + e.getMessage());
+        }
+    
+        return users;
+    }
+    
+    private static void queryCustomers(Connection conn, List<User> users, String emailFilter) throws SQLException {
+        String sql = """
+            SELECT u.id, u.password, c.email, c.first_name, c.last_name, c.phone_number
+            FROM user u
+            JOIN customer c ON u.id = c.user_id
+            """ + (emailFilter != null ? "WHERE c.email = ?" : "");
+    
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            if (emailFilter != null) {
+                stmt.setString(1, emailFilter);
+            }
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                users.add(new Customer(rs.getInt("id"), rs.getString("first_name"), rs.getString("last_name"),
+                        rs.getString("email"), rs.getString("phone_number"), rs.getString("password")));
+            }
+        }
+    }
+
+    private static void querySellers(Connection conn, List<User> users, String storeIdFilter) throws SQLException {
+        String sql = """
+            SELECT u.id, u.password, s.*
+            FROM user u
+            JOIN seller s ON u.id = s.user_id
+            """ + (storeIdFilter != null ? "WHERE s.store_id = ?" : "");
+    
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            if (storeIdFilter != null) stmt.setString(1, storeIdFilter);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                users.add(new Seller(rs.getInt("id"), rs.getString("password"),
+                rs.getString("first_name"), rs.getString("last_name"),
+                rs.getString("store_title"), rs.getString("national_code"),
+                rs.getString("phone_number"), rs.getString("state"),
+                rs.getString("store_id"), SellerStatus.valueOf(rs.getString("status").toUpperCase()),
+                rs.getString("rejection_reason")));
+            }
+        }
+    }
+    
+    private static void querySupporters(Connection conn, List<User> users, String usernameFilter) throws SQLException {
+        String sql = """
+            SELECT u.id, u.password, s.name, s.username
+            FROM user u
+            JOIN supporter s ON u.id = s.user_id
+            """ + (usernameFilter != null ? "WHERE s.username = ?" : "");
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            if (usernameFilter != null) stmt.setString(1, usernameFilter);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                users.add(new Supporter(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("username"),
+                    rs.getString("password")
+                ));
+            }
+        }
+    }
+    
+    private static void queryManagers(Connection conn, List<User> users, String usernameFilter) throws SQLException {
+        String sql = """
+            SELECT u.id, u.password, m.username, m.created_by
+            FROM user u
+            JOIN manager m ON u.id = m.user_id
+            """ + (usernameFilter != null ? "WHERE m.username = ?" : "");
+    
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            if (usernameFilter != null) stmt.setString(1, usernameFilter);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                users.add(new Manager(
+                    rs.getInt("id"),
+                    rs.getString("password"),
+                    rs.getString("username"),
+                    rs.getInt("created_by")
+                ));
+            }
+        }
+    }    
 }

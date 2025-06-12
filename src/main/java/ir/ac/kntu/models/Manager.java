@@ -34,6 +34,10 @@ public class Manager extends User {
         return ManagerDAO.getAllUsers();
     }
 
+    public List<User> getFilteredUsers(List<String> type, String username) {
+        return ManagerDAO.getFilteredUsers(type, username);
+    }
+
     @Override
     public String display() {
         return "Role: Manager" +
