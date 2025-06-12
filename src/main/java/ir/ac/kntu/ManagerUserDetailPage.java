@@ -3,6 +3,7 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.enums.TextColor;
 import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.models.MenuPage;
@@ -48,6 +49,14 @@ public class ManagerUserDetailPage extends MenuPage {
                     new ManagerEditManagerPage(managerUser).handle();
                 }
             }
+            case "Unblock user" -> {
+                user.updateBlockStatus(false);
+                Printer.printColored("User successfully unblocked", TextColor.GREEN);
+            }
+            case "Block user" -> {
+                user.updateBlockStatus(true);
+                Printer.printColored("User successfully blocked", TextColor.GREEN);
+            }
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {}
@@ -61,6 +70,11 @@ public class ManagerUserDetailPage extends MenuPage {
 
         if (!(user instanceof Manager managerUser) || manager.isManagerAbove(managerUser.getId())) {
             options.add("Edit user");
+            if (user.isBlocked()) {
+                options.add("Unblock user");
+            } else {
+                options.add("Block user");
+            }
         }
 
         options.add("Back");
