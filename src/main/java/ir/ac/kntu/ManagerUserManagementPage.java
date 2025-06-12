@@ -46,6 +46,7 @@ public class ManagerUserManagementPage extends MenuPage {
                 filterPage.handle();
                 if (filterPage.getFilteredUsers() != null) {
                     users = filterPage.getFilteredUsers();
+                    index = 0;
                 }
             }
             case "Add users" -> new ManagerAddUsersPage(manager).handle();
@@ -66,6 +67,8 @@ public class ManagerUserManagementPage extends MenuPage {
         options.clear();
 
         if (users.isEmpty()) {
+            options.add("Filter users");
+            options.add("Add users");
             options.add("Back");
             options.add("Exit");
             return;
