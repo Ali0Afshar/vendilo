@@ -3,8 +3,11 @@ package ir.ac.kntu;
 import java.util.ArrayList;
 import java.util.List;
 
+import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.models.MenuPage;
+import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.models.Supporter;
 import ir.ac.kntu.models.User;
 import ir.ac.kntu.util.Printer;
 
@@ -34,7 +37,17 @@ public class ManagerUserDetailPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Edit user" -> new ManagerEditUserPage(manager, user).handle();
+            case "Edit user" -> {
+                if (user instanceof Customer customer) {
+                    new ManagerEditCustomerPage(customer).handle();
+                } else if (user instanceof Seller seller) {
+                    new ManagerEditSellerPage(seller).handle();
+                } else if (user instanceof Supporter supporter) {
+                    new ManagerEditSupporterPage(supporter).handle();
+                } else if (user instanceof Manager managerUser) {
+                    new ManagerEditManagerPage(manager, managerUser).handle();
+                }
+            }
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {}
