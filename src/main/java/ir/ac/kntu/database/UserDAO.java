@@ -231,4 +231,19 @@ public class UserDAO {
 
         return null;
     }
+
+    public static void updateBlockStatus(int userId, boolean isBlocked) {
+        String sql = "UPDATE user SET is_blocked = ? WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setBoolean(1, isBlocked);
+            statement.setInt(2, userId);
+
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            Printer.printError("updateBlockStatus -> " + e.getMessage());
+        }
+    }
 }

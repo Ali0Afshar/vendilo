@@ -1,5 +1,7 @@
 package ir.ac.kntu.models;
 
+import ir.ac.kntu.database.UserDAO;
+
 public abstract class User {
     private int id;
     private String password;
@@ -28,6 +30,11 @@ public abstract class User {
     }
 
     public void setBlocked(boolean isBlocked) {
+        this.isBlocked = isBlocked;
+    }
+
+    public void updateBlockStatus(boolean isBlocked) {
+        UserDAO.updateBlockStatus(id, isBlocked);
         this.isBlocked = isBlocked;
     }
 
