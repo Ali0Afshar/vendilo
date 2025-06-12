@@ -14,6 +14,10 @@ public class Manager extends User {
         this.createdBy = createdBy;
     }
 
+    public boolean addToDatabase() {
+        return ManagerDAO.addManager(this);
+    }
+
     public String getUsername() {
         return username;
     }

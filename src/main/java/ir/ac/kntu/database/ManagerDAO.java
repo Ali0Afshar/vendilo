@@ -13,6 +13,36 @@ import ir.ac.kntu.models.User;
 import ir.ac.kntu.util.Printer;
 
 public class ManagerDAO {
+    public static boolean addManager(Manager manager) {
+        int userId = UserDAO.addUser("manager", manager.getPassword());
+        if (userId == -1) {
+            Printer.printError("Failed to insert user.");
+            return false;
+        }
+    
+        String sql = "INSERT INTO manager (user_id, username, created_by) VALUES (?, ?, ?)";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+    
+            statement.setInt(1, userId);
+            statement.setString(2, manager.getUsername());
+            if (manager.getCreatedBy() != null) {
+                statement.setInt(3, manager.getCreatedBy());
+            } else {
+                statement.setNull(3, java.sql.Types.INTEGER);
+            }
+    
+            int rows = statement.executeUpdate();
+            return rows > 0;
+    
+        } catch (SQLException e) {
+            Printer.printError("addManager -> " + e.getMessage());
+        }
+
+        return false;
+    }
+    
     public static boolean isExistUsername(String username) {
         String sql = "SELECT * FROM manager WHERE username = ?";
         try (Connection connection = Database.getConnection();
