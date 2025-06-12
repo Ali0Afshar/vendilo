@@ -1,5 +1,9 @@
 package ir.ac.kntu;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.enums.TextColor;
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.Manager;
@@ -13,8 +17,10 @@ public class ManagerAddUsersPage extends ActionPage {
     private String supporterName;
     private String username;
     private String password;
+    private List<SupportTicketType> allowedTypes = new ArrayList<>();
 
-    private final int SUPPORTER_STEP_COUNT = 4;
+    private final SupportTicketType[] ALL_TICKET_TYPE = SupportTicketType.values();
+    private final int SUPPORTER_STEP_COUNT = 5;
     private final int MANAGER_STEP_COUNT = 3;
 
     public ManagerAddUsersPage(Manager manager) {
@@ -45,6 +51,9 @@ public class ManagerAddUsersPage extends ActionPage {
             case 1 -> Printer.typeText("Please enter supporter name: ");
             case 2 -> Printer.typeText("Please enter username: ");
             case 3 -> Printer.typeText("Please enter password: ");
+            case 4 -> Printer.typeText(
+                "Please specify the ticket types allowed for this supporter in this format (e.g., 1-3)\n" +
+                "(1.authentication 2.quality_report 3.order_discrepancy 4.order_not_received 5.setting): ");
             default -> {
             }
         }
@@ -112,7 +121,6 @@ public class ManagerAddUsersPage extends ActionPage {
                     Printer.printError("invalid name format");
                     return;
                 }
-
                 supporterName = input;
                 nextStep();
             }
@@ -121,7 +129,6 @@ public class ManagerAddUsersPage extends ActionPage {
                     Printer.printError("invalid username format");
                     return;
                 }
-
                 username = input;
                 nextStep();
             }
@@ -130,8 +137,17 @@ public class ManagerAddUsersPage extends ActionPage {
                     Printer.printError("invalid password format");
                     return;
                 }
-
                 password = input;
+                nextStep();
+            }
+            case 4 -> {
+                if (!input.matches("^(?:(1|2|3|4|5)(-(?!\\1)(1|2|3|4|5)){0,4})$")) {
+                    Printer.printError("Invalid format");
+                    return;
+                }
+                for (String indexStr : input.split("-")) {
+                    allowedTypes.add(ALL_TICKET_TYPE[Integer.parseInt(indexStr) - 1]);
+                }
                 nextStep();
             }
             default -> {}
@@ -155,7 +171,7 @@ public class ManagerAddUsersPage extends ActionPage {
     public boolean onComplete() {
         boolean result = switch (type) {
             case "manager" -> new Manager(-1, password, username, manager.getId()).addToDatabase();
-            case "supporter" -> new Supporter(-1, supporterName, username, password).addToDatabase();
+            case "supporter" -> new Supporter(-1, supporterName, username, password, allowedTypes).addToDatabase();
             default -> false;
         };
 
