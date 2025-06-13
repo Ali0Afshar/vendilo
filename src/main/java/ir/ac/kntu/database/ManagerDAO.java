@@ -12,6 +12,7 @@ import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.models.Seller;
 import ir.ac.kntu.models.Supporter;
 import ir.ac.kntu.models.User;
+import ir.ac.kntu.models.VendiloPlus;
 import ir.ac.kntu.util.Printer;
 
 public class ManagerDAO {
@@ -369,13 +370,13 @@ public class ManagerDAO {
             LEFT JOIN wallet w ON c.user_id = w.user_id
             LEFT JOIN `transaction` t ON w.id = t.wallet_id
             GROUP BY c.user_id""";
-    
+
         List<CustomerSummary> result = new ArrayList<>();
-    
+
         try (Connection connection = Database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet rs = statement.executeQuery()) {
-    
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet rs = statement.executeQuery()) {
+
             while (rs.next()) {
                 int userId = rs.getInt("user_id");
                 String firstName = rs.getString("first_name");
@@ -383,14 +384,21 @@ public class ManagerDAO {
                 String email = rs.getString("email");
                 String phoneNumber = rs.getString("phone_number");
                 double totalNegativeAbs = rs.getDouble("total_negative_abs");
-    
-                result.add(new CustomerSummary(userId, firstName, lastName, email, phoneNumber, totalNegativeAbs));
+
+                CustomerSummary summary = new CustomerSummary(userId, firstName, lastName, email, phoneNumber, totalNegativeAbs);
+
+                VendiloPlus plus = VendiloPlusDAO.getSubscriptionById(connection, userId);
+                if (plus != null) {
+                    summary.setVendiloPlus(plus);
+                }
+
+                result.add(summary);
             }
-    
+
         } catch (SQLException e) {
             Printer.printError("getCustomerSummaries -> " + e.getMessage());
         }
-    
+
         return result;
-    }    
+    }
 }

@@ -10,11 +10,19 @@ import ir.ac.kntu.util.Printer;
 
 public class VendiloPlusDAO {
     public static VendiloPlus getSubscriptionById(int customerId) {
+        try (Connection connection = Database.getConnection()) {
+            return getSubscriptionById(connection, customerId);
+        } catch (SQLException e) {
+            Printer.printError("getSubscriptionById -> " + e.getMessage());
+        }
+    
+        return null;
+    }    
+
+    public static VendiloPlus getSubscriptionById(Connection connection, int customerId) {
         String sql = "SELECT * FROM vendilo_plus WHERE customer_id = ?";
 
-        try (Connection connection = Database.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, customerId);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
