@@ -1,6 +1,5 @@
 package ir.ac.kntu;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.models.ActionPage;
@@ -9,6 +8,7 @@ import ir.ac.kntu.models.SellerSummary;
 import ir.ac.kntu.util.Printer;
 
 public class SearchSellerPage extends ActionPage {
+    private Manager manager;
     private String storeId;
     private SellerSummary selectedSummary;
 
@@ -16,7 +16,8 @@ public class SearchSellerPage extends ActionPage {
 
     private final int STEP_COUNT = 1;
 
-    public SearchSellerPage(List<SellerSummary> sellerSummaries) {
+    public SearchSellerPage(Manager manager, List<SellerSummary> sellerSummaries) {
+        this.manager = manager;
         this.sellerSummaries = sellerSummaries;
     }
 
@@ -65,6 +66,6 @@ public class SearchSellerPage extends ActionPage {
 
     @Override
     public void nextPage() {
-        new SellerSummaryDetailPage(selectedSummary).handle();
+        new SellerSummaryDetailPage(manager, selectedSummary).handle();
     }
 }

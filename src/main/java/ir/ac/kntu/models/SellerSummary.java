@@ -20,4 +20,9 @@ public class SellerSummary {
     public String display() {
         return "Store id: " + seller.getStoreId() + " -> " + "Total sales amount last month: " + totalAmount;
     }
+
+    public String getDetails() {
+        return seller.getDetails() +
+                "\nTotal sales amount last month: " + totalAmount;
+    }
 }

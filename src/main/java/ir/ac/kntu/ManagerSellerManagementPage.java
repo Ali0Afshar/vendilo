@@ -41,14 +41,14 @@ public class ManagerSellerManagementPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Search seller" -> new SearchSellerPage(summaries).handle();
+            case "Search seller" -> new SearchSellerPage(manager, summaries).handle();
             case "Previous" -> index -= MAX_SUMMARY_COUNT_DISPLAY;
             case "Next" -> index += MAX_SUMMARY_COUNT_DISPLAY;
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {
                 SellerSummary selectedSummary = summaries.get(index + optionIndex);
-                new SellerSummaryDetailPage(selectedSummary).handle();
+                new SellerSummaryDetailPage(manager, selectedSummary).handle();
             }
         }
 
