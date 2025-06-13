@@ -2,16 +2,19 @@ package ir.ac.kntu.models;
 
 import java.util.List;
 
+import ir.ac.kntu.enums.DiscountCodeType;
+
 public class PercentageDiscount extends DiscountCode {
     private double discountPercentage;
 
     public PercentageDiscount(String code, int count, boolean isGlobal, boolean isUnlimited,
             List<Integer> eligiblesCustomers, double discountPercentage) {
-        super(code, count, isGlobal, isUnlimited, eligiblesCustomers);
+        super(DiscountCodeType.PERCENTAGE, code, count, isGlobal, isUnlimited, eligiblesCustomers);
         setDiscountPercentage(discountPercentage);
     }
 
-    public double getDiscountPercentage() {
+    @Override
+    public double getAmount() {
         return discountPercentage;
     }
 

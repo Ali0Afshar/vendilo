@@ -2,12 +2,14 @@ package ir.ac.kntu.models;
 
 import java.util.List;
 
+import ir.ac.kntu.enums.DiscountCodeType;
+
 public class FixAmountDiscount extends DiscountCode {
     private double discountAmount;
 
     public FixAmountDiscount(String code, int count, boolean isGlobal, boolean isUnlimited,
             List<Integer> eligiblesCustomers, double discountAmount) {
-        super(code, count, isGlobal, isUnlimited, eligiblesCustomers);
+        super(DiscountCodeType.FIXED_AMOUNT, code, count, isGlobal, isUnlimited, eligiblesCustomers);
         setDiscountAmount(discountAmount);
     }
 
@@ -17,6 +19,11 @@ public class FixAmountDiscount extends DiscountCode {
         }
 
         this.discountAmount = discountAmount;
+    }
+
+    @Override
+    public double getAmount() {
+        return discountAmount;
     }
 
     @Override
