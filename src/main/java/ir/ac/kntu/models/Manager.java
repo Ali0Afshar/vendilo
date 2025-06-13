@@ -2,6 +2,7 @@ package ir.ac.kntu.models;
 
 import java.util.List;
 
+import ir.ac.kntu.database.DiscountCodeDAO;
 import ir.ac.kntu.database.ManagerDAO;
 import ir.ac.kntu.database.VendiloPlusDAO;
 
@@ -79,5 +80,9 @@ public class Manager extends User {
 
     public void addToVendiloPlus(int customerId, VendiloPlus vendiloPlus) {
         VendiloPlusDAO.addOrUpdateVendiloPlus(customerId, vendiloPlus);
+    }
+
+    public void addNewDiscountCode(DiscountCode discountCode) {
+        DiscountCodeDAO.insertDiscountCode(discountCode);
     }
 }

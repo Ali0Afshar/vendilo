@@ -140,4 +140,87 @@ public class DiscountCodeDAO {
             Printer.printError("reduceCount -> " + e.getMessage());
         }
     }
+
+    public static boolean insertDiscountCode(DiscountCode discount) {
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+    
+            int discountId = insertDiscount(connection, discount);
+            if (discountId == -1) {
+                connection.rollback();
+                connection.setAutoCommit(true);
+                return false;
+            }
+    
+            discount.setId(discountId);
+    
+            if (!discount.isGlobal()) {
+                boolean success = insertEligibleCustomers(connection, discountId, discount.getEligiblesCustomers());
+                if (!success) {
+                    connection.rollback();
+                    connection.setAutoCommit(true);
+                    return false;
+                }
+            }
+    
+            connection.commit();
+            connection.setAutoCommit(true);
+            return true;
+        } catch (SQLException e) {
+            Printer.printError("insertDiscountCode -> " + e.getMessage());
+        }
+
+        return false;
+    }
+
+    private static int insertDiscount(Connection connection, DiscountCode discount) {
+        String sql = """
+            INSERT INTO discount_code (code, count, is_global, is_unlimited, type, amount)
+            VALUES (?, ?, ?, ?, ?, ?)""";
+    
+        try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setString(1, discount.getCode());
+            stmt.setInt(2, discount.getCount());
+            stmt.setBoolean(3, discount.isGlobal());
+            stmt.setBoolean(4, discount.isUnlimited());
+            stmt.setString(5, discount.getType().name());
+            stmt.setDouble(6, discount.getAmount());
+    
+            stmt.executeUpdate();
+    
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("insertDiscount -> " + e.getMessage());
+        }
+    
+        return -1;
+    }
+    
+    private static boolean insertEligibleCustomers(Connection connection, int discountId, List<Integer> customers) {
+        if (customers == null || customers.isEmpty()) {
+            return true;
+        }
+    
+        String sql = "INSERT INTO eligible_customer (discount_id, customer_id) VALUES (?, ?)";
+    
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            for (int customerId : customers) {
+                stmt.setInt(1, discountId);
+                stmt.setInt(2, customerId);
+                stmt.addBatch();
+            }
+            stmt.executeBatch();
+            return true;
+    
+        } catch (SQLException e) {
+            Printer.printError("insertEligibleCustomers -> " + e.getMessage());
+        }
+
+        return false;
+    }    
 }
