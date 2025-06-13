@@ -35,7 +35,7 @@ public class CustomerSummaryDetailPage extends MenuPage {
 
         switch (options.get(optionIndex)) {
             case "Discount code" -> new CreateDiscountCodePage().handle();
-            case "Vendilo plus" -> new AddToVendiloPlusPage().handle();
+            case "Vendilo plus" -> new AddToVendiloPlusPage(manager, summary).handle();
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {}
