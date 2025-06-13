@@ -17,6 +17,10 @@ public class SellerSummary {
         return totalAmount;
     }
 
+    public void setTotalAmount(double totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
     public String display() {
         return "Store id: " + seller.getStoreId() + " -> " + "Total sales amount last month: " + totalAmount;
     }

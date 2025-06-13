@@ -89,4 +89,9 @@ public class Manager extends User {
     public void addNewDiscountCode(DiscountCode discountCode) {
         DiscountCodeDAO.insertDiscountCode(discountCode);
     }
+
+    public void rewardToSeller(Seller seller, double rewardAmount) {
+        seller.getWallet().increaseBalance(rewardAmount);
+        seller.getWallet().addTransaction(rewardAmount);
+    }
 }
