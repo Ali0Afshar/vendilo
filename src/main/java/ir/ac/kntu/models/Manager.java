@@ -71,4 +71,8 @@ public class Manager extends User {
     
         return false;
     }
+
+    public List<CustomerSummary> getCustomerSummaries() {
+        return ManagerDAO.getCustomerSummaries();
+    }
 }
