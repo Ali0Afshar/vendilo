@@ -34,7 +34,7 @@ public class SellerSummaryDetailPage extends MenuPage {
         int optionIndex = getIntOption(options.size()) - 1;
 
         switch (options.get(optionIndex)) {
-            case "Reward this seller" -> new RewardToSeller(manager).handle();
+            case "Reward this seller" -> new RewardToSeller(manager, summary).handle();
             case "Back" -> stopRunning();
             case "Exit" -> System.exit(0);
             default -> {}
