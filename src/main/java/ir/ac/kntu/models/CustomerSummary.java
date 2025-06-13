@@ -19,6 +19,10 @@ public class CustomerSummary {
         this.totalAmount = totalAmount;
     }
 
+    public int getUserId() {
+        return userId;
+    }
+
     public void setVendiloPlus(VendiloPlus vendiloPlus) {
         this.vendiloPlus = vendiloPlus;
     }

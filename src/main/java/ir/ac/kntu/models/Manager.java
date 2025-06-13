@@ -3,6 +3,7 @@ package ir.ac.kntu.models;
 import java.util.List;
 
 import ir.ac.kntu.database.ManagerDAO;
+import ir.ac.kntu.database.VendiloPlusDAO;
 
 public class Manager extends User {
     private String username;
@@ -74,5 +75,9 @@ public class Manager extends User {
 
     public List<CustomerSummary> getCustomerSummaries() {
         return ManagerDAO.getCustomerSummaries();
+    }
+
+    public void addToVendiloPlus(int customerId, VendiloPlus vendiloPlus) {
+        VendiloPlusDAO.addOrUpdateVendiloPlus(customerId, vendiloPlus);
     }
 }
