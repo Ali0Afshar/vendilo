@@ -78,6 +78,10 @@ public class Manager extends User {
         return ManagerDAO.getCustomerSummaries();
     }
 
+    public List<SellerSummary> getSellerSummaries() {
+        return ManagerDAO.getSellerSummaries();
+    }
+
     public void addToVendiloPlus(int customerId, VendiloPlus vendiloPlus) {
         VendiloPlusDAO.addOrUpdateVendiloPlus(customerId, vendiloPlus);
     }

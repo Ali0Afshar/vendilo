@@ -10,6 +10,7 @@ import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.CustomerSummary;
 import ir.ac.kntu.models.Manager;
 import ir.ac.kntu.models.Seller;
+import ir.ac.kntu.models.SellerSummary;
 import ir.ac.kntu.models.Supporter;
 import ir.ac.kntu.models.User;
 import ir.ac.kntu.models.VendiloPlus;
@@ -401,4 +402,53 @@ public class ManagerDAO {
 
         return result;
     }
+
+    public static List<SellerSummary> getSellerSummaries() {
+        String sql = """
+            SELECT s.*, u.password, u.is_blocked,
+                IFNULL(SUM(CASE 
+                    WHEN t.amount > 0 AND datetime(t.date) >= datetime('now', '-1 month') 
+                    THEN t.amount ELSE 0 END), 0) AS total_positive
+            FROM seller s
+            JOIN user u ON s.user_id = u.id
+            LEFT JOIN wallet w ON s.user_id = w.user_id
+            LEFT JOIN `transaction` t ON w.id = t.wallet_id
+            GROUP BY s.user_id""";
+    
+        List<SellerSummary> result = new ArrayList<>();
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+    
+            while (rs.next()) {
+                int userId = rs.getInt("user_id");
+                String password = rs.getString("password");
+                boolean isBlocked = rs.getBoolean("is_blocked");
+                String firstName = rs.getString("first_name");
+                String lastName = rs.getString("last_name");
+                String storeTitle = rs.getString("store_title");
+                String nationalCode = rs.getString("national_code");
+                String phoneNumber = rs.getString("phone_number");
+                String state = rs.getString("state");
+                String storeId = rs.getString("store_id");
+                String statusStr = rs.getString("status");
+                String rejectionReason = rs.getString("rejection_reason");
+                SellerStatus status = SellerStatus.valueOf(statusStr.toUpperCase());
+    
+                Seller seller = new Seller(
+                    userId, password, firstName, lastName, storeTitle, nationalCode,
+                    phoneNumber, state, storeId, status, rejectionReason, isBlocked);
+    
+                double totalPositive = rs.getDouble("total_positive");
+                SellerSummary summary = new SellerSummary(seller, totalPositive);
+    
+                result.add(summary);
+            }
+        } catch (SQLException e) {
+            Printer.printError("getSellerSummaries -> " + e.getMessage());
+        }
+    
+        return result;
+    }    
 }
