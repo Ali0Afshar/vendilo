@@ -86,8 +86,8 @@ public class Manager extends User {
         VendiloPlusDAO.addOrUpdateVendiloPlus(customerId, vendiloPlus);
     }
 
-    public void addNewDiscountCode(DiscountCode discountCode) {
-        DiscountCodeDAO.insertDiscountCode(discountCode);
+    public int addNewDiscountCode(DiscountCode discountCode) {
+        return DiscountCodeDAO.insertDiscountCode(discountCode);
     }
 
     public void rewardToSeller(Seller seller, double rewardAmount) {

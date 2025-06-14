@@ -2,8 +2,10 @@ package ir.ac.kntu.util;
 
 import java.util.List;
 
+import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.NotificationDAO;
 import ir.ac.kntu.enums.NotificationType;
+import ir.ac.kntu.models.DiscountCode;
 import ir.ac.kntu.models.Notification;
 import ir.ac.kntu.models.Product;
 import ir.ac.kntu.models.SupportTicket;
@@ -32,5 +34,18 @@ public class NotifySender {
             "Support replied to your ticket",
             "Ticket '" + ticket.getTitle().name().toLowerCase() + "' has been answered by support",
             ticket.getId()));
+    }
+
+    public static void notifyGlobalDiscount(DiscountCode discountCode) {
+        List<Integer> customerIds = CustomerDAO.getAllCustomerIds();
+
+        for (int id : customerIds) {
+            NotificationDAO.addNotification(new Notification(
+                id,
+                NotificationType.DISCOUNT_CODE,
+                "New discount",
+                "Discount code " + discountCode.getCode() + " is now available",
+                discountCode.getId()));
+        }
     }
 }

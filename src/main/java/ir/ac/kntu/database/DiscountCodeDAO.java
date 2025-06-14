@@ -141,7 +141,7 @@ public class DiscountCodeDAO {
         }
     }
 
-    public static boolean insertDiscountCode(DiscountCode discount) {
+    public static int insertDiscountCode(DiscountCode discount) {
         try (Connection connection = Database.getConnection()) {
             connection.setAutoCommit(false);
     
@@ -149,7 +149,7 @@ public class DiscountCodeDAO {
             if (discountId == -1) {
                 connection.rollback();
                 connection.setAutoCommit(true);
-                return false;
+                return discountId;
             }
     
             discount.setId(discountId);
@@ -159,18 +159,18 @@ public class DiscountCodeDAO {
                 if (!success) {
                     connection.rollback();
                     connection.setAutoCommit(true);
-                    return false;
+                    return -1;
                 }
             }
     
             connection.commit();
             connection.setAutoCommit(true);
-            return true;
+            return discountId;
         } catch (SQLException e) {
             Printer.printError("insertDiscountCode -> " + e.getMessage());
         }
 
-        return false;
+        return -1;
     }
 
     private static int insertDiscount(Connection connection, DiscountCode discount) {
