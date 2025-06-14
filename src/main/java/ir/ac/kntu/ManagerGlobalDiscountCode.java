@@ -46,6 +46,11 @@ public class ManagerGlobalDiscountCode extends ActionPage {
         switch (getStep()) {
             case 0 -> handleType(input);
             case 1 -> {
+                if (input.isBlank()) {
+                    Printer.printError("Discount code can't be empty");
+                    return;
+                }
+
                 code = input;
                 nextStep();
             }
