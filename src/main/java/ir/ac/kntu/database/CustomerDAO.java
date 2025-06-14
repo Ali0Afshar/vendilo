@@ -510,4 +510,24 @@ public class CustomerDAO {
             Printer.printError("updateCustomer: " + e.getMessage());
         }
     }    
+    
+    public static List<Integer> getAllCustomerIds() {
+        List<Integer> ids = new ArrayList<>();
+    
+        String sql = "SELECT id FROM user WHERE type = 'customer'";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+    
+            while (rs.next()) {
+                ids.add(rs.getInt("id"));
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("getAllCustomerIds: " + e.getMessage());
+        }
+    
+        return ids;
+    }
 }
