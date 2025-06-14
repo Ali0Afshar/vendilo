@@ -498,4 +498,22 @@ public class DatabaseInitializer {
             System.err.println("initializing database -> " + e.getMessage());
         }
     }
+
+    public static void createManagerMessageTable() {
+        try (Connection conn = DriverManager.getConnection(DB_URL)) {
+            if (conn != null) {
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("""
+                                CREATE TABLE IF NOT EXISTS manager_message (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                manager_id INTEGER NOT NULL,
+                                title TEXT NOT NULL,
+                                message TEXT NOT NULL,
+                                FOREIGN KEY (manager_id) REFERENCES manager(user_id));""");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("initializing database -> " + e.getMessage());
+        }
+    }
 }
