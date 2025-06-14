@@ -6,6 +6,7 @@ import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.NotificationDAO;
 import ir.ac.kntu.enums.NotificationType;
 import ir.ac.kntu.models.DiscountCode;
+import ir.ac.kntu.models.ManagerMessage;
 import ir.ac.kntu.models.Notification;
 import ir.ac.kntu.models.Product;
 import ir.ac.kntu.models.SupportTicket;
@@ -46,6 +47,19 @@ public class NotifySender {
                 "New discount",
                 "Discount code " + discountCode.getCode() + " is now available",
                 discountCode.getId()));
+        }
+    }
+
+    public static void notifyGlobalMessage(ManagerMessage message) {
+        List<Integer> customerIds = CustomerDAO.getAllCustomerIds();
+
+        for (int id : customerIds) {
+            NotificationDAO.addNotification(new Notification(
+                id,
+                NotificationType.BROADCAST,
+                message.getTitle(),
+                message.getMessage(),
+                message.getId()));
         }
     }
 }
