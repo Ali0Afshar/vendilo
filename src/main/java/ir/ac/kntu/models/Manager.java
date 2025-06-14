@@ -94,4 +94,8 @@ public class Manager extends User {
         seller.getWallet().increaseBalance(rewardAmount);
         seller.getWallet().addTransaction(rewardAmount);
     }
+
+    public int addManagerMessage(ManagerMessage message) {
+        return ManagerDAO.insertManagerMessage(message);
+    }
 }

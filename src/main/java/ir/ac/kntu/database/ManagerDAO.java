@@ -9,6 +9,7 @@ import ir.ac.kntu.enums.SupportTicketType;
 import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.CustomerSummary;
 import ir.ac.kntu.models.Manager;
+import ir.ac.kntu.models.ManagerMessage;
 import ir.ac.kntu.models.Seller;
 import ir.ac.kntu.models.SellerSummary;
 import ir.ac.kntu.models.Supporter;
@@ -450,5 +451,31 @@ public class ManagerDAO {
         }
     
         return result;
+    }    
+
+    public static int insertManagerMessage(ManagerMessage msg) {
+        String sql = "INSERT INTO manager_message (manager_id, title, message) VALUES (?, ?, ?)";
+    
+        try (Connection connection = Database.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+    
+            stmt.setInt(1, msg.getManagerId());
+            stmt.setString(2, msg.getTitle());
+            stmt.setString(3, msg.getMessage());
+            stmt.executeUpdate();
+
+            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    return generatedKeys.getInt(1);
+                } else {
+                    throw new SQLException("Inserting manager message failed, no ID obtained.");
+                }
+            }
+    
+        } catch (SQLException e) {
+            Printer.printError("insertManagerMessage: " + e.getMessage());
+        }
+
+        return -1;
     }    
 }
