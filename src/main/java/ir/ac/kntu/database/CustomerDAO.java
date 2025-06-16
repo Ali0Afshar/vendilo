@@ -325,11 +325,18 @@ public class CustomerDAO {
             conn.commit();
         } catch (SQLException e) {
             Printer.printError("addOrder -> " + e.getMessage());
+            e.printStackTrace();
             try {
                 if (conn != null)
                     conn.rollback();
             } catch (SQLException ex) {
                 Printer.printError("rollback -> " + ex.getMessage());
+            }
+        } finally {
+            try {
+                conn.setAutoCommit(true);
+            } catch (Exception e) {
+                Printer.printError("setAutoCommit -> " + e.getMessage());
             }
         }
     }
