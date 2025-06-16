@@ -295,7 +295,7 @@ public class SellerDAO {
         String sql = """
                 SELECT
                     u.password,
-                    u.is_blocked.
+                    u.is_blocked,
                     s.first_name,
                     s.last_name,
                     s.store_title,
