@@ -50,6 +50,12 @@ public class OrderDetailPage extends MenuPage {
             case "Exit" -> System.exit(0);
             default -> {
                 Product selectedProduct = products.get(index + optionIndex);
+
+                if (customer.hasCustomerRated(selectedProduct.getId())) {
+                    Printer.printError("You have already rated this product.");
+                    return;
+                }
+
                 new VoteProductPage(customer, selectedProduct).handle();
                 order.getProducts();
             }

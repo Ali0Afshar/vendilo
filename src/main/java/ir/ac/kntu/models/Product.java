@@ -148,13 +148,12 @@ public abstract class Product {
                 "\nCount: " + count;
     }
 
-    public boolean rate(int customerId, int rating) {
-        if (HelperProductDAO.hasCustomerRated(customerId, id)) {
+    public boolean rate(ProductRating productRating) {
+        if (HelperProductDAO.hasCustomerRated(productRating.getCustomerId(), id)) {
             return false;
         }
 
-        HelperProductDAO.rateProduct(customerId, id, rating);
-        HelperProductDAO.updateProductRating(this);
+        HelperProductDAO.rateProduct(productRating);
         return true;
     }
 }

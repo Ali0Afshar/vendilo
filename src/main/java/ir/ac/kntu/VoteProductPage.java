@@ -4,14 +4,16 @@ import ir.ac.kntu.enums.TextColor;
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.ProductRating;
 import ir.ac.kntu.util.Printer;
 
 public class VoteProductPage extends ActionPage {
     private Customer customer;
     private Product product;
     private int rating;
+    private String comment;
 
-    private final int STEP_COUNT = 1;
+    private final int STEP_COUNT = 2;
 
     public VoteProductPage(Customer customer, Product product) {
         this.customer = customer;
@@ -27,6 +29,7 @@ public class VoteProductPage extends ActionPage {
     public void printPrompt() {
         switch (getStep()) {
             case 0 -> Printer.typeText("Enter your rating for the product (between 1 and 5): ");
+            case 1 -> Printer.typeText("Enter your comment for the product: ");
             default -> {
             }
         }
@@ -48,6 +51,15 @@ public class VoteProductPage extends ActionPage {
                     Printer.printError("Rating must be a number");
                 }
             }
+            case 1 -> {
+                if (input.isBlank()) {
+                    nextStep();
+                    return;
+                }
+
+                comment = input;
+                nextStep();
+            }
             default -> {
             }
         }
@@ -60,12 +72,14 @@ public class VoteProductPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        if (product.rate(customer.getId(), rating)) {
+        ProductRating productRating = new ProductRating(product.getId(), customer.getId(), rating,
+                comment, customer.getFirstName() + " " + customer.getLastName());
+        
+        if (product.rate(productRating)) {
             Printer.printColored("Your rating was submitted successfully", TextColor.GREEN);
             return true;
         }
 
-        Printer.printError("You have already rated this product.");
         return false;
     }
 
