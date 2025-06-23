@@ -5,13 +5,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.ProductRating;
 import ir.ac.kntu.util.Printer;
 
 public class HelperProductDAO {
     
-    public static void rateProduct(int customerId, int productId, int rate) {
-        String insertSql = "INSERT INTO product_rating (customer_id, product_id, rating) VALUES (?, ?, ?)";
+    public static void rateProduct(ProductRating productRating) {
+        String insertSql = "INSERT INTO product_rating (customer_id, product_id, rating, comment) VALUES (?, ?, ?, ?)";
 
         String updateSql = """
                 UPDATE product SET vote_count = vote_count + 1,
@@ -21,15 +21,16 @@ public class HelperProductDAO {
             connection.setAutoCommit(false);
 
             try (PreparedStatement insertStatement = connection.prepareStatement(insertSql)) {
-                insertStatement.setInt(1, customerId);
-                insertStatement.setInt(2, productId);
-                insertStatement.setInt(3, rate);
+                insertStatement.setInt(1, productRating.getCustomerId());
+                insertStatement.setInt(2, productRating.getProductId());
+                insertStatement.setInt(3, productRating.getRating());
+                insertStatement.setString(4, productRating.getComment());
                 insertStatement.executeUpdate();
             }
 
             try (PreparedStatement updateStatement = connection.prepareStatement(updateSql)) {
-                updateStatement.setInt(1, rate);
-                updateStatement.setInt(2, productId);
+                updateStatement.setInt(1, productRating.getRating());
+                updateStatement.setInt(2, productRating.getProductId());
                 updateStatement.executeUpdate();
             }
 
@@ -60,25 +61,6 @@ public class HelperProductDAO {
         } catch (SQLException e) {
             Printer.printError("hasCustomerRated failed -> " + e.getMessage());
             return false;
-        }
-    }
-
-    public static void updateProductRating(Product product) {
-        String sql = "SELECT vote_count, average_rating FROM product WHERE id = ?";
-
-        try (Connection connection = Database.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-
-            statement.setInt(1, product.getId());
-            ResultSet resultSet = statement.executeQuery();
-
-            if (resultSet.next()) {
-                product.setVoteCount(resultSet.getInt("vote_count"));
-                product.setAverageRating(resultSet.getDouble("average_rating"));
-            }
-
-        } catch (SQLException e) {
-            Printer.printError("updateProductRatingFields -> " + e.getMessage());
         }
     }
 
@@ -113,5 +95,4 @@ public class HelperProductDAO {
             Printer.printError("updateField -> " + e.getMessage());
         }
     }
-
 }
