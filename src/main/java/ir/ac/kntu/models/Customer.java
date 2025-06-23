@@ -7,6 +7,7 @@ import java.util.Map;
 import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.DiscountCodeDAO;
 import ir.ac.kntu.database.HelperCustomerDAO;
+import ir.ac.kntu.database.HelperProductDAO;
 import ir.ac.kntu.database.NotificationDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
@@ -25,7 +26,6 @@ public class Customer extends User {
     private VendiloPlus subscription;
 
     private List<Address> addresses;
-    private List<Order> orders;
     private List<SupportTicket> tickets;
 
     public Customer(int id, String firstName, String lastName, String email,
@@ -76,11 +76,7 @@ public class Customer extends User {
     }
 
     public List<Order> getOrders() {
-        if (orders == null) {
-            orders = CustomerDAO.getOrdersByCustomerId(getId());
-        }
-
-        return orders;
+        return CustomerDAO.getOrdersByCustomerId(getId());
     }
 
     public List<SupportTicket> getTickets() {
@@ -144,7 +140,6 @@ public class Customer extends User {
         sellerBuy();
 
         shoppingCart.clear();
-        orders = null;
     }
 
     private void sellerBuy() {
@@ -268,5 +263,9 @@ public class Customer extends User {
 
     public void addRestockNotification(int productId) {
         NotificationDAO.addRestockNotification(getId(), productId);
+    }
+
+    public boolean hasCustomerRated(int productId) {
+        return HelperProductDAO.hasCustomerRated(getId(), productId);
     }
 }
