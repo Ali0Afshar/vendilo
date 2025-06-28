@@ -299,7 +299,7 @@ public class ManagerDAO {
     
     private static void queryManagers(Connection conn, List<User> users, String usernameFilter) throws SQLException {
         String sql = """
-            SELECT u.id, u.password, u.is_blocked m.username, m.created_by
+            SELECT u.id, u.password, u.is_blocked, m.username, m.created_by
             FROM user u
             JOIN manager m ON u.id = m.user_id
             """ + (usernameFilter != null ? "WHERE m.username = ?" : "");
