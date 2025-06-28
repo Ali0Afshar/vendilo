@@ -558,7 +558,7 @@ public class ProductDAO {
             FROM product_rating pr
             JOIN customer c ON pr.customer_id = c.user_id
             JOIN user u ON c.user_id = u.id
-            WHERE pr.product_id = ?
+            WHERE pr.product_id = ? AND comment NOT NULL
             ORDER BY pr.create_at DESC""";
 
         try (Connection conn = Database.getConnection();
