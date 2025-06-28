@@ -6,12 +6,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import ir.ac.kntu.models.ProductRating;
+import ir.ac.kntu.util.Calendar;
 import ir.ac.kntu.util.Printer;
 
 public class HelperProductDAO {
     
     public static void rateProduct(ProductRating productRating) {
-        String insertSql = "INSERT INTO product_rating (customer_id, product_id, rating, comment) VALUES (?, ?, ?, ?)";
+        String insertSql = "INSERT INTO product_rating (customer_id, product_id, rating, comment, create_at) VALUES (?, ?, ?, ?, ?)";
 
         String updateSql = """
                 UPDATE product SET vote_count = vote_count + 1,
@@ -25,6 +26,7 @@ public class HelperProductDAO {
                 insertStatement.setInt(2, productRating.getProductId());
                 insertStatement.setInt(3, productRating.getRating());
                 insertStatement.setString(4, productRating.getComment());
+                insertStatement.setString(5, Calendar.now().toString());
                 insertStatement.executeUpdate();
             }
 
