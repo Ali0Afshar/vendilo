@@ -34,7 +34,7 @@ public class ProductDAO {
                 PreparedStatement statement = connection.prepareStatement(sql)) {
 
             String type = findType((String) params.get("type"));
-            String name = (String) params.get("type");
+            String name = (String) params.get("name");
             double minPrice = (double) params.get("minPrice");
             double maxPrice = (double) params.get("maxPrice");
             double minAverageRating = (double) params.get("minAverageRating");
