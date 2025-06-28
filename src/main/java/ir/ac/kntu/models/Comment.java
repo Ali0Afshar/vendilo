@@ -2,6 +2,8 @@ package ir.ac.kntu.models;
 
 import java.time.Instant;
 
+import ir.ac.kntu.util.Calendar;
+
 public class Comment {
     private int customerId;
     private int productId;
@@ -41,5 +43,10 @@ public class Comment {
 
     public Instant getCreateAt() {
         return createAt;
+    }
+
+    public String display() {
+        return customerName + " Rating: " + rating + " At " + Calendar.formatReadable(createAt) +
+                "\n" + comment;
     }
 }
