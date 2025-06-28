@@ -28,7 +28,11 @@ public class ViewSellerTransactionPage extends MenuPage {
         String title = "Transactions";
         String message = "Choice option";
 
-        Printer.printMenu(title, options.toArray(new String[0]), message);
+        if (transactions.isEmpty()) {
+            Printer.printMenuWithDescription(title,"You have no transactions" ,options.toArray(new String[0]), message);
+        } else {
+            Printer.printMenu(title, options.toArray(new String[0]), message);
+        }
     }
 
     @Override
