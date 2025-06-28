@@ -1,6 +1,7 @@
 package ir.ac.kntu.database;
 
 import java.sql.*;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -8,6 +9,7 @@ import java.util.Map;
 import ir.ac.kntu.enums.DigitalProductType;
 import ir.ac.kntu.enums.ProductType;
 import ir.ac.kntu.models.Book;
+import ir.ac.kntu.models.Comment;
 import ir.ac.kntu.models.DigitalProduct;
 import ir.ac.kntu.models.Laptop;
 import ir.ac.kntu.models.Mobile;
@@ -544,5 +546,43 @@ public class ProductDAO {
             Printer.printError("Insert book failed: " + e.getMessage());
         }
         return false;
+    }
+
+    public static List<Comment> getProductCommentsById(int productId) {
+        List<Comment> comments = new ArrayList<>();
+        String sql = """
+            SELECT
+                pr.customer_id, pr.product_id,
+                c.first_name || ' ' || c.last_name AS customerName,
+                pr.rating, pr.comment, pr.create_at
+            FROM product_rating pr
+            JOIN customer c ON pr.customer_id = c.user_id
+            JOIN user u ON c.user_id = u.id
+            WHERE pr.product_id = ?
+            ORDER BY pr.create_at DESC""";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, productId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    int customerId = rs.getInt("customer_id");
+                    int pId = rs.getInt("product_id");
+                    String customerName = rs.getString("customerName");
+                    int rating = rs.getInt("rating");
+                    String commentText = rs.getString("comment");
+                    String createdAtStr = rs.getString("create_at");
+
+                    Instant createdAt = Instant.parse(createdAtStr);
+                    Comment comment = new Comment(customerId, pId, customerName, rating, commentText, createdAt);
+                    comments.add(comment);
+                }
+            }
+        } catch (SQLException e) {
+            Printer.printError("getProductCommentsById: " + e.getMessage());
+        }
+
+        return comments;
     }
 }

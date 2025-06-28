@@ -1,7 +1,10 @@
 package ir.ac.kntu.models;
 
+import java.util.List;
+
 import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.HelperProductDAO;
+import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.enums.ProductType;
 
@@ -155,5 +158,9 @@ public abstract class Product {
 
         HelperProductDAO.rateProduct(productRating);
         return true;
+    }
+
+    public List<Comment> getProductComments() {
+        return ProductDAO.getProductCommentsById(id);
     }
 }
