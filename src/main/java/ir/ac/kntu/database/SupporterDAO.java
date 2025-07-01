@@ -1,6 +1,7 @@
 package ir.ac.kntu.database;
 
 import java.sql.*;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,7 @@ import ir.ac.kntu.models.Order;
 import ir.ac.kntu.models.Product;
 import ir.ac.kntu.models.SupportTicket;
 import ir.ac.kntu.models.Supporter;
+import ir.ac.kntu.util.Calendar;
 import ir.ac.kntu.util.Printer;
 
 public class SupporterDAO {
@@ -413,4 +415,29 @@ public class SupporterDAO {
             Printer.printError("updateSupporter: " + e.getMessage());
         }
     }    
+
+    public static void autoRespondToOldTickets() {
+        String sql = """
+            UPDATE support_ticket
+            SET support_message = 'Our colleagues will contact you soon.',
+                answer_at = ?,
+                status = ?
+            WHERE support_message IS NULL AND create_at <= ?;""";
+    
+        Instant now = Calendar.now();
+        Instant deadline = now.minus(Duration.ofHours(24));
+    
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    
+            stmt.setString(1, now.toString());
+            stmt.setString(2, RequestStatus.IN_PROGRESS.name().toLowerCase());
+            stmt.setString(3, deadline.toString());
+    
+            stmt.executeUpdate();
+    
+        } catch (SQLException e) {
+            Printer.printError("autoRespondToOldTickets: " + e.getMessage());
+        }
+    }
 }
