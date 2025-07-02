@@ -4,6 +4,7 @@ import java.security.SecureRandom;
 import java.util.List;
 import java.util.Random;
 
+import ir.ac.kntu.database.OrderDAO;
 import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
 import ir.ac.kntu.database.UserDAO;
@@ -85,7 +86,7 @@ public class Seller extends User {
     }
 
     public List<Order> getOrders() {
-        return SellerDAO.getOrdersBySellerId(getId());
+        return OrderDAO.getOrdersBySellerId(getId());
     }
 
     public Wallet getWallet() {

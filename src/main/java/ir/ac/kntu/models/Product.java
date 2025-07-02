@@ -3,9 +3,9 @@ package ir.ac.kntu.models;
 import java.util.List;
 
 import ir.ac.kntu.database.CustomerDAO;
-import ir.ac.kntu.database.HelperProductDAO;
 import ir.ac.kntu.database.ProductDAO;
 import ir.ac.kntu.database.SellerDAO;
+import ir.ac.kntu.database.ShoppingCartDAO;
 import ir.ac.kntu.enums.ProductType;
 
 public abstract class Product {
@@ -64,7 +64,7 @@ public abstract class Product {
         }
 
         this.count += count;
-        HelperProductDAO.updateProductIntField(id, "count", this.count);
+        ProductDAO.updateProductIntField(id, "count", this.count);
     }
 
     public double getAverageRating() {
@@ -115,7 +115,7 @@ public abstract class Product {
     }
 
     public String displayProductWithCountInShoppingCart(int customerId) {
-        return displayProduct() + "\nCount: " + CustomerDAO.getProductCountInShoppingCart(customerId, id);
+        return displayProduct() + "\nCount: " + ShoppingCartDAO.getProductCountInShoppingCart(customerId, id);
     }
 
     public String getProductDetail() {
@@ -152,11 +152,11 @@ public abstract class Product {
     }
 
     public boolean rate(ProductRating productRating) {
-        if (HelperProductDAO.hasCustomerRated(productRating.getCustomerId(), id)) {
+        if (CustomerDAO.hasCustomerRated(productRating.getCustomerId(), id)) {
             return false;
         }
 
-        HelperProductDAO.rateProduct(productRating);
+        ProductDAO.rateProduct(productRating);
         return true;
     }
 

@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ir.ac.kntu.database.DiscountCodeDAO;
-import ir.ac.kntu.database.HelperCustomerDAO;
 import ir.ac.kntu.database.ProductDAO;
+import ir.ac.kntu.database.SupportTicketDAO;
 import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.DiscountCode;
 import ir.ac.kntu.models.MenuPage;
@@ -50,7 +50,7 @@ public class NotificationDetailPage extends MenuPage {
                 new DiscountCodeDetailPage(target).handle();
             }
             case "See ticket" -> {
-                SupportTicket target = HelperCustomerDAO.getTicketById(notification.getTargetId());
+                SupportTicket target = SupportTicketDAO.getTicketById(notification.getTargetId());
                 new TicketDetailPage(target).handle();;
             }
             case "Back" -> stopRunning();

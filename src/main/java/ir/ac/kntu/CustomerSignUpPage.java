@@ -3,7 +3,6 @@ package ir.ac.kntu;
 import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.models.ActionPage;
 import ir.ac.kntu.models.Customer;
-import ir.ac.kntu.models.HelperCustomer;
 import ir.ac.kntu.util.Printer;
 import ir.ac.kntu.util.UserValidator;
 
@@ -119,8 +118,8 @@ public class CustomerSignUpPage extends ActionPage {
 
     @Override
     public boolean onComplete() {
-        HelperCustomer helperCustomer = new HelperCustomer(firstName, lastName, email, phoneNumber, password);
-        if (!CustomerDAO.addCustomer(helperCustomer)) {
+        customer = new Customer(-1, firstName, lastName, email, phoneNumber, password, false);
+        if (!CustomerDAO.addCustomer(customer)) {
             return false;
         }
 

@@ -2,8 +2,8 @@ package ir.ac.kntu.models;
 
 import java.util.List;
 
-import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.ProductDAO;
+import ir.ac.kntu.database.ShoppingCartDAO;
 
 public class ShoppingCart {
     private int customerId;
@@ -19,12 +19,12 @@ public class ShoppingCart {
     }
 
     public void addProduct(int productId, int count) {
-        int currentCount = CustomerDAO.getProductCountInShoppingCart(customerId, productId);
+        int currentCount = ShoppingCartDAO.getProductCountInShoppingCart(customerId, productId);
 
         if (currentCount == 0) {
-            CustomerDAO.addToShoppingCart(customerId, productId, count);
+            ShoppingCartDAO.addToShoppingCart(customerId, productId, count);
         } else {
-            CustomerDAO.updateProductCountInShoppingCart(customerId, productId, currentCount + count);
+            ShoppingCartDAO.updateProductCountInShoppingCart(customerId, productId, currentCount + count);
         }
         invalidateCache();
 
@@ -32,7 +32,7 @@ public class ShoppingCart {
 
     public double getTotalPrice(boolean isSubscription) {
         if (totalPrice == -1) {
-            totalPrice = CustomerDAO.getTotalPriceOfShoppingCart(customerId);
+            totalPrice = ShoppingCartDAO.getTotalPriceOfShoppingCart(customerId);
             
             if (isSubscription) {
                 totalPrice = totalPrice * (1 - (VendiloPlus.getPRODUCT_DISCOUNTS_PERCENTAGE() / 100));
@@ -76,11 +76,11 @@ public class ShoppingCart {
     }
 
     public int getProductCount(int productId) {
-        return CustomerDAO.getProductCountInShoppingCart(customerId, productId);
+        return ShoppingCartDAO.getProductCountInShoppingCart(customerId, productId);
     }
 
     public void updateProductCount(int productId, int count) {
-        CustomerDAO.updateProductCountInShoppingCart(customerId, productId, count);
+        ShoppingCartDAO.updateProductCountInShoppingCart(customerId, productId, count);
     }
 
     public List<Product> getProducts() {
@@ -92,7 +92,7 @@ public class ShoppingCart {
     }
 
     public void clear() {
-        CustomerDAO.clearShoppingCart(customerId);
+        ShoppingCartDAO.clearShoppingCart(customerId);
 
         invalidateCache();
     }

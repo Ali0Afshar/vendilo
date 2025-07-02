@@ -14,6 +14,8 @@ import ir.ac.kntu.models.DigitalProduct;
 import ir.ac.kntu.models.Laptop;
 import ir.ac.kntu.models.Mobile;
 import ir.ac.kntu.models.Product;
+import ir.ac.kntu.models.ProductRating;
+import ir.ac.kntu.util.Calendar;
 import ir.ac.kntu.util.Printer;
 
 public class ProductDAO {
@@ -584,5 +586,84 @@ public class ProductDAO {
         }
 
         return comments;
+    }
+
+    public static boolean reduceProductCount(int productId, int countToReduce) {
+        String checkSql = "SELECT count FROM product WHERE id = ?";
+        String updateSql = "UPDATE product SET count = count - ? WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+                PreparedStatement checkStatement = connection.prepareStatement(checkSql);
+                PreparedStatement updateStatement = connection.prepareStatement(updateSql)) {
+
+            checkStatement.setInt(1, productId);
+            ResultSet rs = checkStatement.executeQuery();
+
+            if (rs.next()) {
+                updateStatement.setInt(1, countToReduce);
+                updateStatement.setInt(2, productId);
+
+                int rowsAffected = updateStatement.executeUpdate();
+                return rowsAffected > 0;
+            }
+
+        } catch (SQLException e) {
+            Printer.printError("reducing product count: " + e.getMessage());
+        }
+
+        return false;
+    }
+
+    public static void rateProduct(ProductRating productRating) {
+        String insertSql = "INSERT INTO product_rating (customer_id, product_id, rating, comment, create_at) VALUES (?, ?, ?, ?, ?)";
+
+        String updateSql = """
+                UPDATE product SET vote_count = vote_count + 1,
+                average_rating = ((average_rating * vote_count + ?) / (vote_count + 1)) WHERE id = ?""";
+
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement insertStatement = connection.prepareStatement(insertSql)) {
+                insertStatement.setInt(1, productRating.getCustomerId());
+                insertStatement.setInt(2, productRating.getProductId());
+                insertStatement.setInt(3, productRating.getRating());
+                insertStatement.setString(4, productRating.getComment());
+                insertStatement.setString(5, Calendar.now().toString());
+                insertStatement.executeUpdate();
+            }
+
+            try (PreparedStatement updateStatement = connection.prepareStatement(updateSql)) {
+                updateStatement.setInt(1, productRating.getRating());
+                updateStatement.setInt(2, productRating.getProductId());
+                updateStatement.executeUpdate();
+            }
+
+            connection.commit();
+            connection.setAutoCommit(true);
+        } catch (SQLException e) {
+            Printer.printError("Rating failed -> " + e.getMessage());
+            try {
+                Database.getConnection().rollback();
+            } catch (SQLException ex) {
+                Printer.printError("Rollback failed -> " + ex.getMessage());
+            }
+        }
+    }
+
+    public static void updateProductIntField(int productId, String fieldName, int newValue) {
+        String sql = "UPDATE product SET " + fieldName + " = ? WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, newValue);
+            statement.setInt(2, productId);
+
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            Printer.printError("updateField -> " + e.getMessage());
+        }
     }
 }

@@ -3,6 +3,8 @@ package ir.ac.kntu.models;
 import java.time.Instant;
 import java.util.List;
 
+import ir.ac.kntu.database.OrderDAO;
+import ir.ac.kntu.database.SupportTicketDAO;
 import ir.ac.kntu.database.SupporterDAO;
 import ir.ac.kntu.enums.SupportTicketType;
 
@@ -50,19 +52,19 @@ public class Supporter extends User {
     }
 
     public List<SupportTicket> getTickets() {
-        return SupporterDAO.getAllTickets(allowedTicket);
+        return SupportTicketDAO.getAllTickets(allowedTicket);
     }
 
     public List<SupportTicket> getFilteredTickets(String status, String title) {
-        return SupporterDAO.getTicketsByFilters(allowedTicket, status, title);
+        return SupportTicketDAO.getTicketsByFilters(allowedTicket, status, title);
     }
 
     public List<Order> getOrders() {
-        return SupporterDAO.getAllOrders();
+        return OrderDAO.getAllOrders();
     }
 
     public List<Order> getFilteredOrders(Instant startDate, Instant endDate, String customerEmail) {
-        return SupporterDAO.getFilteredOrders(startDate, endDate, customerEmail);
+        return OrderDAO.getFilteredOrders(startDate, endDate, customerEmail);
     }
 
     @Override

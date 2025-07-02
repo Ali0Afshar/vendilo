@@ -3,7 +3,7 @@ package ir.ac.kntu.models;
 import java.time.Instant;
 import java.util.List;
 
-import ir.ac.kntu.database.HelperCustomerDAO;
+import ir.ac.kntu.database.CustomerDAO;
 import ir.ac.kntu.database.UserDAO;
 
 public class Wallet {
@@ -63,7 +63,7 @@ public class Wallet {
     }
 
     public void increaseBalance(double amount) {
-        HelperCustomerDAO.increaseWalletBalance(getId(), amount);
+        CustomerDAO.increaseWalletBalance(getId(), amount);
         setBalance(-1);
     }
 }
