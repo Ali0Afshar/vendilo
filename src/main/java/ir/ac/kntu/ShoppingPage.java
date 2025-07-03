@@ -88,7 +88,7 @@ public class ShoppingPage extends MenuPage {
         }
 
         if (canBuy) {
-            customer.buy(selectedAddress);
+            customer.buy(selectedAddress, cartPrice + shippingPrice);
             products.clear();
             Printer.printColored("The purchase was successful.", TextColor.GREEN);
         }

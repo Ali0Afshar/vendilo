@@ -116,8 +116,7 @@ public class Customer extends User {
         this.phoneNumber = phoneNumber;
     }
 
-    public void buy(Address address) {
-        double totalAmount = shoppingCart.getTotalPrice(isSubscription()) + shoppingCart.getShippingCost(address, isSubscription());
+    public void buy(Address address, double totalAmount) {
         getWallet().reduceAmount(totalAmount);
 
         OrderDAO.addOrder(this, address);
