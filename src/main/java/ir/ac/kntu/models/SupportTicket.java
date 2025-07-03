@@ -2,7 +2,6 @@ package ir.ac.kntu.models;
 
 import java.time.Instant;
 
-import ir.ac.kntu.database.SupportTicketDAO;
 import ir.ac.kntu.database.SupporterDAO;
 import ir.ac.kntu.enums.RequestStatus;
 import ir.ac.kntu.enums.SupportTicketType;
@@ -113,6 +112,5 @@ public class SupportTicket {
 
     public void updateTicketStatus(String status) {
         this.status = RequestStatus.valueOf(status.toUpperCase());
-        System.out.println(SupportTicketDAO.updateTicketStatus(id, status));
     }
 }

@@ -22,7 +22,11 @@ public class ManagerMainMenuPage extends MenuPage {
         String title = "Main Menu";
         String message = "Choice option";
 
-        Printer.printMenu(title, options.toArray(new String[0]), message);
+        if (manager.isBlocked()) {
+            Printer.printMenuWithDescription(title, "You blocked by manager", options.toArray(new String[0]), message);
+        } else {
+            Printer.printMenu(title, options.toArray(new String[0]), message);
+        }
     }
 
     @Override
