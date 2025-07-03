@@ -67,9 +67,7 @@ public class ProductDetailPageInShoppingCart extends MenuPage {
     private void fillOptions() {
         options.clear();
 
-        if (product.getCount() > count) {
-            options.add("Add one more");
-        }
+        options.add("Add one more");
 
         if (count >= 1) {
             options.add("Remove one item");

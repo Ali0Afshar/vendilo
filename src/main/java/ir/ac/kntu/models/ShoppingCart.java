@@ -31,12 +31,10 @@ public class ShoppingCart {
     }
 
     public double getTotalPrice(boolean isSubscription) {
-        if (totalPrice == -1) {
-            totalPrice = ShoppingCartDAO.getTotalPriceOfShoppingCart(customerId);
-            
-            if (isSubscription) {
-                totalPrice = totalPrice * (1 - (VendiloPlus.getPRODUCT_DISCOUNTS_PERCENTAGE() / 100));
-            }
+        totalPrice = ShoppingCartDAO.getTotalPriceOfShoppingCart(customerId);
+        
+        if (isSubscription) {
+            totalPrice = totalPrice * (1 - (VendiloPlus.getPRODUCT_DISCOUNTS_PERCENTAGE() / 100));
         }
 
         return totalPrice;
