@@ -138,9 +138,9 @@ public class ManagerGlobalDiscountCode extends ActionPage {
         DiscountCode discountCode;
 
         if (type.equals(DiscountCodeType.FIXED_AMOUNT)) {
-            discountCode = new FixAmountDiscount(code, count, true, isUnlimited, null, value);
+            discountCode = new FixAmountDiscount(-1, code, count, true, isUnlimited, null, value);
         } else if (type.equals(DiscountCodeType.PERCENTAGE)) {
-            discountCode = new PercentageDiscount(code, count, true, isUnlimited, null, value);
+            discountCode = new PercentageDiscount(-1, code, count, true, isUnlimited, null, value);
         } else {
             Printer.printError("Invalid discount code type");
             return false;

@@ -7,9 +7,9 @@ import ir.ac.kntu.enums.DiscountCodeType;
 public class PercentageDiscount extends DiscountCode {
     private double discountPercentage;
 
-    public PercentageDiscount(String code, int count, boolean isGlobal, boolean isUnlimited,
+    public PercentageDiscount(int id, String code, int count, boolean isGlobal, boolean isUnlimited,
             List<Integer> eligiblesCustomers, double discountPercentage) {
-        super(DiscountCodeType.PERCENTAGE, code, count, isGlobal, isUnlimited, eligiblesCustomers);
+        super(id, DiscountCodeType.PERCENTAGE, code, count, isGlobal, isUnlimited, eligiblesCustomers);
         setDiscountPercentage(discountPercentage);
     }
 

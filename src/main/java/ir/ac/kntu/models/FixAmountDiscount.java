@@ -7,9 +7,9 @@ import ir.ac.kntu.enums.DiscountCodeType;
 public class FixAmountDiscount extends DiscountCode {
     private double discountAmount;
 
-    public FixAmountDiscount(String code, int count, boolean isGlobal, boolean isUnlimited,
+    public FixAmountDiscount(int id, String code, int count, boolean isGlobal, boolean isUnlimited,
             List<Integer> eligiblesCustomers, double discountAmount) {
-        super(DiscountCodeType.FIXED_AMOUNT, code, count, isGlobal, isUnlimited, eligiblesCustomers);
+        super(id, DiscountCodeType.FIXED_AMOUNT, code, count, isGlobal, isUnlimited, eligiblesCustomers);
         setDiscountAmount(discountAmount);
     }
 

@@ -15,8 +15,9 @@ public abstract class DiscountCode {
 
     private List<Integer> eligiblesCustomers;
 
-    public DiscountCode(DiscountCodeType type, String code, int count, boolean isGlobal,
+    public DiscountCode(int id, DiscountCodeType type, String code, int count, boolean isGlobal,
             boolean isUnlimited, List<Integer> eligiblesCustomers) {
+        this.id = id;
         this.type = type;
         this.code = code;
         this.count = count;

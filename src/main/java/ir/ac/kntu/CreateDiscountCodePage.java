@@ -130,9 +130,9 @@ public class CreateDiscountCodePage extends ActionPage {
         eligibleCustomer.add(customerId);
 
         if (type.equals(DiscountCodeType.FIXED_AMOUNT)) {
-            discountCode = new FixAmountDiscount(code, count, false, false, eligibleCustomer, value);
+            discountCode = new FixAmountDiscount(-1, code, count, false, false, eligibleCustomer, value);
         } else if (type.equals(DiscountCodeType.PERCENTAGE)) {
-            discountCode = new PercentageDiscount(code, count, false, false, eligibleCustomer, value);
+            discountCode = new PercentageDiscount(-1, code, count, false, false, eligibleCustomer, value);
         } else {
             Printer.printError("Invalid discount code type");
             return false;

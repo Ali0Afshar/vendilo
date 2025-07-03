@@ -26,6 +26,7 @@ public class DiscountCodeDAO {
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
+                int id = rs.getInt("id");
                 String code = rs.getString("code");
                 int count = rs.getInt("count");
                 boolean isGlobal = rs.getBoolean("is_global");
@@ -36,9 +37,9 @@ public class DiscountCodeDAO {
                 List<Integer> eligibleCustomers = getEligibleCustomers(connection, rs.getInt("id"));
 
                 if ("PERCENTAGE".equals(type)) {
-                    discountCodes.add(new PercentageDiscount(code, count, isGlobal, isUnlimited, eligibleCustomers, amount));
+                    discountCodes.add(new PercentageDiscount(id, code, count, isGlobal, isUnlimited, eligibleCustomers, amount));
                 } else if ("FIXED_AMOUNT".equals(type)) {
-                    discountCodes.add(new FixAmountDiscount(code, count, isGlobal, isUnlimited, eligibleCustomers, amount));
+                    discountCodes.add(new FixAmountDiscount(id, code, count, isGlobal, isUnlimited, eligibleCustomers, amount));
                 }
             }
         } catch (SQLException e) {
@@ -68,9 +69,9 @@ public class DiscountCodeDAO {
                 List<Integer> eligibleCustomers = getEligibleCustomers(connection, id);
     
                 if ("PERCENTAGE".equals(type)) {
-                    return new PercentageDiscount(code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
+                    return new PercentageDiscount(id, code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
                 } else if ("FIXED_AMOUNT".equals(type)) {
-                    return new FixAmountDiscount(code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
+                    return new FixAmountDiscount(id, code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
                 }
             }
         } catch (SQLException e) {
@@ -100,9 +101,9 @@ public class DiscountCodeDAO {
                 List<Integer> eligibleCustomers = getEligibleCustomers(connection, id);
     
                 if ("PERCENTAGE".equals(type)) {
-                    return new PercentageDiscount(code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
+                    return new PercentageDiscount(id, code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
                 } else if ("FIXED_AMOUNT".equals(type)) {
-                    return new FixAmountDiscount(code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
+                    return new FixAmountDiscount(id, code, count, isGlobal, isUnlimited, eligibleCustomers, amount);
                 }
             }
         } catch (SQLException e) {
