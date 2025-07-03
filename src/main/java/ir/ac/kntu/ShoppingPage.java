@@ -6,6 +6,7 @@ import java.util.List;
 import ir.ac.kntu.enums.TextColor;
 import ir.ac.kntu.models.Address;
 import ir.ac.kntu.models.Customer;
+import ir.ac.kntu.models.DiscountCode;
 import ir.ac.kntu.models.MenuPage;
 import ir.ac.kntu.models.Product;
 import ir.ac.kntu.util.Printer;
@@ -15,6 +16,8 @@ public class ShoppingPage extends MenuPage {
     private Address selectedAddress;
     private double cartPrice;
     private double shippingPrice;
+    private DiscountCode discountCode;
+    private double discountAmount = 0;
 
     private List<Product> products;
     private List<String> options = new ArrayList<>();
@@ -42,9 +45,14 @@ public class ShoppingPage extends MenuPage {
                         "\n------------------------------\n";
             }
 
-            description += "cart price: " + cartPrice +
-                    "\nShipping cost: " + shippingPrice +
-                    "\nTotal price: " + (shippingPrice + cartPrice);
+            description += "cart price: " + cartPrice;
+
+            if (discountAmount != 0) {
+                description += "\nDiscounted cart price: " + (cartPrice - discountAmount);
+            }
+
+            description += "\nShipping cost: " + shippingPrice +
+                    "\nTotal price: " + getTotalPrice();
         }
 
         Printer.printMenuWithDescription(title, description, options.toArray(new String[0]), message);
@@ -58,8 +66,8 @@ public class ShoppingPage extends MenuPage {
             case "Add discount code" -> {
                 ApplyDiscountPage applyDiscountPage = new ApplyDiscountPage(customer, cartPrice);
                 applyDiscountPage.handle();
-                cartPrice = applyDiscountPage.getAmount();
-                customer.getShoppingCart().setTotalPrice(cartPrice);
+                discountCode = applyDiscountPage.getDiscountCode();
+                discountAmount = applyDiscountPage.getDiscountAmount();
             }
             case "Buy" -> {
                 handleBuyOption();
@@ -81,14 +89,18 @@ public class ShoppingPage extends MenuPage {
             }
         }
 
-        if (customer.getWallet().getBalance() < cartPrice + shippingPrice) {
+        if (customer.getWallet().getBalance() < getTotalPrice()) {
             Printer.printError("Insufficient funds. You have $" + customer.getWallet().getBalance() +
-                    " in your account, but your cart is $" + cartPrice + shippingPrice + ".");
+                    " in your account, but your cart is $" + getTotalPrice() + ".");
             canBuy = false;
         }
 
         if (canBuy) {
-            customer.buy(selectedAddress, cartPrice + shippingPrice);
+            if (discountCode != null) {
+                discountAmount = discountCode.applyDiscount(customer.getId(), cartPrice);
+            }
+
+            customer.buy(selectedAddress, getTotalPrice());
             products.clear();
             Printer.printColored("The purchase was successful.", TextColor.GREEN);
         }
@@ -104,5 +116,9 @@ public class ShoppingPage extends MenuPage {
 
         options.add("Back");
         options.add("Exit");
+    }
+
+    private double getTotalPrice() {
+        return cartPrice + shippingPrice - discountAmount;
     }
 }

@@ -9,6 +9,8 @@ import ir.ac.kntu.util.Printer;
 
 public class ApplyDiscountPage extends ActionPage {
     private Customer customer;
+    private DiscountCode discountCode;
+    private double discountAmount;
     private double amount;
 
     private final int STEP_COUNT = 1;
@@ -36,16 +38,17 @@ public class ApplyDiscountPage extends ActionPage {
     public void handleInput(String input) {
         switch (getStep()) {
             case 0 -> {
-                DiscountCode discountCode = DiscountCodeDAO.getDiscountCodeByCode(input);
+                discountCode = DiscountCodeDAO.getDiscountCodeByCode(input);
                 if (discountCode == null) {
                     Printer.printError("This discount code dos not exist");
                     return;
                 }
 
                 try {
-                    amount = discountCode.applyDiscount(customer.getId(), amount);
+                    discountCode.isValid(customer.getId());
+                    discountAmount = discountCode.calculateAmount(amount);
                     nextStep();
-                } catch (Exception e) {
+                } catch (IllegalArgumentException e) {
                     Printer.printError(e.getMessage());
                 }
             }
@@ -70,7 +73,11 @@ public class ApplyDiscountPage extends ActionPage {
         stopRunning();
     }
 
-    public double getAmount() {
-        return amount;
+    public DiscountCode getDiscountCode() {
+        return discountCode;
+    }
+
+    public double getDiscountAmount() {
+        return discountAmount;
     }
 }

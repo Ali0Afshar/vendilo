@@ -28,7 +28,7 @@ public class PercentageDiscount extends DiscountCode {
 
     @Override
     public double calculateAmount(double amount) {
-        return amount - (amount * discountPercentage / 100);
+        return amount * discountPercentage / 100;
     }
 
     @Override

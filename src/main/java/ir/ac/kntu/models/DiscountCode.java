@@ -67,6 +67,22 @@ public abstract class DiscountCode {
     }
 
     public double applyDiscount(int customerId, double amount) throws IllegalArgumentException {
+        try {
+            isValid(customerId);
+        } catch (IllegalArgumentException e) {
+            throw e;
+        }
+
+        double discountAmount = calculateAmount(amount);
+
+        if (!isUnlimited) {
+            reduceDiscountCount();
+        }
+
+        return discountAmount;
+    }
+
+    public boolean isValid(int customerId) throws IllegalArgumentException {
         if (!isEligible(customerId)) {
             throw new IllegalArgumentException("You does not have access to this code");
         }
@@ -75,13 +91,7 @@ public abstract class DiscountCode {
             throw new IllegalArgumentException("This code is no longer usable.");
         }
 
-        double discountedAmount = calculateAmount(amount);
-
-        if (!isUnlimited) {
-            reduceDiscountCount();
-        }
-
-        return discountedAmount;
+        return true;
     }
 
     public void reduceDiscountCount() {
