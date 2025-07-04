@@ -46,7 +46,7 @@ public class ManagerLoginPage extends ActionPage {
     }
 
     private void handlePassword(String input) {
-        Manager manager = ManagerDAO.isValidLogin(username, input);
+        manager = ManagerDAO.isValidLogin(username, input);
         if (manager == null) {
             Printer.printError("Invalid username or password.");
             return;
