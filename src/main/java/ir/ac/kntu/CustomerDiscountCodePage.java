@@ -6,7 +6,6 @@ import java.util.List;
 import ir.ac.kntu.models.Customer;
 import ir.ac.kntu.models.DiscountCode;
 import ir.ac.kntu.models.MenuPage;
-import ir.ac.kntu.models.Order;
 import ir.ac.kntu.util.Printer;
 
 public class CustomerDiscountCodePage extends MenuPage {
