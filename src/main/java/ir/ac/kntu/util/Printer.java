@@ -54,7 +54,7 @@ public class Printer {
         for (char c : text.toCharArray()) {
             System.out.print(c);
             try {
-                Thread.sleep(1);
+                Thread.sleep(10);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
